@@ -48,12 +48,8 @@
 <p class="lead">Designs can be scripted with one object, <code>Bench</code>: a row of lenses and apertures on an axis,
 some fields of light and an image plane. Almost everything the window does can be scripted, apart from undo.</p>
 
-<div class="note warn"><p><b>The API changes.</b> This page describes version 0.0.5. RayCrafter is pre-alpha, and methods may be
-renamed without warning.</p>
-<p><b>Scripts written for 0.0.4 need updating.</b> A bench now holds apertures as well as lenses, so
-<code>lenses</code> is now <code>elements</code>, <code>move_lens</code> is <code>move_element</code>,
-<code>delete_lens</code> is <code>delete_element</code>, <code>LensInfo</code> is <code>ElementInfo</code> and
-<code>lens_index</code> arguments are <code>element_index</code>. The old names no longer work.</p></div>
+<div class="note warn"><p><b>The API will change.</b> This page describes version 0.0.5. RayCrafter is pre-alpha, and
+methods may be renamed without warning.</p></div>
 
 <p>Contents: <a href="#start">Start</a> · <a href="#catalogue">Find lenses</a> · <a href="#lenses">Place and move lenses</a> ·
 <a href="#gaps">Gaps and the source plane</a> · <a href="#assemblies">Assemblies and user parts</a> ·
@@ -306,10 +302,10 @@ aperture stop, and the fields can be aimed to fill it.</p>
 <ipython>
 iris_bench = Bench(empty=True)
 
-iris_bench.add_paraxial_lens(100, front_z_mm=80);
-iris_bench.add_paraxial_lens(100, front_z_mm=280);
+iris_bench.add_paraxial_lens(100, front_z_mm=50);
+iris_bench.add_paraxial_lens(100, front_z_mm=250);
 
-iris = iris_bench.add_aperture(front_z_mm=130, diameter_mm=6)
+iris = iris_bench.add_aperture(front_z_mm=100, diameter_mm=6)
 
 iris.kind, iris.index, iris.clear_diameter_mm
 
@@ -325,7 +321,7 @@ info.element_index, info.warnings
 
 info.fields  # what the stop sets for each field
 
-iris_bench.set_image_z(380)
+iris_bench.set_image_z(350)
 
 iris_bench.plot("ray_diagram")
 #figure api-stop
