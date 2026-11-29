@@ -144,16 +144,16 @@ def stop_pictures(app: QApplication, output_dir: Path) -> None:
     """
     window = new_window(app)
     model = window.model
-    add_paraxial_lens(model, 100.0, z=80.0)
-    add_paraxial_lens(model, 100.0, z=280.0)
-    model.insert_element(model.make_aperture(130.0, diameter_mm=6.0))
+    add_paraxial_lens(model, 100.0, z=50.0)
+    add_paraxial_lens(model, 100.0, z=250.0)
+    model.insert_element(model.make_aperture(100.0, diameter_mm=6.0))
     model.add_field()
     model.state.fields[1].angle_deg = 3.0
     model.set_colour_rule("angle")
     model.select_field(0)
     model.set_stop(1)
     model.set_fields_fill_stop(True)
-    model.state.image_z = 380.0
+    model.state.image_z = 350.0
     redraw_design(app, window)
     unfilled = [values for values in model.trace_fast().stop_values if values is None]
     assert not unfilled, "every beam should fill the stop"
