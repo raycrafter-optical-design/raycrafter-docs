@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Files and reports · RayCrafter docs</title>
-<meta name="description" content="RayCrafter project files, Zemax import and export, user parts and HTML reports.">
+<meta name="description" content="RayCrafter project files, example designs, Zemax import and export, user parts and the web report.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,10 +22,14 @@
     <a href="tour.html#window">The window</a>
     <a href="tour.html#lenses">Adding and moving lenses</a>
     <a href="tour.html#gaps">Gaps and locks</a>
+    <a href="tour.html#focal-points">Focal points and snapping</a>
     <a href="tour.html#assemblies">Assemblies and user parts</a>
+    <a href="tour.html#apertures">Apertures and the stop</a>
     <a href="tour.html#fields">Fields (beams)</a>
-    <a href="tour.html#source">The source plane</a>
+    <a href="tour.html#source">Source plane and objects</a>
+    <a href="tour.html#detector">The detector</a>
     <a href="tour.html#analysis">Analysis plots</a>
+    <a href="tour.html#view-3d">3D view</a>
     <a href="tour.html#bench">The Bench list</a>
     <a href="tour.html#undo">Undo and redo</a>
     <a href="tour.html#keys">Shortcuts</a>
@@ -45,19 +49,29 @@
 
 <h2 id="projects">Project files</h2>
 <p><b>File → Save</b> and <b>Save As</b> write a project file, ending in <code>.raycrafter</code>; <b>File → Open</b>
-reads one back. A project keeps the whole design: every lens with its full prescription, all fields, assemblies, locked
-gaps, the source and image planes and, for an imported design, the original Zemax file. (The <b>Lock focus</b> tick box
-is not saved.) Because each lens is stored in full, a later change to the catalogue does not change a saved design.</p>
+reads one back. A project keeps the whole design: every lens with its full prescription, apertures and the aperture stop,
+all fields and their colour settings, assemblies, locked gaps, the source and image planes, the detector and, for an
+imported design, the original Zemax file. (The <b>Lock focus</b> button is not saved.) Because each lens is stored in
+full, a later change to the catalogue does not change a saved design.</p>
 <p>The window title shows the project&rsquo;s name and marks unsaved changes. RayCrafter asks before New, Open, Import or
 Quit would throw changes away.</p>
-<div class="note warn"><p><b>The format may change</b> while RayCrafter is pre-alpha. A file written by a newer format
-version than your RayCrafter understands is refused.</p></div>
+<p><b>File &rarr; New from Example</b> starts from a ready-made design, such as a
+<a href="tour.html#microscope">basic microscope</a>.</p>
+<div class="note warn"><p><b>The format may change</b> while RayCrafter is pre-alpha. This version opens projects saved by
+earlier releases. A file written by a newer format version than your RayCrafter understands is refused, so projects saved
+by 0.0.5 do not open in 0.0.4.</p></div>
 
 <h2 id="import">Importing Zemax files</h2>
 <p><b>File → Import ZMX</b> replaces the design with the system in a <code>.zmx</code> file. RayCrafter works with whole
 lenses, so the import is not exact: a dialog lists whatever was simplified. Read it. See
 <a href="lens-model.html">how lenses work compared with Zemax</a> for what changes and what cannot be loaded.</p>
 <ul class="problems">
+  <li><b>Some things are not imported yet:</b> apertures on surfaces in air (you can add
+      <a href="tour.html#apertures">apertures</a> yourself), the
+      <a href="tour.html#stop">aperture stop</a> setting
+      (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/106">#106</a>), and a detector. A finite
+      object comes in as diverging beams rather than <a href="tour.html#finite-object">object points</a>
+      (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/65">#65</a>).</li>
   <li><b>The original file is kept.</b> When you save the project, it contains an exact copy of the ZMX file, the import
       notes and the design as it was first imported. This lets you see where a design came from, and lets a better importer
       read it again later. (Re-importing from the program is not possible yet.)</li>
@@ -71,15 +85,20 @@ lenses, so the import is not exact: a dialog lists whatever was simplified. Read
 <p><b>File → Export ZMX</b> writes a <code>.zmx</code> file. It does <b>not</b> save your design, because a ZMX file cannot
 hold all of it:</p>
 <ul>
-  <li>The beam width and vergence come from the selected field only. Every field angle and wavelength is written, but
-      offsets and colours are not.</li>
-  <li>Assemblies, locked gaps and part details are not recorded.</li>
+  <li>For beams, the width and vergence come from the selected field only. Every field angle and wavelength is written,
+      but offsets and colours are not.</li>
+  <li>A finite object is written with its distance, the selected point&rsquo;s numerical aperture, and each point&rsquo;s
+      height as its distance from the axis.</li>
+  <li>The aperture stop is written only while the fields fill it. Otherwise the first lens is written as the stop.</li>
+  <li>Assemblies, locked gaps, part details and the <a href="tour.html#detector">detector</a>
+      (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/105">#105</a>) are not recorded. A set
+      aperture is written, but RayCrafter does not read it back.</li>
 </ul>
 <div class="note warn"><p><b>Exported files currently look wrong in Zemax</b> (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/9">#9</a>).
 Do not rely on them yet.</p></div>
 
 <h2 id="parts">User parts</h2>
-<p>A <a href="tour.html#assemblies">user part</a> is a saved assembly. Each is a small <code>.raycrafter-part</code> file in
+<p>A <a href="tour.html#user-parts">user part</a> is a saved assembly, which may include apertures. Each is a small <code>.raycrafter-part</code> file in
 your own data folder, so it is available in every design:</p>
 <div class="table"><table>
 <tr><td>macOS</td><td><code>~/Library/Application Support/RayCrafter/parts</code></td></tr>
@@ -89,11 +108,18 @@ your own data folder, so it is available in every design:</p>
 <p>To share a part, copy its file into someone else&rsquo;s folder. RayCrafter cannot yet rename or delete parts
 (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/62">#62</a>). To delete one, delete its file.</p>
 
-<h2 id="report">HTML report</h2>
-<p><b>Generate report</b> writes a single HTML page about the current design and opens it in your web browser: the
-first-order numbers, the ray diagram, spot diagram, through-focus curve, MTF, ray fan and field curvature. Click the
-<b>?</b> beside a plot for an explanation of what it shows. The report goes in your computer&rsquo;s temporary folder, so
-save a copy from the browser if you want to keep it.</p>
+<h2 id="report">Web report</h2>
+<p><b>View &rarr; Web report</b> opens a page about the current design in your web browser: the first-order numbers, the
+ray diagram, an interactive 3D view, spot diagram, through-focus curve, MTF, ray fan and field curvature, plus the
+distortion plots for a finite object and the detector if there is one. Click the <b>?</b> beside a plot for an explanation
+of what it shows.</p>
+<ul class="problems">
+  <li><b>It stays up to date.</b> The page reloads itself after you change the design, at most every 10 seconds. It is
+      served to your own computer only, and stops updating when RayCrafter closes.</li>
+  <li><b>To keep or share it,</b> click <b>Save a copy to share</b> on the page. The copy is a single file with the 3D view
+      inside, which opens without RayCrafter or an internet connection.</li>
+</ul>
+<p>From Python, <a href="python-api.html#files"><code>write_report</code></a> writes the report to a file.</p>
 </main>
 </div>
 <footer>RayCrafter is open source (MIT). The software and these docs were written with the help of AI coding agents (Claude Code), directed by the project's developers.</footer>

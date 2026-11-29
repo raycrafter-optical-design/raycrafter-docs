@@ -22,10 +22,14 @@
     <a href="tour.html#window">The window</a>
     <a href="tour.html#lenses">Adding and moving lenses</a>
     <a href="tour.html#gaps">Gaps and locks</a>
+    <a href="tour.html#focal-points">Focal points and snapping</a>
     <a href="tour.html#assemblies">Assemblies and user parts</a>
+    <a href="tour.html#apertures">Apertures and the stop</a>
     <a href="tour.html#fields">Fields (beams)</a>
-    <a href="tour.html#source">The source plane</a>
+    <a href="tour.html#source">Source plane and objects</a>
+    <a href="tour.html#detector">The detector</a>
     <a href="tour.html#analysis">Analysis plots</a>
+    <a href="tour.html#view-3d">3D view</a>
     <a href="tour.html#bench">The Bench list</a>
     <a href="tour.html#undo">Undo and redo</a>
     <a href="tour.html#keys">Shortcuts</a>
@@ -41,7 +45,7 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">Known problems</h2>
-<p class="lead">RayCrafter is pre-alpha. These are the known problems in v0.0.4 at the time of writing; the current list
+<p class="lead">RayCrafter is pre-alpha. These are the known problems in v0.0.5 at the time of writing; the current list
 is on GitHub under the
 <a href="https://github.com/raycrafter-optical-design/raycrafter/issues?q=is%3Aissue+state%3Aopen+label%3A%22known+problem%22">known problem</a> label.</p>
 
@@ -50,13 +54,17 @@ is on GitHub under the
   <li><b>Exported ZMX files look wrong when opened in Zemax.</b> Even a single achromat appears with very thick, elongated surfaces. Do not rely on exported files yet. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/9">#9</a></li>
   <li><b>Fields do not survive a ZMX export and import.</b> A ZMX file holds one aperture, one object distance, and a list of angles and wavelengths, so per-field widths, vergences, offsets and colours are lost. Save a project to keep them. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/11">#11</a></li>
   <li><b>Assemblies come back as separate lenses.</b> This includes Plossl pairs. The optics are right, but the lenses no longer move as one. Save a project to keep them. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/12">#12</a></li>
-  <li><b>Apertures in air are not modelled.</b> Baffles and cube faces in an imported file are left out, with a note, so RayCrafter may pass rays that Zemax blocks. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/22">#22</a></li>
+  <li><b>Apertures in air are not imported.</b> Baffles and cube faces in an imported file are left out, with a note, so RayCrafter may pass rays that Zemax blocks. You can add apertures by hand. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/22">#22</a></li>
+  <li><b>The aperture stop is not imported.</b> Importing marks no element as the stop. Exporting writes your stop only while the fields fill it. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/106">#106</a></li>
+  <li><b>The detector is not stored in ZMX files.</b> It is neither exported (with no warning) nor imported. Save a project to keep it. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/105">#105</a></li>
   <li><b>Rectangular apertures become circles.</b> An imported rectangular aperture is replaced by the circle that fits inside it, so rays near the corners are blocked. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/23">#23</a></li>
   <li><b>Folded paths are not supported.</b> Files with mirrors do not import, and folded paths cannot be built. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/60">#60</a></li>
 </ul>
 
 <h2>Building a design</h2>
 <ul class="problems">
+  <li><b>The context bar is untested on Windows and Linux.</b> It should appear as an ordinary toolbar under the title bar. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/73">#73</a></li>
+  <li><b>Selected and hovered lenses look the same.</b> Both are drawn in a darker blue. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/72">#72</a></li>
   <li><b>Concave lenses can be made to overlap.</b> Dragging or placing lenses stops their centres crossing, but concave surfaces can still overlap towards the rim. Typing a gap refuses such values. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/58">#58</a></li>
   <li><b>User parts cannot be renamed or deleted from RayCrafter.</b> Delete the part&rsquo;s <a href="files.html#parts">file</a> instead. Renaming the file does not rename the part. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/62">#62</a></li>
   <li><b>Mount type is unknown for most catalogue lenses.</b> Unknown does not mean unmounted. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/59">#59</a></li>
@@ -64,6 +72,7 @@ is on GitHub under the
 
 <h2>Accuracy of the analysis</h2>
 <ul class="problems">
+  <li><b>Field curvature swings beams about the first lens, not the stop.</b> In a scanning system the curve then does not describe the real scan. With <i>Fields fill the stop</i> on this is expected to be fixed, but it has not yet been checked. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/24">#24</a></li>
   <li><b>Collimated (afocal) output is handled poorly.</b> Focal lengths show as infinite, and Autofocus and Lock focus move the image plane to a meaningless position. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/57">#57</a></li>
   <li><b>The MTF ignores a field&rsquo;s offset.</b> Spot diagrams and ray fans include it; the MTF is calculated as if the offset at the first lens were 0. This includes the offset an angled beam picks up between the source plane and the lens. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/10">#10</a></li>
   <li><b>Side view draws some totally internally reflected rays wrongly.</b> They are drawn running on to the lens edge rather than stopping. This affects the drawing only. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/16">#16</a></li>
@@ -72,7 +81,7 @@ is on GitHub under the
 <h2>Internal issues</h2>
 <p>These are about the code rather than what you see, but they may affect speed or reliability.</p>
 <ul class="problems">
-  <li><b>Extra work while editing fields.</b> Holding an arrow on a field-window spin box makes updates roughly twice as slow as needed. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/13">#13</a></li>
+  <li><b>Extra work while editing fields.</b> Holding an arrow on a field-panel spin box makes updates roughly twice as slow as needed. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/13">#13</a></li>
   <li><b>MTF workaround for an Optiland error.</b> The code that catches an Optiland error could hide other errors. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/14">#14</a></li>
   <li><b>Code layout.</b> The Python API depends on code kept in the package for the AI agent server. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/33">#33</a></li>
 </ul>

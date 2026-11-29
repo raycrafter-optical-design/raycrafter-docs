@@ -22,10 +22,14 @@
     <a href="tour.html#window">The window</a>
     <a href="tour.html#lenses">Adding and moving lenses</a>
     <a href="tour.html#gaps">Gaps and locks</a>
+    <a href="tour.html#focal-points">Focal points and snapping</a>
     <a href="tour.html#assemblies">Assemblies and user parts</a>
+    <a href="tour.html#apertures">Apertures and the stop</a>
     <a href="tour.html#fields">Fields (beams)</a>
-    <a href="tour.html#source">The source plane</a>
+    <a href="tour.html#source">Source plane and objects</a>
+    <a href="tour.html#detector">The detector</a>
     <a href="tour.html#analysis">Analysis plots</a>
+    <a href="tour.html#view-3d">3D view</a>
     <a href="tour.html#bench">The Bench list</a>
     <a href="tour.html#undo">Undo and redo</a>
     <a href="tour.html#keys">Shortcuts</a>
@@ -41,15 +45,21 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">Python API</h2>
-<p class="lead">Everything the window does, apart from undo, can be scripted with one object, <code>Bench</code>: a row of
-lenses on an axis, some beams and an image plane.</p>
+<p class="lead">Designs can be scripted with one object, <code>Bench</code>: a row of lenses and apertures on an axis,
+some fields of light and an image plane. Almost everything the window does can be scripted, apart from undo.</p>
 
-<div class="note warn"><p><b>The API will change.</b> It is new in version 0.0.4. RayCrafter is pre-alpha, and methods may be
-renamed without warning.</p></div>
+<div class="note warn"><p><b>The API changes.</b> This page describes version 0.0.5. RayCrafter is pre-alpha, and methods may be
+renamed without warning.</p>
+<p><b>Scripts written for 0.0.4 need updating.</b> A bench now holds apertures as well as lenses, so
+<code>lenses</code> is now <code>elements</code>, <code>move_lens</code> is <code>move_element</code>,
+<code>delete_lens</code> is <code>delete_element</code>, <code>LensInfo</code> is <code>ElementInfo</code> and
+<code>lens_index</code> arguments are <code>element_index</code>. The old names no longer work.</p></div>
 
 <p>Contents: <a href="#start">Start</a> · <a href="#catalogue">Find lenses</a> · <a href="#lenses">Place and move lenses</a> ·
 <a href="#gaps">Gaps and the source plane</a> · <a href="#assemblies">Assemblies and user parts</a> ·
-<a href="#fields">Fields</a> · <a href="#focus">Focus and summary</a> · <a href="#plots">Plots</a> · <a href="#data">Raw results</a> ·
+<a href="#apertures">Apertures and the stop</a> ·
+<a href="#fields">Fields</a> · <a href="#object">Finite objects</a> · <a href="#focus">Focus and summary</a> ·
+<a href="#detector">Detector</a> · <a href="#plots">Plots</a> · <a href="#data">Raw results</a> ·
 <a href="#sweeps">Sweeps</a> · <a href="#window">Drive the window</a> · <a href="#files">Files and reports</a> ·
 <a href="#errors">Errors</a> · <a href="#reference">Reference</a></p>
 
@@ -66,8 +76,8 @@ them with <code>.savefig("name.png")</code>.</p>
 <ul>
   <li>Distances are in mm along the optical axis (z). Light travels towards larger z.</li>
   <li>Angles are in degrees, vergence in dioptres (positive converging), wavelengths in nm.</li>
-  <li>Lenses are numbered from 0 along the axis, fields from 0 in the order added. A lens&rsquo;s number changes if
-      another lens is added in front of it or the two swap places.</li>
+  <li>Elements (lenses and apertures together) are numbered from 0 along the axis, fields from 0 in the order added.
+      An element&rsquo;s number changes if another is added in front of it or the two swap places.</li>
 </ul>
 
 <h3>Make a bench</h3>
@@ -101,7 +111,7 @@ entry.focal_length, entry.clear_diameter_mm, entry.category, entry.family
 </ipython>
 
 <h2 id="lenses">Place and move lenses</h2>
-<p>Build a 2:1 beam reducer. Each call returns a <code>LensInfo</code> snapshot.</p>
+<p>Build a 2:1 beam reducer. Each call returns an <code>ElementInfo</code> snapshot.</p>
 <ipython>
 bench.add_lens("AC254-100-A")
 
@@ -110,15 +120,15 @@ bench.add_lens("AC254-050-A", front_z_mm=250)
 bench.plot("ray_diagram")
 #figure api-ray-diagram
 </ipython>
-<p><code>move_lens</code> behaves like a drag: lenses stop at their neighbours, and swap places if pushed past them.
+<p><code>move_element</code> behaves like a drag: lenses stop at their neighbours, and swap places if pushed past them.
 Snapshots do not update, so read
-<code>bench.lenses</code> again after an edit.</p>
+<code>bench.elements</code> again after an edit.</p>
 <ipython>
-bench.move_lens(1, front_z_mm=245).front_z_mm
+bench.move_element(1, front_z_mm=245).front_z_mm
 
-bench.move_lens(1, front_z_mm=90).front_z_mm  # push it past the other lens: they swap
+bench.move_element(1, front_z_mm=90).front_z_mm  # push it past the other lens: they swap
 
-[(lens.index, lens.part_number, lens.front_z_mm) for lens in bench.lenses]
+[(e.index, e.part_number, e.front_z_mm) for e in bench.elements]
 </ipython>
 <p>Flip and delete work by index. An ideal (paraxial) lens takes any focal length.</p>
 <ipython>
@@ -130,18 +140,56 @@ bench.flip_lens(0).flipped
 
 bench.add_paraxial_lens(150, front_z_mm=250).part_number
 
-bench.delete_lens(1)
+bench.delete_element(1)
 
-len(bench.lenses)
+len(bench.elements)
 </ipython>
 
 <p>A snapshot also describes the part and the air behind it:</p>
 <ipython>
-lens = Bench().lenses[0]
+lens = Bench().elements[0]
 
 lens.part_number, lens.vendor, lens.focal_length_mm, lens.clear_diameter_mm
 
 lens.surface_range, lens.gap_after_mm, lens.gap_after_locked
+</ipython>
+
+<h3>Replace a lens</h3>
+<p><code>replace_lens</code> swaps a lens for another, keeping its rear principal plane where it was. Give a part number or
+a paraxial focal length.</p>
+<ipython>
+sketch = Bench(empty=True)
+
+sketch.add_paraxial_lens(200);
+
+sketch.autofocus()
+
+real = sketch.replace_lens(0, "AC254-200-A")
+
+real.part_number, round(real.front_z_mm, 2)
+
+round(sketch.autofocus(), 2)  # the focus has hardly moved
+</ipython>
+
+<h3>Focal points and foci</h3>
+<p><code>key_planes</code> lists the focal points of every lens and assembly, and the places where the selected field comes
+to a focus. <code>move_element_to</code> puts an element exactly somewhere, or refuses.</p>
+<ipython>
+scope = Bench(empty=True)
+
+scope.add_paraxial_lens(10);
+scope.add_paraxial_lens(200);
+scope.set_image_z(600)
+
+scope.move_element_to(1, front_z_mm=330).front_z_mm
+
+for plane in scope.key_planes():
+    print(f"{plane.z_mm:7.1f}  {plane.label}")
+
+target = next(p for p in scope.key_planes() if p.label == "F of Paraxial f=+200 mm")
+
+# put the objective's rear focal plane (10 mm behind it) on the tube lens's front focal point
+scope.move_element_to(0, front_z_mm=target.z_mm - 10).front_z_mm
 </ipython>
 
 <h2 id="gaps">Gaps and the source plane</h2>
@@ -156,15 +204,15 @@ bench.add_lens("AC254-050-A");
 
 bench.set_gap(0, 130).gap_after_mm
 
-[lens.front_z_mm for lens in bench.lenses]
+[e.front_z_mm for e in bench.elements]
 </ipython>
 <p>A locked gap keeps its length. Lenses joined by locked gaps move together.</p>
 <ipython>
 bench.lock_gap(0).gap_after_locked
 
-bench.move_lens(0, front_z_mm=120);
+bench.move_element(0, front_z_mm=120);
 
-[lens.front_z_mm for lens in bench.lenses]
+[e.front_z_mm for e in bench.elements]
 
 bench.set_gap(0, 100)  # raises
 
@@ -180,9 +228,31 @@ bench.lock_source_gap(False)
 
 bench.set_source_gap(50)
 
-bench.source_z_mm, bench.lenses[0].front_z_mm
+bench.source_z_mm, bench.elements[0].front_z_mm
 </ipython>
 <p><code>set_source_z</code> moves the source plane itself, leaving the lenses where they are.</p>
+
+<h3>Optimise a gap</h3>
+<p><code>optimise_gap</code> finds, and by default sets, the gap behind an element that collimates the light
+(<code>"collimate"</code>) or gives the smallest spot on the image plane (<code>"focus"</code>), using real rays of the
+selected field. Element index &minus;1 means the gap from the source plane.</p>
+<ipython>
+reducer = Bench(empty=True)
+
+reducer.add_lens("AC254-100-A");
+reducer.add_lens("AC254-050-A");
+
+result = reducer.optimise_gap(0, "collimate", apply=False)  # only look
+
+round(result.gap_after_mm, 3), round(result.merit_after, 1), result.merit_unit
+
+# would turning a lens round do clearly better?
+result.flip_element_index, round(result.flipped_gap_mm, 3), round(result.flipped_merit, 1)
+
+reducer.optimise_gap(0, "collimate", flip_if_better=True);  # flip it, and set that gap
+
+round(reducer.elements[0].gap_after_mm, 3), reducer.elements[1].flipped
+</ipython>
 
 <h2 id="assemblies">Assemblies and user parts</h2>
 <p>An <b>assembly</b> is a run of neighbouring lenses that moves and flips as one. The gaps inside it are locked. Save
@@ -196,7 +266,7 @@ relay.set_gap(0, 200);
 
 relay.make_assembly(0, 1, name="4f relay")
 
-[(lens.assembly, lens.assembly_name) for lens in relay.lenses]
+[(e.assembly, e.assembly_name) for e in relay.elements]
 
 relay.save_user_part(0, "4f relay", overwrite=True)
 
@@ -204,31 +274,63 @@ relay.user_parts()
 
 other = Bench(empty=True)
 
-[lens.front_z_mm for lens in other.insert_user_part("4f relay", front_z_mm=60)]
+[e.front_z_mm for e in other.insert_user_part("4f relay", front_z_mm=60)]
 </ipython>
 <p>User parts are small files in your own application-data folder (this page&rsquo;s examples use a temporary one), so
 they are shared between designs. <code>flip_assembly</code> turns an assembly round, and <code>split_assembly</code>
 dissolves it.</p>
 
 <h3>Plössl pairs</h3>
-<p>Two identical positive catalogue lenses that are close together can be snapped into a Plössl pair, which is an
-assembly.</p>
+<p><code>make_plossl</code> turns one positive catalogue lens into a Plössl pair: two copies of it facing each other, made
+into an assembly.</p>
 <ipython>
 pair = Bench(empty=True)
 
 pair.add_lens("AC254-100-A");
-pair.add_lens("AC254-100-A");
 
 pair.make_plossl(0)
 
-[(lens.front_z_mm, lens.flipped, lens.assembly_name) for lens in pair.lenses]
+[(e.front_z_mm, e.flipped, e.assembly_name) for e in pair.elements]
 
 pair.plot("ray_diagram")
 #figure api-plossl
 
 pair.split_assembly(0)
 
-[lens.assembly_name for lens in pair.lenses]
+[e.assembly_name for e in pair.elements]
+</ipython>
+
+<h2 id="apertures">Apertures and the stop</h2>
+<p>An aperture is an element like a lens. Without a diameter it is open and blocks nothing. Make it (or a lens) the
+aperture stop, and the fields can be aimed to fill it.</p>
+<ipython>
+iris_bench = Bench(empty=True)
+
+iris_bench.add_paraxial_lens(100, front_z_mm=80);
+iris_bench.add_paraxial_lens(100, front_z_mm=280);
+
+iris = iris_bench.add_aperture(front_z_mm=130, diameter_mm=6)
+
+iris.kind, iris.index, iris.clear_diameter_mm
+
+iris_bench.add_field(angle_deg=3, colour="#d62728");
+
+iris_bench.set_stop(iris.index)
+
+iris_bench.set_fields_fill_stop(True)
+
+info = iris_bench.stop_info()
+
+info.element_index, info.warnings
+
+info.fields  # what the stop sets for each field
+
+iris_bench.set_image_z(380)
+
+iris_bench.plot("ray_diagram")
+#figure api-stop
+
+iris_bench.set_aperture(iris.index, diameter_mm=3).clear_diameter_mm
 </ipython>
 
 <h2 id="fields">Fields (beams)</h2>
@@ -254,6 +356,44 @@ bench.select_field(0)
 
 bench.selected_field_index
 </ipython>
+<p>A colour given by hand switches the design to your own colours. <code>set_colour_rule</code> colours all fields by
+<code>"wavelength"</code>, <code>"angle"</code>, <code>"offset"</code> or <code>"custom"</code>, and
+<code>set_rays_per_field</code> sets how many rays are drawn.</p>
+<ipython>
+bench.set_colour_rule("angle");
+
+bench.set_rays_per_field(7)
+
+bench.colour_rule, bench.rays_per_field
+</ipython>
+
+<h2 id="object">Finite objects and distortion</h2>
+<p><code>set_finite_object</code> turns every field into a point of an object on the source plane, with a height and a
+numerical aperture. <code>new_design(example="Basic microscope")</code> starts from a ready-made one.</p>
+<ipython>
+microscope = Bench(empty=True)
+
+microscope.new_design(discard_unsaved=True, example="Basic microscope")
+
+[(f.kind, f.height_y_mm, f.numerical_aperture) for f in microscope.fields]
+
+s = microscope.summary()
+
+s.magnification, s.chief_ray_image_mm
+
+microscope.replace_lens(1, "AC254-200-A");
+
+microscope.set_field(1, height_y_mm=0.8);
+
+microscope.autofocus();
+
+d = microscope.distortion()
+
+d.magnification, d.max_distortion_percent
+
+microscope.plot("grid_distortion")
+#figure api-grid-distortion
+</ipython>
 
 <h2 id="focus">Focus and summary</h2>
 <p><code>autofocus</code> moves the image plane to the smallest RMS spot of the selected field and returns its z.</p>
@@ -270,8 +410,11 @@ bench.autofocus();
 </ipython>
 
 <h2 id="plots">Plots</h2>
-<p><code>plot(kind)</code> draws any of six figures. The ray and spot diagrams show every field. The others show the
-selected field, or the one given by <code>field_index</code>.</p>
+<p><code>plot(kind)</code> draws one of these figures: <code>"ray_diagram"</code>, <code>"spot_diagram"</code>,
+<code>"detector"</code>, <code>"through_focus"</code>, <code>"mtf"</code>, <code>"ray_fan"</code>,
+<code>"field_curvature"</code>, <code>"grid_distortion"</code> and <code>"distortion"</code>. The ray, spot and detector
+plots show every field. Through-focus, MTF, ray fan and field curvature show the selected field, or the one given by
+<code>field_index</code>. The distortion plots need a <a href="#object">finite object</a>.</p>
 <ipython>
 bench.plot("ray_diagram")
 #figure api-fields-rays
@@ -290,6 +433,24 @@ bench.plot("ray_fan", field_index=1)
 
 bench.plot("field_curvature")
 #figure api-field-curvature
+</ipython>
+
+<h2 id="detector">Detector</h2>
+<p><code>set_detector</code> puts a sensor on the image plane. <code>detector_fractions</code> gives, for each field, the
+share of its light that lands on it.</p>
+<ipython>
+bench.set_detector(width_mm=4, height_mm=3)
+
+bench.set_image_z(bench.image_z_mm + 12)
+
+bench.detector_fractions()
+
+bench.plot("detector")
+#figure api-detector
+
+bench.remove_detector()
+
+bench.autofocus();
 </ipython>
 
 <h2 id="data">Raw results as NumPy arrays</h2>
@@ -348,7 +509,7 @@ for part in ("LA1509-A", "AC254-100-A"):
     for _ in range(2):
         test.autofocus()
         s = test.summary()
-        print(f"{part:12} flipped={test.lenses[0].flipped!s:5}  "
+        print(f"{part:12} flipped={test.elements[0].flipped!s:5}  "
               f"RMS = {s.rms_spot_radius_um[0]:7.2f} µm   Airy = {s.airy_radius_um[0]:.2f} µm")
         test.flip_lens(0)
 </ipython>
@@ -399,17 +560,17 @@ live.autofocus()
 </ipython>
 <p>Move a lens from the script and the window follows:</p>
 <ipython>
-live.move_lens(1, front_z_mm=140);
+live.move_element(1, front_z_mm=140);
 
 live.autofocus()
 #screenshot api-window-moved
 </ipython>
 <h3>Which index is which?</h3>
-<p>The <b>Bench</b> list in the window shows every lens and field with the index the API uses. Selecting a row highlights
-it in the side view. Here lens 1 is selected.</p>
+<p>The <b>Bench</b> list in the window (<b>View &rarr; View bench</b>) shows every element and field with the index the API
+uses. Selecting a row highlights it in the side view. Here element 1 is selected.</p>
 <ipython>
 #bench-viewer
-[(lens.index, lens.part_number) for lens in live.lenses]
+[(e.index, e.part_number) for e in live.elements]
 #screenshot api-viewer
 </ipython>
 
@@ -430,7 +591,7 @@ bench.has_unsaved_changes
 
 again = Bench.from_project("reducer.raycrafter")
 
-len(again.lenses), len(again.fields)
+len(again.elements), len(again.fields)
 </ipython>
 <p>Zemax <code>.zmx</code> files are for exchanging designs with other programs. Exporting one does not count as saving,
 because it <a href="files.html#export">cannot hold everything</a>. <code>load_zmx</code> imports a file and returns a
@@ -476,7 +637,7 @@ bench.new_design()  # raises
 <h2 id="reference">Reference</h2>
 <p>The full docstrings are in
 <a href="https://github.com/raycrafter-optical-design/raycrafter/blob/main/raycrafter/api.py"><code>raycrafter/api.py</code></a>
-and, next to it, <code>gap_methods.py</code>, <code>assembly_methods.py</code> and <code>design_files.py</code>. Or type
+and, next to it, <code>design_files.py</code> and the <code>*_methods.py</code> files. Or type
 <code>bench.add_lens?</code> in IPython. Arguments in [brackets] are optional.</p>
 <div class="table"><table>
 <tr><th>Create</th><th></th></tr>
@@ -486,40 +647,54 @@ and, next to it, <code>gap_methods.py</code>, <code>assembly_methods.py</code> a
 <tr><td><code>Bench.from_zmx(file_path)</code></td><td>Headless bench from a Zemax file</td></tr>
 <tr><th>Read</th><th></th></tr>
 <tr><td><code>catalog</code>, <code>search_lenses([query, min_focal_length_mm, max_focal_length_mm, min_diameter_mm, category])</code></td><td>Catalogue entries</td></tr>
-<tr><td><code>lenses</code>, <code>fields</code></td><td>Lists of <code>LensInfo</code>, <code>FieldInfo</code></td></tr>
+<tr><td><code>elements</code>, <code>fields</code></td><td>Lists of <code>ElementInfo</code>, <code>FieldInfo</code></td></tr>
 <tr><td><code>image_z_mm</code>, <code>selected_field_index</code></td><td>Image plane, selected field</td></tr>
 <tr><td><code>source_z_mm</code>, <code>source_gap_mm</code>, <code>source_gap_locked</code></td><td>Source plane</td></tr>
+<tr><td><code>colour_rule</code>, <code>rays_per_field</code></td><td>How fields are drawn</td></tr>
+<tr><td><code>stop_index</code>, <code>stop_info()</code>, <code>detector</code></td><td>Aperture stop, detector</td></tr>
+<tr><td><code>key_planes()</code></td><td>Focal points and foci</td></tr>
 <tr><td><code>is_connected</code>, <code>has_unsaved_changes</code></td><td>Booleans</td></tr>
 <tr><td><code>project_path</code>, <code>imported_from</code>, <code>modified_since_import</code></td><td>Where the design came from</td></tr>
 <tr><td><code>state()</code></td><td>Copy of the whole design</td></tr>
-<tr><th>Lenses</th><th></th></tr>
+<tr><th>Lenses and apertures</th><th></th></tr>
 <tr><td><code>add_lens(part_number, [front_z_mm])</code></td><td>Add a catalogue lens</td></tr>
 <tr><td><code>add_paraxial_lens(focal_length_mm, [front_z_mm])</code></td><td>Add an ideal thin lens</td></tr>
-<tr><td><code>move_lens(lens_index, front_z_mm)</code></td><td>Move, as by dragging</td></tr>
-<tr><td><code>flip_lens(lens_index)</code>, <code>delete_lens(lens_index)</code></td><td>Turn round, remove</td></tr>
+<tr><td><code>add_aperture([front_z_mm, diameter_mm])</code></td><td>Add an aperture (open without a diameter)</td></tr>
+<tr><td><code>set_aperture(element_index, [diameter_mm])</code></td><td>Set its diameter, or open it</td></tr>
+<tr><td><code>move_element(element_index, front_z_mm)</code></td><td>Move, as by dragging</td></tr>
+<tr><td><code>move_element_to(element_index, front_z_mm)</code></td><td>Put exactly there, or refuse</td></tr>
+<tr><td><code>replace_lens(element_index, [part_number, paraxial_focal_length_mm, plossl_pair])</code></td><td>Swap a lens in place</td></tr>
+<tr><td><code>flip_lens(element_index)</code>, <code>delete_element(element_index)</code></td><td>Turn round, remove</td></tr>
 <tr><th>Gaps and source plane</th><th></th></tr>
-<tr><td><code>set_gap(lens_index, gap_mm)</code></td><td>Set the gap behind a lens</td></tr>
-<tr><td><code>lock_gap(lens_index, [locked])</code></td><td>Lock or unlock it</td></tr>
+<tr><td><code>set_gap(element_index, gap_mm)</code></td><td>Set the gap behind an element</td></tr>
+<tr><td><code>lock_gap(element_index, [locked])</code></td><td>Lock or unlock it</td></tr>
+<tr><td><code>optimise_gap(element_index, [goal, apply, lock, flip_if_better, measure_after_element_index])</code></td><td>Collimate or focus by setting a gap</td></tr>
 <tr><td><code>set_source_gap(gap_mm)</code>, <code>lock_source_gap([locked])</code></td><td>Gap in front of the first lens</td></tr>
 <tr><td><code>set_source_z(source_z_mm)</code></td><td>Move the source plane</td></tr>
 <tr><th>Assemblies and user parts</th><th></th></tr>
-<tr><td><code>make_assembly(first_lens_index, last_lens_index, [name])</code></td><td>Group neighbouring lenses</td></tr>
-<tr><td><code>flip_assembly(lens_index)</code>, <code>split_assembly(lens_index)</code></td><td>Turn round, dissolve</td></tr>
-<tr><td><code>make_plossl(lens_index)</code></td><td>Make a Plössl pair</td></tr>
-<tr><td><code>save_user_part(lens_index, name, [overwrite])</code></td><td>Save an assembly</td></tr>
+<tr><td><code>make_assembly(first_element_index, last_element_index, [name])</code></td><td>Group neighbouring elements</td></tr>
+<tr><td><code>flip_assembly(element_index)</code>, <code>split_assembly(element_index)</code></td><td>Turn round, dissolve</td></tr>
+<tr><td><code>make_plossl(element_index)</code></td><td>Make a Plössl pair from a lens</td></tr>
+<tr><td><code>save_user_part(element_index, name, [overwrite])</code></td><td>Save an assembly</td></tr>
 <tr><td><code>user_parts()</code>, <code>insert_user_part(name, front_z_mm)</code></td><td>List, insert</td></tr>
-<tr><th>Fields and image plane</th><th></th></tr>
-<tr><td><code>set_field(field_index, [diameter_mm, angle_deg, vergence_dioptres, offset_mm, wavelength_nm, colour])</code></td><td>Change a field</td></tr>
+<tr><th>Fields, stop, detector and image plane</th><th></th></tr>
+<tr><td><code>set_field(field_index, [diameter_mm, angle_deg, vergence_dioptres, offset_mm, wavelength_nm, colour, height_x_mm, height_y_mm, numerical_aperture])</code></td><td>Change a field</td></tr>
 <tr><td><code>add_field([...])</code></td><td>Copy the selected field, with changes</td></tr>
 <tr><td><code>remove_fields(field_indices)</code>, <code>select_field(field_index)</code></td><td>Remove, select</td></tr>
+<tr><td><code>set_finite_object([finite])</code></td><td>Object points, or beams</td></tr>
+<tr><td><code>set_colour_rule(rule)</code>, <code>set_rays_per_field(ray_count)</code></td><td>Colours, rays drawn</td></tr>
+<tr><td><code>set_stop([element_index])</code>, <code>set_fields_fill_stop([fill])</code></td><td>Choose the stop, fill it</td></tr>
+<tr><td><code>set_detector([shape, diameter_mm, width_mm, height_mm])</code>, <code>remove_detector()</code></td><td>Sensor on the image plane</td></tr>
 <tr><td><code>set_image_z(image_z_mm)</code>, <code>autofocus()</code></td><td>Place the image plane</td></tr>
 <tr><th>Analyses</th><th></th></tr>
 <tr><td><code>summary()</code></td><td><code>DesignSummary</code></td></tr>
 <tr><td><code>spots()</code></td><td>One spot result per field</td></tr>
 <tr><td><code>through_focus([field_index])</code>, <code>mtf([field_index])</code>, <code>ray_fan([field_index])</code>, <code>field_curvature([field_index])</code></td><td>Result arrays</td></tr>
+<tr><td><code>distortion([field_index, reference, grid_points])</code></td><td>Grid distortion of a finite object</td></tr>
+<tr><td><code>detector_fractions()</code></td><td>Share of each field&rsquo;s light on the detector</td></tr>
 <tr><td><code>plot(kind, [field_index])</code></td><td>matplotlib <code>Figure</code></td></tr>
 <tr><th>Files</th><th></th></tr>
-<tr><td><code>new_design([discard_unsaved])</code></td><td>Start again</td></tr>
+<tr><td><code>new_design([discard_unsaved, example])</code></td><td>Start again, or from an example</td></tr>
 <tr><td><code>save_project([file_path, forget_import])</code></td><td>Save the whole design</td></tr>
 <tr><td><code>load_project(file_path, [discard_unsaved])</code></td><td>Open a project</td></tr>
 <tr><td><code>load_zmx(file_path, [discard_unsaved])</code>, <code>save_zmx(file_path)</code></td><td>Import, export Zemax files</td></tr>

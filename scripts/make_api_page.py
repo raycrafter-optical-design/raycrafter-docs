@@ -74,7 +74,7 @@ def run_window(work_dir: Path) -> None:
         for request in work_dir.glob("*.viewer"):
             window.open_bench_viewer()
             viewer = window.bench_viewer
-            viewer.tree.setCurrentItem(viewer.lens_section.child(1))  # as if clicked
+            viewer.tree.setCurrentItem(viewer.element_section.child(1))  # as if clicked
             request.unlink()
         for request in work_dir.glob("*.shot"):
             window.update_timer.stop()
