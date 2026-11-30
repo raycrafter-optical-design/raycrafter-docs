@@ -14,30 +14,95 @@
 </header>
 <div class="wrap">
 <nav>
-  <b>Pages</b>
   <a href="index.html">What is RayCrafter?</a>
   <a href="install.html">Install and start</a>
-  <a href="tour.html">A tour</a>
-  <div class="sub">
-    <a href="tour.html#window">The window</a>
-    <a href="tour.html#examples">Example designs</a>
-    <a href="tour.html#lenses">Adding and moving lenses</a>
-    <a href="tour.html#gaps">Gaps and locks</a>
-    <a href="tour.html#focal-points">Focal points and snapping</a>
-    <a href="tour.html#assemblies">Assemblies and user parts</a>
-    <a href="tour.html#apertures">Apertures and the stop</a>
-    <a href="tour.html#fields">Fields (beams)</a>
-    <a href="tour.html#source">Source plane and objects</a>
-    <a href="tour.html#detector">The detector</a>
-    <a href="tour.html#analysis">Analysis plots</a>
-    <a href="tour.html#designs">Named designs</a>
-    <a href="tour.html#teaching">Teaching overlays</a>
-    <a href="tour.html#tutorials">Optics tutorials</a>
-    <a href="tour.html#view-3d">3D view</a>
-    <a href="tour.html#bench">The Bench list</a>
-    <a href="tour.html#undo">Undo and redo</a>
-    <a href="tour.html#keys">Shortcuts</a>
-  </div>
+  <details open>
+    <summary>Quickstart</summary>
+    <div class="sub">
+      <a href="tour.html#window">The window</a>
+      <a href="tour.html#menus">Menus</a>
+      <a href="tour.html#examples">Example designs</a>
+    </div>
+  </details>
+  <details open>
+    <summary>A tour</summary>
+    <div class="sub">
+      <details open>
+        <summary>Tools</summary>
+        <div class="sub">
+          <a href="tour.html#palette">Tool palette</a>
+          <a href="tour.html#focus">Focus</a>
+        </div>
+      </details>
+      <details open>
+        <summary>Lenses</summary>
+        <div class="sub">
+          <a href="tour.html#add-lens">Add a catalogue lens</a>
+          <a href="tour.html#paraxial">Add an ideal lens</a>
+          <a href="tour.html#move-lens">Move, flip and delete</a>
+          <a href="tour.html#replace">Replace a lens</a>
+          <a href="tour.html#focal-points">Focal points and snapping</a>
+          <a href="tour.html#on-focus">Is a plane on a focal point?</a>
+        </div>
+      </details>
+      <details open>
+        <summary>Gaps and locks</summary>
+        <div class="sub">
+          <a href="tour.html#type-gap">Type a gap</a>
+          <a href="tour.html#lock-gap">Lock a gap</a>
+          <a href="tour.html#optimise-gap">Let RayCrafter find a gap</a>
+          <a href="tour.html#lock-image-gap">Lock the gap to the image plane</a>
+          <a href="tour.html#locks-add-delete">Locks when adding or deleting</a>
+        </div>
+      </details>
+      <details open>
+        <summary>Assemblies and user parts</summary>
+        <div class="sub">
+          <a href="tour.html#make-assembly">Make an assembly</a>
+          <a href="tour.html#flip-assembly">Flip, split or delete</a>
+          <a href="tour.html#user-parts">User parts</a>
+          <a href="tour.html#plossl">Plossl pairs</a>
+        </div>
+      </details>
+      <details open>
+        <summary>Apertures and the detector</summary>
+        <div class="sub">
+          <a href="tour.html#add-aperture">Add an aperture</a>
+          <a href="tour.html#stop">Choose the aperture stop</a>
+          <a href="tour.html#fill-stop">Make the fields fill the stop</a>
+          <a href="tour.html#back-aperture">Mark a back aperture</a>
+          <a href="tour.html#detector">The detector</a>
+        </div>
+      </details>
+      <details open>
+        <summary>Fields and the source plane</summary>
+        <div class="sub">
+          <a href="tour.html#fields">Fields (beams)</a>
+          <a href="tour.html#source">The source plane</a>
+          <a href="tour.html#move-source">Move the source plane</a>
+          <a href="tour.html#offset">Beam offset</a>
+          <a href="tour.html#finite-object">A finite object</a>
+          <a href="tour.html#microscope">Example: a basic microscope</a>
+        </div>
+      </details>
+      <details open>
+        <summary>Beginner tools</summary>
+        <div class="sub">
+          <a href="tour.html#teaching">Teaching overlays</a>
+          <a href="tour.html#tutorials">Optics tutorials</a>
+        </div>
+      </details>
+      <details open>
+        <summary>Designs and views</summary>
+        <div class="sub">
+          <a href="tour.html#designs">Named designs</a>
+          <a href="tour.html#view-3d">3D view</a>
+          <a href="tour.html#bench">The Bench list</a>
+        </div>
+      </details>
+      <a href="tour.html#keys">Shortcuts</a>
+    </div>
+  </details>
   <a href="analyses.html" class="here">Analysis plots</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
@@ -53,7 +118,7 @@
 <h2 style="margin-top:10px">Analysis plots</h2>
 <p class="lead">What each plot under the side view shows, and the other results RayCrafter works out.</p>
 
-<p>Contents: <a href="#about">About the plots</a> · <a href="#focus">Image and focus</a> ·
+<p>Contents: <a href="#layout">Where the plots are</a> · <a href="#about">About the plots</a> · <a href="#focus">Image and focus</a> ·
 <a href="#contrast">Contrast and wavefront</a> · <a href="#field">Across the field</a> ·
 <a href="#distortion">Distortion</a> · <a href="#vignetting">Vignetting</a> · <a href="#back-aperture">Back aperture</a> ·
 <a href="#colour">Colour</a> · <a href="#collimated">Collimated output</a> ·
@@ -61,6 +126,18 @@
 
 <div class="note warn"><p><b>Check important results elsewhere.</b> RayCrafter is pre-alpha and has not yet been
 validated in detail against Zemax. See <a href="known-problems.html#accuracy">known problems</a>.</p></div>
+
+<h2 id="layout">Where the plots are</h2>
+<p>Under the side view are three groups of plots. Click a tab to choose what each group shows:</p>
+<div class="table"><table>
+<tr><th>Group</th><th>Tabs</th></tr>
+<tr><td>Left</td><td>Spot, Through-focus, Focus rays, Detector, PSF</td></tr>
+<tr><td>Middle</td><td>MTF, Ray fan, Footprint, RMS/field, Vignetting</td></tr>
+<tr><td>Right</td><td>Field curvature, Distortion, Back aperture, Strehl/field, Colour</td></tr>
+</table></div>
+<p>While you add a catalogue lens or edit fields, the lens browser or field panel takes the place of the right-hand group.
+The plots are described below, starting with the common rules.</p>
+<figure><a href="img/through-focus.png" title="Open full size"><img src="img/through-focus.png" alt="The window with the through-focus tab selected"></a><figcaption>The Through-focus tab.</figcaption></figure>
 
 <h2 id="about">About the plots</h2>
 <ul>

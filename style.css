@@ -49,6 +49,21 @@ nav .sub { margin: 3px 0 6px 12px; border-left: 1px solid var(--border); padding
 nav .sub a { font-size: 14.5px; color: var(--text-secondary); padding: 2px 8px; }
 nav .sub a:hover { color: var(--text); }
 
+/* Groups in the contents list open and close. The arrow in the heading shows which. */
+nav details { margin: 3px 0 4px 6px; }
+nav details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px;
+  padding: 4px 9px; border: 1px solid transparent; border-radius: 8px; font-size: 15px; font-style: italic;
+  color: var(--text-secondary); }
+nav details > summary::-webkit-details-marker { display: none; }
+nav details > summary::before { content: "\25B8"; flex: none; width: 10px; font-size: 11px; font-style: normal;
+  color: var(--medallion-ring); }
+nav details[open] > summary::before { content: "\25BE"; }
+nav details > summary:hover { background: var(--panel); color: var(--text); }
+nav details > summary:focus-visible { outline-offset: -2px; }
+nav details > .sub { margin: 2px 0 4px 10px; }
+nav details details { margin: 2px 0 2px 0; }
+nav details details > summary { font-size: 14.5px; }
+
 /* The page itself: one sheet of paper. */
 main { min-width: 0; background: var(--paper); border: 1px solid var(--border); border-radius: 8px;
   padding: 18px 36px 48px; box-shadow: var(--shadow); }
@@ -59,7 +74,7 @@ h2, h3 { font-weight: 600; line-height: 1.25; }
 /* Section headings are ruled off, like the titles of the software's panels. */
 h2 { font-size: 28px; margin: 46px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 h3 { font-size: 20px; margin: 28px 0 4px; }
-p, li { max-width: 72ch; }
+/* Text runs the full width of the sheet, the same as the pictures, so the two line up. */
 li::marker { color: var(--medallion-ring); }
 .lead { color: var(--text-secondary); font-size: 19.5px; }
 
@@ -69,7 +84,7 @@ figure a { display: block; }
 figure img { display: block; width: 100%; height: auto; padding: 5px; background: var(--panel);
   border: 1px solid var(--canvas-border); border-radius: 8px; box-shadow: var(--shadow); }
 figure.small img { max-width: 490px; }
-figcaption { font-size: 15.5px; font-style: italic; color: var(--text-secondary); margin-top: 8px; max-width: 72ch; }
+figcaption { font-size: 15.5px; font-style: italic; color: var(--text-secondary); margin-top: 8px; }
 
 /* Numbered steps, each number in a medallion. */
 .steps { counter-reset: s; padding: 0; list-style: none; }
@@ -92,7 +107,7 @@ kbd { display: inline-block; font: 0.76em/1.5 var(--mono); background: var(--med
   border: 1px solid var(--medallion-ring); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; }
 
 .note { background: var(--accent-tint); border: 1px solid var(--border); border-left: 4px solid var(--accent);
-  border-radius: 8px; padding: 12px 16px; margin: 18px 0; max-width: 72ch; }
+  border-radius: 8px; padding: 12px 16px; margin: 18px 0; }
 .note p { margin: 4px 0; }
 .note.warn { background: var(--warn-tint); border-left-color: var(--warn); }
 .note code { background: var(--paper); }
@@ -118,7 +133,6 @@ footer svg { display: block; width: 22px; height: 22px; fill: currentColor; }
   header .brand span::before { margin-right: 7px; }
   .wrap { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 0 10px; }
   nav { position: static; max-height: none; }
-  nav .sub { display: flex; flex-wrap: wrap; }
   main { padding: 8px 16px 32px; }
 }
 @media print {
