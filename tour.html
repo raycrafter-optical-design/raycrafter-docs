@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A tour · RayCrafter docs</title>
-<meta name="description" content="A tour of the RayCrafter window: tools, lenses, apertures, fields, the detector and analysis plots.">
+<meta name="description" content="A tour of the RayCrafter window: tools, lenses, apertures, fields, the detector, named designs, teaching overlays and tutorials.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,6 +20,7 @@
   <a href="tour.html" class="here">A tour</a>
   <div class="sub">
     <a href="tour.html#window">The window</a>
+    <a href="tour.html#examples">Example designs</a>
     <a href="tour.html#lenses">Adding and moving lenses</a>
     <a href="tour.html#gaps">Gaps and locks</a>
     <a href="tour.html#focal-points">Focal points and snapping</a>
@@ -29,11 +30,16 @@
     <a href="tour.html#source">Source plane and objects</a>
     <a href="tour.html#detector">The detector</a>
     <a href="tour.html#analysis">Analysis plots</a>
+    <a href="tour.html#designs">Named designs</a>
+    <a href="tour.html#teaching">Teaching overlays</a>
+    <a href="tour.html#tutorials">Optics tutorials</a>
     <a href="tour.html#view-3d">3D view</a>
     <a href="tour.html#bench">The Bench list</a>
     <a href="tour.html#undo">Undo and redo</a>
     <a href="tour.html#keys">Shortcuts</a>
   </div>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
@@ -45,21 +51,25 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">A tour</h2>
-<p class="lead">What is on the screen, and how to use it. This describes RayCrafter 0.0.5.</p>
+<p class="lead">What is on the screen, and how to use it.</p>
 
 <h2 id="window">The window</h2>
 <h3 id="side-view">Side view, tools and plots</h3>
 <p>The top part is the <b>side view</b>: the optical axis seen from the side, with light travelling left to right, a brown
 dashed line for the source plane and a green dashed line for the image plane. The distances between things are written
 along the bottom. The glyph in the bottom-left corner shows that z runs to the right and y up; every length on the bench
-is in mm. Below the side view are three groups of <a href="#analysis">plots</a>. A line along the bottom gives the image
-position, RMS spot size, focal length (EFL), back focal length, f-number and Airy radius, and any warnings.</p>
-<figure><a href="img/main-window.png" title="Open full size"><img src="img/main-window.png" alt="The main window: tool palette on the left, side view with two achromats and two beams, and spot, MTF and field curvature plots"></a><figcaption>Two achromatic doublets, with an on-axis beam (blue) and a beam at 3&deg; (green).</figcaption></figure>
+is in mm. Below the side view are three groups of <a href="#analysis">plots</a>, each with its own tabs.</p>
+<p>The status bar along the bottom gives the image position, RMS spot size, focal length (EFL), back focal length,
+f-number and Airy radius, and any warnings. While the light leaves the last lens
+<a href="analyses.html#collimated">collimated</a>, it describes that beam instead. The button at its right end gives the
+<a href="analyses.html#glass">transmission and pulse dispersion</a> of the lenses.</p>
+<figure><a href="img/main-window.png" title="Open full size"><img src="img/main-window.png" alt="The main window: tool palette on the left, side view with two achromats and two beams, and spot, MTF and field curvature plots, with transmission and dispersion in the status bar"></a><figcaption>Two achromatic doublets, with an on-axis beam (blue) and a beam at 3&deg; (green).</figcaption></figure>
 
 <h3 id="tools">Tools and the context bar</h3>
-<p>The narrow <b>tool palette</b> on the left holds the tools. One is active at a time. The <b>context bar</b> across the
+<p>The narrow <b>tool palette</b> on the left holds the tools, each with its name under it. One is active at a time. The <b>context bar</b> across the
 top shows the settings of the active tool, or of what you have selected. On a Mac it sits in the window&rsquo;s title bar.
-At its right end are the design&rsquo;s name and the <a href="#focus">Lock focus</a> button.</p>
+At its right end are the controls for <a href="#designs">named designs</a>, the project&rsquo;s name and the
+<a href="#focus">Lock focus</a> button.</p>
 <div class="table"><table>
 <tr><th>Tool (key)</th><th>What it does</th></tr>
 <tr><td>Move <kbd>V</kbd></td><td>Drag, select and right-click things on the bench. The normal tool.</td></tr>
@@ -69,20 +79,36 @@ At its right end are the design&rsquo;s name and the <a href="#focus">Lock focus
 <tr><td>Add aperture <kbd>A</kbd></td><td>Place a <a href="#apertures">variable aperture</a> (iris)</td></tr>
 <tr><td>Add detector <kbd>D</kbd></td><td>Put a <a href="#detector">detector</a> on the image plane</td></tr>
 <tr><td>Add field <kbd>R</kbd></td><td>Add and edit the <a href="#fields">light entering the bench</a></td></tr>
-<tr><td>Autofocus</td><td>Not a tool but a button: moves the image plane to best focus, once</td></tr>
+<tr><td>Focus</td><td>Not a tool but a button: <a href="#focus">autofocus</a> moves the image plane to best focus, once</td></tr>
 </table></div>
 <p><kbd>Esc</kbd> goes back to Move.</p>
 
 <h3 id="menus">Menus</h3>
 <p>A new window starts with one lens, an ACT508-200-A achromat.</p>
 <ul>
-  <li><b>File</b> starts, opens and saves designs (see <a href="files.html">Files and reports</a>). <b>New from Example</b>
-      starts from a ready-made design, such as a <a href="#microscope">basic microscope</a>.</li>
+  <li><b>File</b> starts, opens and saves designs, imports and exports Zemax files and
+      <a href="files.html#step">exports STEP files</a> for CAD (see <a href="files.html">Files and reports</a>).
+      <b>Open Recent</b> lists the last five files, and <b>New from Example</b> starts from a
+      <a href="#examples">ready-made design</a>.</li>
   <li><b>Edit</b> has <a href="#undo">Undo and Redo</a>.</li>
-  <li><b>View</b> has the <a href="files.html#report">Web report</a>, <a href="#bench">View bench</a> and
-      <a href="#view-3d">Show 3D View</a>.</li>
-  <li><b>Help</b> opens these pages.</li>
+  <li><b>View</b> has the <a href="files.html#report">Web report</a>, <a href="#bench">View bench</a>,
+      <a href="analyses.html#image-simulation">Image simulation</a>, <a href="#view-3d">Show 3D View</a> and
+      <a href="#teaching">Teaching overlays</a>.</li>
+  <li><b>Help</b> opens these pages and the <a href="#tutorials">optics tutorials</a>, and has the same
+      <a href="#examples">examples</a> as the File menu.</li>
 </ul>
+
+<h3 id="examples">Example designs</h3>
+<p><b>Help &rarr; Examples</b> (or <b>File &rarr; New from Example</b>) puts one of these on the bench, ready to change:</p>
+<div class="table"><table>
+<tr><th>Example</th><th>What it is</th></tr>
+<tr><td>Galilean beam expander</td><td>A negative and a positive lens that widen a 2.5&nbsp;mm HeNe beam 4 times</td></tr>
+<tr><td>Galilean telescope</td><td>A 10&times; telescope with a negative eyepiece, looked through by a model eye</td></tr>
+<tr><td>Keplerian telescope</td><td>The same objective and eye with a positive eyepiece, the eye at the exit pupil</td></tr>
+<tr><td>4f scan system</td><td>A scan mirror, a <a href="#plossl">Plossl</a> scan lens and a tube lens, with the scanned
+beams meeting at a <a href="#back-aperture">back aperture</a></td></tr>
+<tr><td><a href="#microscope">Basic microscope</a></td><td>An infinity-corrected microscope made of two paraxial lenses</td></tr>
+</table></div>
 
 
 <h2 id="lenses">Adding and moving lenses</h2>
@@ -122,9 +148,19 @@ instead. A lens that would overlap a neighbour is refused. For one lens of a <a 
 asked what to do about the pair.</p>
 
 <h3 id="focus">Focus</h3>
-<p><b>Autofocus</b>, at the bottom of the tool palette, moves the image plane to the best focus of the selected field.
-The <b>Lock focus</b> button (the padlock at the right of the context bar) keeps it there as you change the design, as
-long as that focus is within the side view. You can also drag the green image line.</p>
+<p><b>Focus</b> (autofocus), at the bottom of the tool palette, moves the image plane to the best focus of the selected
+field. The <b>Lock focus</b> button (the padlock at the right of the context bar) keeps it there as you change the
+design, as long as that focus is within the side view. You can also drag the green image line.</p>
+<p>Light that leaves the lenses <a href="analyses.html#collimated">collimated</a> has no focus, so the image plane goes
+somewhere else that means something:</p>
+<ul>
+  <li><b>Beams at one angle</b> (a beam expander, say): just behind the last element. If every beam is also collimated and
+      along the axis, autofocus puts the source plane on the first lens too, unless its gap is locked.</li>
+  <li><b>Beams at two or more angles, or object points:</b> where the source plane is imaged, which is where the beams
+      cross. In a 4f system with the source plane at a scan mirror, that is the back focal plane of the second lens.</li>
+</ul>
+<p><b>Lock focus</b> moves only the image plane. If there is nowhere for the image plane to go, for instance when the
+light diverges, it stays where it is.</p>
 
 
 <h2 id="gaps">Gaps and locks</h2>
@@ -184,6 +220,16 @@ They are calculated at the selected field&rsquo;s wavelength.</p>
   <li><b>Move to.</b> Right-click a lens or aperture and choose <b>Move to</b> to put it exactly on one of these planes.
       The move is refused if something is in the way.</li>
 </ul>
+
+<h3 id="on-focus">Is a plane on a focal point?</h3>
+<p>Relays and infinity-corrected systems rely on a plane being on a focal point: the source or object plane on F of the
+first lens, the image plane on F&prime; of the last, an aperture on F or F&prime; of the lens beside it. The label of
+the gap between them says <b>= F</b> or <b>= F&prime;</b> when it is. When the output is collimated, and comes from beams
+at two or more angles or from object points, a label on an orange ground, such as <b>9.2 off F</b>, warns of a plane
+that is close to a focal point but not on it.</p>
+<p>If replacing or flipping a lens, or making a Plossl pair, takes a plane off a focal point it was on, a bar appears
+above the side view. <b>Move back</b> puts the plane on the new focal point.</p>
+<figure><a href="img/focus-notice.png" title="Open full size"><img src="img/focus-notice.png" alt="A bar above the side view saying the object plane was on F and is now 1.00 mm in front of it, with Move back and Dismiss buttons"></a><figcaption>The microscope example after its f&nbsp;=&nbsp;10&nbsp;mm objective is replaced by a 9&nbsp;mm one.</figcaption></figure>
 
 
 <h2 id="assemblies">Assemblies and user parts</h2>
@@ -252,6 +298,11 @@ z&nbsp;=&nbsp;50&nbsp;mm and the stop is 50&nbsp;mm behind it, half-way to where
 the stop is where a beam comes to a point), or if a lens or another aperture clips the light before the stop does. In a
 large design with the stop behind many lenses, redrawing is slower.</p>
 
+<h3 id="back-aperture">Mark a back aperture</h3>
+<p>To see the beams on one lens or aperture, such as the back of an objective, right-click it and tick
+<b>Back aperture</b>. It is tagged in the side view, and the <a href="analyses.html#back-aperture">Back aperture</a> tab
+shows the light on it. The mark changes no optics.</p>
+
 
 <h2 id="fields">Fields (beams)</h2>
 <p>A <b>field</b> is light entering the bench. Choose <b>Add field</b> (<kbd>R</kbd>) to show the field panel at the
@@ -300,7 +351,7 @@ lens&rsquo;s front focal plane.</p>
 <a href="#analysis">Distortion</a> plot is available. No f-number is shown.</p>
 
 <h3 id="microscope">Example: a basic microscope</h3>
-<p><b>File &rarr; New from Example &rarr; Basic microscope</b> builds an infinity-corrected microscope from two paraxial
+<p><b>Help &rarr; Examples &rarr; Basic microscope</b> builds an infinity-corrected microscope from two paraxial
 lenses: an f&nbsp;=&nbsp;10&nbsp;mm objective and an f&nbsp;=&nbsp;200&nbsp;mm tube lens, with a point on the axis and
 one 0.5&nbsp;mm off it. Try <a href="#replace">replacing</a> the lenses with real ones.</p>
 <figure><a href="img/microscope.png" title="Open full size"><img src="img/microscope.png" alt="A microscope with an object plane, a paraxial objective and a real tube lens, with the grid distortion plot"></a><figcaption>The microscope example with a real tube lens and the second point moved to 0.8&nbsp;mm. Bottom right: grid distortion.</figcaption></figure>
@@ -324,22 +375,72 @@ blocks no rays.</p>
 
 
 <h2 id="analysis">Analysis plots</h2>
-<ul>
-  <li><b>Spot</b>: where the rays land on the image plane, with the Airy disc circle for comparison.</li>
-  <li><b>Through-focus</b>: how the spot size changes as the image plane moves.</li>
-  <li><b>Detector</b>: the light on <a href="#detector">the detector</a>.</li>
-  <li><b>MTF</b>: modulation transfer function of the selected field, against the diffraction limit.</li>
-  <li><b>Ray fan</b>: ray error across the pupil.</li>
-  <li><b>Field curvature</b>: best-focus position against field angle.</li>
-  <li><b>Distortion</b>: for a <a href="#finite-object">finite object</a>, how a square grid is imaged (<i>Grid</i>), or
-      distortion <i>Against height</i>. It is measured against the magnification near the axis. Tick <b>Spot centroid</b>
-      to locate image points by the middle of their spots rather than by their chief rays.</li>
-</ul>
-<p>Fast plots update as you drag. The slower ones (MTF, ray fan, field curvature, distortion) fade while you drag and
-refresh when you stop. While you add a catalogue lens or edit fields, the lens browser or field panel takes the place of
-the field curvature and distortion plots.</p>
+<p>Under the side view are three groups of plots. Click a tab to choose what each group shows:</p>
+<div class="table"><table>
+<tr><th>Group</th><th>Tabs</th></tr>
+<tr><td>Left</td><td>Spot, Through-focus, Focus rays, Detector, PSF</td></tr>
+<tr><td>Middle</td><td>MTF, Ray fan, Footprint, RMS/field, Vignetting</td></tr>
+<tr><td>Right</td><td>Field curvature, Distortion, Back aperture, Strehl/field, Colour</td></tr>
+</table></div>
+<p>The <a href="analyses.html">Analysis plots</a> page describes each one, as well as image simulation and the
+transmission and dispersion numbers. While you add a catalogue lens or edit fields, the lens browser or field panel takes
+the place of the right-hand group.</p>
 <figure><a href="img/through-focus.png" title="Open full size"><img src="img/through-focus.png" alt="The window with the through-focus tab selected"></a><figcaption>The Through-focus tab.</figcaption></figure>
 <p><b>View &rarr; Web report</b> puts the results on one <a href="files.html#report">web page</a>, with explanations.</p>
+
+
+<h2 id="designs">Named designs</h2>
+<p>A project can keep several variants of a design, such as a relay with singlets and the same one with achromats, so
+that you can switch between them and compare them. Each named design is a whole copy of the bench: lenses, fields, image
+plane and the rest. The controls are at the right of the context bar.</p>
+<figure><a href="img/design-bar.png" title="Open full size"><img src="img/design-bar.png" alt="The design controls in the context bar: a drop-down showing Singlet second, then plus, Update, a menu button and Compare"></a></figure>
+<ul>
+  <li><b>+ Keep design</b> (afterwards just <b>+</b>) keeps the bench under a name, with a note if you like.</li>
+  <li><b>The drop-down</b> puts another design on the bench. <kbd>Alt</kbd> (<kbd>Option</kbd> on a Mac) with the left or
+      right arrow steps through them. A design shows <i>(edited)</i> once you change the bench, and before another is
+      chosen RayCrafter asks whether to keep the changes.</li>
+  <li><b>Update</b> keeps the changes in the current design.</li>
+  <li><b>&ctdot;</b> renames the current design, changes its note, or forgets it.</li>
+  <li><b>Compare</b> opens a page in your web browser with every design side by side: the first-order numbers and the
+      main plots. Plots in a row share their scales. Click one to see it large, and use the arrow keys to step through the
+      designs.</li>
+</ul>
+<figure><a href="img/comparison.png" title="Open full size"><img src="img/comparison.png" alt="A web page comparing two designs in columns: focal lengths, spot sizes, ray diagrams, spot diagrams and further plots"></a><figcaption>The top of a comparison page.</figcaption></figure>
+<p>Named designs are saved in the <a href="files.html#projects">project file</a>.</p>
+
+
+<h2 id="teaching">Teaching overlays</h2>
+<p><b>View &rarr; Teaching overlays</b> draws the ideas of first-order optics on the side view, for the selected field.
+Each of the four groups can be switched on by itself:</p>
+<ul>
+  <li><b>Chief and marginal rays</b>: the real rays through the centre and the edges of the aperture stop.</li>
+  <li><b>Stop and pupils</b>: the aperture stop and its images, the entrance and exit pupils.</li>
+  <li><b>Focal points and principal planes</b>: F and F&prime;, the principal planes P and P&prime;, and the nodal points
+      N and N&prime;.</li>
+  <li><b>Focal lengths and distances</b>: effective focal length, front and back focal distances and working distance.</li>
+</ul>
+<p>Point at anything drawn for a one-line explanation. The field&rsquo;s own rays are faded while an overlay is on. If no
+<a href="#stop">aperture stop</a> is chosen, the front of the first lens stands in for it. The web report has the same
+overlays, behind its <b>Tutorial</b> switch.</p>
+<figure><a href="img/teaching-rays.png" title="Open full size"><img src="img/teaching-rays.png" alt="Side view with the chief ray, the marginal rays, the stop and the entrance and exit pupils drawn over faded rays"></a><figcaption>Chief and marginal rays, stop and pupils. The dashed lines carry the rays on to the pupils.</figcaption></figure>
+<figure><a href="img/teaching-cardinal.png" title="Open full size"><img src="img/teaching-cardinal.png" alt="Side view with focal points, principal planes, nodal points and the focal distances marked"></a><figcaption>Focal points, principal planes and focal distances of a pair of lenses.</figcaption></figure>
+
+
+<h2 id="tutorials">Optics tutorials</h2>
+<p><b>Help &rarr; Optics tutorials</b> opens guided lessons in your web browser. As you step through a lesson,
+RayCrafter puts each step&rsquo;s design on the bench, with the plots and overlays it talks about, for you to change and
+explore. <b>Switch to RayCrafter</b> on the lesson page and <b>Switch to lesson</b> in the window take you from one to
+the other.</p>
+<ul>
+  <li>Camera lenses and focal length</li>
+  <li>Real lenses against paraxial lenses</li>
+  <li>Telescopes and afocal systems</li>
+  <li>4f scan systems and pupil relays</li>
+  <li>The infinity-corrected microscope</li>
+</ul>
+<p>Your own design, named designs and undo history are set aside while a lesson runs, and come back when it ends. During
+a lesson the named designs are the lesson&rsquo;s steps.</p>
+<p>You can also <a href="lessons/index.html">read the lessons online</a>, without RayCrafter.</p>
 
 <h2 id="view-3d">3D view</h2>
 <p><b>View &rarr; Show 3D View</b> opens a window showing the lenses and rays in three dimensions. Drag to turn it, or
@@ -359,6 +460,8 @@ use. They start at 0, and lenses and apertures are numbered together from left t
 <ul>
   <li>One action, such as a whole drag or a typed value, is one step. Up to 200 steps are kept.</li>
   <li>Selecting a different field is not a step.</li>
+  <li>Choosing a <a href="#designs">named design</a> is a step, so discarded changes can be brought back. Undo does not
+      change the designs you have kept.</li>
   <li>Changes an <a href="agents.html">AI agent</a> makes to the open window can be undone too.</li>
   <li>Starting, opening or importing a design clears the history.</li>
 </ul>
@@ -373,6 +476,7 @@ use. They start at 0, and lenses and apertures are numbered together from left t
 <tr><td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td><td>Delete what is under the pointer</td></tr>
 <tr><td><kbd>Esc</kbd></td><td>Cancel placing, and go back to Move</td></tr>
 <tr><td><kbd>Alt</kbd> (<kbd>Option</kbd>) while dragging</td><td>Do not snap</td></tr>
+<tr><td><kbd>Alt</kbd> (<kbd>Option</kbd>) + <kbd>&larr;</kbd>, <kbd>&rarr;</kbd></td><td>Previous, next named design</td></tr>
 <tr><td><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
 <tr><td><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></td><td>Redo (also <kbd>Ctrl</kbd> + <kbd>Y</kbd> on Windows)</td></tr>
 <tr><td><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>N</kbd>, <kbd>O</kbd>, <kbd>S</kbd></td><td>New, open, save</td></tr>

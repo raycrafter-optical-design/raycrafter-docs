@@ -20,6 +20,7 @@
   <a href="tour.html">A tour</a>
   <div class="sub">
     <a href="tour.html#window">The window</a>
+    <a href="tour.html#examples">Example designs</a>
     <a href="tour.html#lenses">Adding and moving lenses</a>
     <a href="tour.html#gaps">Gaps and locks</a>
     <a href="tour.html#focal-points">Focal points and snapping</a>
@@ -29,11 +30,16 @@
     <a href="tour.html#source">Source plane and objects</a>
     <a href="tour.html#detector">The detector</a>
     <a href="tour.html#analysis">Analysis plots</a>
+    <a href="tour.html#designs">Named designs</a>
+    <a href="tour.html#teaching">Teaching overlays</a>
+    <a href="tour.html#tutorials">Optics tutorials</a>
     <a href="tour.html#view-3d">3D view</a>
     <a href="tour.html#bench">The Bench list</a>
     <a href="tour.html#undo">Undo and redo</a>
     <a href="tour.html#keys">Shortcuts</a>
   </div>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html" class="here">AI agents</a>
@@ -100,23 +106,29 @@ terminal. Find it with <code>which raycrafter-mcp</code> (macOS, Linux) or <code
   <li>&ldquo;I have moved the second lens. What happened to the spot size?&rdquo;</li>
   <li>&ldquo;Replace these paraxial lenses with real ones and tell me what got worse.&rdquo;</li>
   <li>&ldquo;How much of the light lands on a 3&nbsp;mm detector?&rdquo;</li>
+  <li>&ldquo;Keep this as one design, try a better scan lens as another, and compare them.&rdquo;</li>
+  <li>&ldquo;How long will a 100&nbsp;fs pulse at 920&nbsp;nm be after these lenses?&rdquo;</li>
 </ul>
 <div class="note warn"><p><b>Check what it tells you.</b> Agents make mistakes, and RayCrafter is pre-alpha. Save your
 work first.</p></div>
 
 <h2 id="tools">What an agent can do</h2>
 <div class="table"><table>
-<tr><td>Look</td><td>Read the design, search the catalogue, read spot sizes, focal lengths, magnification, MTF, ray fan,
-through-focus, field curvature and distortion, find focal points and foci, and see any plot as a picture</td></tr>
+<tr><td>Look</td><td>Read the design, search the catalogue, read spot sizes, focal lengths, magnification and any of the
+<a href="analyses.html">analyses</a> (including collimation, transmission, pulse dispersion, wavefront, colour,
+vignetting, field of view and image simulation), find focal points and foci, get the teaching overlays, and see any plot
+as a picture</td></tr>
 <tr><td>Lenses and apertures</td><td>Add, insert, move, flip, delete and replace; set aperture diameters; put an element
 exactly on a focal point or focus</td></tr>
 <tr><td>Gaps</td><td>Set and lock gaps and the source plane; optimise a gap to collimate or focus</td></tr>
 <tr><td>Assemblies</td><td>Make, split and flip assemblies and Plossl pairs; save, list and insert user parts</td></tr>
 <tr><td>Light and focus</td><td>Add, change and remove fields; switch between beams and a finite object; choose field
 colours and rays per field; move the image plane; autofocus</td></tr>
-<tr><td>Stop and detector</td><td>Choose the aperture stop and make the fields fill it; add, size and remove the detector,
-and read how much light lands on it</td></tr>
-<tr><td>Files</td><td>New design (also from an example), save and open projects, import and export Zemax files</td></tr>
+<tr><td>Stop and detector</td><td>Choose the aperture stop and make the fields fill it; mark a back aperture; add, size and
+remove the detector, and read how much light lands on it</td></tr>
+<tr><td>Named designs</td><td>Keep, choose, rename, remove and compare variants of a design</td></tr>
+<tr><td>Files</td><td>New design (also from an example), save and open projects, import and export Zemax files, export
+STEP files</td></tr>
 </table></div>
 <p>Agents cannot open the web report. Agents cannot undo. They can read and write design files anywhere your user account can. Starting, opening or
 importing a design is refused while there are unsaved changes, unless the agent says to discard them.</p>

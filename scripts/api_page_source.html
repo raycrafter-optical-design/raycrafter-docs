@@ -20,6 +20,7 @@
   <a href="tour.html">A tour</a>
   <div class="sub">
     <a href="tour.html#window">The window</a>
+    <a href="tour.html#examples">Example designs</a>
     <a href="tour.html#lenses">Adding and moving lenses</a>
     <a href="tour.html#gaps">Gaps and locks</a>
     <a href="tour.html#focal-points">Focal points and snapping</a>
@@ -29,11 +30,16 @@
     <a href="tour.html#source">Source plane and objects</a>
     <a href="tour.html#detector">The detector</a>
     <a href="tour.html#analysis">Analysis plots</a>
+    <a href="tour.html#designs">Named designs</a>
+    <a href="tour.html#teaching">Teaching overlays</a>
+    <a href="tour.html#tutorials">Optics tutorials</a>
     <a href="tour.html#view-3d">3D view</a>
     <a href="tour.html#bench">The Bench list</a>
     <a href="tour.html#undo">Undo and redo</a>
     <a href="tour.html#keys">Shortcuts</a>
   </div>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html" class="here">Python API</a>
   <a href="agents.html">AI agents</a>
@@ -48,7 +54,7 @@
 <p class="lead">Designs can be scripted with one object, <code>Bench</code>: a row of lenses and apertures on an axis,
 some fields of light and an image plane. Almost everything the window does can be scripted, apart from undo.</p>
 
-<div class="note warn"><p><b>The API will change.</b> This page describes version 0.0.5. RayCrafter is pre-alpha, and
+<div class="note warn"><p><b>The API will change.</b> RayCrafter is pre-alpha, and
 methods may be renamed without warning.</p></div>
 
 <p>Contents: <a href="#start">Start</a> · <a href="#catalogue">Find lenses</a> · <a href="#lenses">Place and move lenses</a> ·
@@ -56,7 +62,9 @@ methods may be renamed without warning.</p></div>
 <a href="#apertures">Apertures and the stop</a> ·
 <a href="#fields">Fields</a> · <a href="#object">Finite objects</a> · <a href="#focus">Focus and summary</a> ·
 <a href="#detector">Detector</a> · <a href="#plots">Plots</a> · <a href="#data">Raw results</a> ·
-<a href="#sweeps">Sweeps</a> · <a href="#window">Drive the window</a> · <a href="#files">Files and reports</a> ·
+<a href="#field">Across the field</a> · <a href="#wavefront">Wavefront and colour</a> ·
+<a href="#laser">Collimation and glass</a> · <a href="#image">Image simulation</a> ·
+<a href="#designs">Named designs</a> · <a href="#sweeps">Sweeps</a> · <a href="#window">Drive the window</a> · <a href="#files">Files and reports</a> ·
 <a href="#errors">Errors</a> · <a href="#reference">Reference</a></p>
 
 <h2 id="start">Start</h2>
@@ -406,11 +414,20 @@ bench.autofocus();
 </ipython>
 
 <h2 id="plots">Plots</h2>
-<p><code>plot(kind)</code> draws one of these figures: <code>"ray_diagram"</code>, <code>"spot_diagram"</code>,
-<code>"detector"</code>, <code>"through_focus"</code>, <code>"mtf"</code>, <code>"ray_fan"</code>,
-<code>"field_curvature"</code>, <code>"grid_distortion"</code> and <code>"distortion"</code>. The ray, spot and detector
-plots show every field. Through-focus, MTF, ray fan and field curvature show the selected field, or the one given by
-<code>field_index</code>. The distortion plots need a <a href="#object">finite object</a>.</p>
+<p><code>plot(kind)</code> draws one of these figures:</p>
+<ul>
+  <li><code>"ray_diagram"</code>, <code>"spot_diagram"</code>, <code>"detector"</code></li>
+  <li><code>"through_focus"</code>, <code>"focal_rays"</code>, <code>"mtf"</code>, <code>"ray_fan"</code>,
+      <code>"psf"</code></li>
+  <li><code>"field_curvature"</code>, <code>"grid_distortion"</code>, <code>"distortion"</code></li>
+  <li><code>"footprint"</code>, <code>"rms_vs_field"</code>, <code>"vignetting"</code>,
+      <code>"wavefront_vs_field"</code>, <code>"back_aperture"</code>, <code>"pupil_walk"</code></li>
+  <li><code>"colour_spot"</code>, <code>"colour_mtf"</code>, <code>"focal_shift"</code></li>
+  <li><code>"transmission"</code>, <code>"dispersion"</code>, <code>"teaching"</code>,
+      <code>"image_simulation"</code></li>
+</ul>
+<p>Single-field plots show the selected field, or the one given by <code>field_index</code>. The distortion plots need a
+field off the axis. The <a href="analyses.html">Analysis plots</a> page says what each one means.</p>
 <ipython>
 bench.plot("ray_diagram")
 #figure api-fields-rays
@@ -495,6 +512,177 @@ fig
 </ipython>
 <p><code>bench.state()</code> returns a copy of the complete design, every surface included, for use with
 <code>raycrafter.core.analysis</code>. Changing the copy does not change the bench.</p>
+
+<h2 id="field">Across the field</h2>
+<p>These analyses swing the selected field through a range of angles: a beam about the point where it crosses the source
+plane, or about the aperture stop while the fields fill it. Here a small second lens cuts off tilted beams.</p>
+<ipython>
+wide = Bench(empty=True)
+
+wide.add_lens("AC254-100-A");
+wide.add_lens("AC127-050-A");
+wide.set_gap(0, 55);
+wide.set_field(0, diameter_mm=12);
+wide.autofocus();
+
+footprint = wide.footprint(max_angle_deg=3)
+
+round(footprint.field_of_view_x_mm, 2), round(footprint.field_of_view_y_mm, 2)
+
+sweep = wide.rms_vs_field(max_angle_deg=8, points=5)
+
+sweep.angles_deg, (sweep.rms_radius * 1000).round(1)  # um, one row per wavelength
+
+light = wide.vignetting(max_angle_deg=8, points=5)
+
+light.transmitted.round(2), light.relative_illumination.round(2)
+
+[(blocker.name, blocker.element_index) for blocker in light.blockers]
+
+wide.add_field(angle_deg=8);  # plot() sweeps out to the largest field angle
+wide.select_field(0)
+wide.plot("vignetting")
+#figure api-vignetting
+</ipython>
+<p>Mark a <b>back aperture</b> to look at the beams on one element. The 4f scan system example has one already.</p>
+<ipython>
+scan = Bench(empty=True)
+
+scan.new_design(discard_unsaved=True, example="4f scan system")
+
+back = scan.back_aperture_footprint()
+
+[round(each.fraction_inside, 3) for each in back.field_footprints]
+
+round(back.max_walk_mm, 3)  # how far the beam's centre moves as it scans
+
+scan.plot("back_aperture")
+#figure api-back-aperture
+</ipython>
+<p><code>set_back_aperture(element_index)</code> marks an element.</p>
+
+<h2 id="wavefront">Wavefront and colour</h2>
+<p>Focus first: the point spread function and Strehl ratio describe the current image plane.</p>
+<ipython>
+singlet = Bench(empty=True)
+
+singlet.add_lens("LA1509-A");
+
+singlet.set_field(0, diameter_mm=8, wavelength_nm=587.6)
+
+singlet.add_field(wavelength_nm=486.1);
+singlet.add_field(wavelength_nm=656.3);
+
+singlet.select_field(0)
+singlet.autofocus();
+
+psf = singlet.psf()
+
+round(psf.strehl, 3), round(psf.rms_wavefront_waves, 3), round(psf.airy_radius_um, 2)
+
+singlet.plot("psf")
+#figure api-psf
+
+singlet.wavefront_vs_field(max_angle_deg=4, points=5).strehl.round(2)
+
+colour = singlet.polychromatic_spot()
+
+round(colour.rms_radius_um, 1), round(colour.lateral_colour_um, 2)
+
+shift = singlet.focal_shift()
+
+shift.design_wavelengths_nm, shift.design_shift_mm.round(3)  # best focus from the image plane
+
+singlet.plot("focal_rays")
+#figure api-focal-rays
+</ipython>
+<p><code>polychromatic_mtf()</code> gives the MTF for all the wavelengths together, and
+<code>rays_through_focus()</code> the rays drawn above.</p>
+
+<h2 id="laser">Collimation, transmission and pulse dispersion</h2>
+<ipython>
+expander = Bench(empty=True)
+
+expander.new_design(discard_unsaved=True, example="Galilean beam expander")
+
+output = expander.collimation()
+
+output.is_collimated, round(output.output_diameter_mm, 2), round(output.diameter_ratio, 2)
+
+pair = Bench(empty=True)
+
+pair.add_lens("AC254-100-B");
+pair.add_lens("AC254-050-B");
+pair.set_field(0, wavelength_nm=920);
+
+transmission = pair.transmission()
+
+round(transmission.total, 3), [round(lens.total, 3) for lens in transmission.lenses]
+
+transmission.notes  # the assumptions made
+
+dispersion = pair.dispersion()
+
+round(dispersion.gdd_fs2), round(dispersion.pulse_duration_fs(100), 1)  # from 100 fs
+
+pair.plot("dispersion")
+#figure api-dispersion
+</ipython>
+<p><code>transmission_spectrum()</code> and <code>dispersion_spectrum()</code> give both against wavelength.</p>
+
+<h2 id="image">Image simulation and teaching overlays</h2>
+<p><code>image_simulation</code> shows a picture (a chessboard if you give none) as the design images it. It takes a few
+seconds, and is geometric: there is no diffraction.</p>
+<ipython>
+singlet.set_field(0, diameter_mm=10);
+singlet.add_field(angle_deg=12);
+singlet.select_field(0)
+singlet.autofocus();
+
+simulated = singlet.image_simulation(pixels=200)
+
+simulated.shown.shape, round(simulated.half_width_mm, 2), simulated.wavelengths_nm
+
+fig = Figure(figsize=(4, 4))
+ax = fig.subplots()
+w, h = simulated.half_width_mm, simulated.half_height_mm
+ax.imshow(simulated.shown, extent=(-w, w, -h, h))
+ax.set(xlabel="x (mm)", ylabel="y (mm)")
+fig
+#figure api-image-simulation
+</ipython>
+<p><code>teaching_overlays</code> gives the chief and marginal rays, pupils, cardinal points and focal lengths.</p>
+<ipython>
+singlet.plot("teaching")
+#figure api-teaching
+</ipython>
+
+<h2 id="designs">Named designs</h2>
+<p>Keep variants of a design under names, switch between them, and write a page that compares them.</p>
+<ipython>
+bench = Bench(empty=True)
+
+bench.add_lens("AC254-100-A");
+bench.autofocus();
+
+bench.save_design("Achromat", note="the starting point")
+
+bench.replace_lens(0, "LA1509-A");
+bench.autofocus();
+
+bench.save_design("Singlet")
+
+[design.name for design in bench.designs]
+
+bench.choose_design("Achromat")
+
+bench.elements[0].part_number
+
+bench.write_comparison("comparison.html")  # add open_in_browser=True to view it
+</ipython>
+<p><code>edit_design</code> renames a design or changes its note, <code>remove_design</code> forgets one, and
+<code>design_is_edited</code> says whether the bench has changed since. <code>choose_design</code> discards unkept
+changes.</p>
 
 <h2 id="sweeps">Sweeps</h2>
 <p>Scripting pays off when you compare many configurations. Which way round should a plano-convex lens go?</p>
@@ -615,6 +803,15 @@ imported.imported_from
 bench.write_report("design.html")  # add open_in_browser=True to view it
 </ipython>
 
+<h3>STEP files for CAD</h3>
+<p><code>save_step</code> writes the lenses as solids, with rays if you ask for rings of them. It needs
+<code>pip install "raycrafter[cad]"</code>.</p>
+<ipython>
+step = again.save_step("reducer.step", ray_rings=1)
+
+step.solid_count, step.ray_count, step.left_out
+</ipython>
+
 <h2 id="errors">Errors</h2>
 <p>A request that makes no sense raises <code>ValueError</code> with an explanation. <code>Bench.connect()</code> raises
 <code>ConnectionError</code> if no window answers.</p>
@@ -649,12 +846,13 @@ and, next to it, <code>design_files.py</code> and the <code>*_methods.py</code> 
 <tr><td><code>colour_rule</code>, <code>rays_per_field</code></td><td>How fields are drawn</td></tr>
 <tr><td><code>stop_index</code>, <code>stop_info()</code>, <code>detector</code></td><td>Aperture stop, detector</td></tr>
 <tr><td><code>key_planes()</code></td><td>Focal points and foci</td></tr>
+<tr><td><code>designs</code>, <code>design_is_edited</code></td><td>Named designs</td></tr>
 <tr><td><code>is_connected</code>, <code>has_unsaved_changes</code></td><td>Booleans</td></tr>
 <tr><td><code>project_path</code>, <code>imported_from</code>, <code>modified_since_import</code></td><td>Where the design came from</td></tr>
 <tr><td><code>state()</code></td><td>Copy of the whole design</td></tr>
 <tr><th>Lenses and apertures</th><th></th></tr>
 <tr><td><code>add_lens(part_number, [front_z_mm])</code></td><td>Add a catalogue lens</td></tr>
-<tr><td><code>add_paraxial_lens(focal_length_mm, [front_z_mm])</code></td><td>Add an ideal thin lens</td></tr>
+<tr><td><code>add_paraxial_lens(focal_length_mm, [front_z_mm, diameter_mm])</code></td><td>Add an ideal thin lens</td></tr>
 <tr><td><code>add_aperture([front_z_mm, diameter_mm])</code></td><td>Add an aperture (open without a diameter)</td></tr>
 <tr><td><code>set_aperture(element_index, [diameter_mm])</code></td><td>Set its diameter, or open it</td></tr>
 <tr><td><code>move_element(element_index, front_z_mm)</code></td><td>Move, as by dragging</td></tr>
@@ -686,7 +884,24 @@ and, next to it, <code>design_files.py</code> and the <code>*_methods.py</code> 
 <tr><td><code>summary()</code></td><td><code>DesignSummary</code></td></tr>
 <tr><td><code>spots()</code></td><td>One spot result per field</td></tr>
 <tr><td><code>through_focus([field_index])</code>, <code>mtf([field_index])</code>, <code>ray_fan([field_index])</code>, <code>field_curvature([field_index])</code></td><td>Result arrays</td></tr>
-<tr><td><code>distortion([field_index, reference, grid_points])</code></td><td>Grid distortion of a finite object</td></tr>
+<tr><td><code>distortion([field_index, reference, grid_points, mapping])</code></td><td>Grid distortion</td></tr>
+<tr><td><code>rays_through_focus([field_index])</code></td><td>Rays near the image plane, by wavelength</td></tr>
+<tr><td><code>footprint(...)</code>, <code>rms_vs_field(...)</code>, <code>vignetting(...)</code>,
+<code>wavefront_vs_field(...)</code></td><td>Across the field: <code>[field_index, max_angle_deg, points]</code></td></tr>
+<tr><td><code>set_back_aperture(element_index)</code>, <code>back_aperture_footprint([element_index, ...])</code></td><td>Beams on one element</td></tr>
+<tr><td><code>psf([field_index])</code></td><td>Point spread function and Strehl ratio</td></tr>
+<tr><td><code>polychromatic_spot([field_index])</code>, <code>polychromatic_mtf([field_index])</code>,
+<code>focal_shift([field_index, points])</code></td><td>All wavelengths together</td></tr>
+<tr><td><code>collimation([field_index])</code></td><td>The light leaving the last lens</td></tr>
+<tr><td><code>transmission([field_index])</code>, <code>dispersion([field_index])</code></td><td>Glass losses and GDD</td></tr>
+<tr><td><code>transmission_spectrum([field_index, wavelengths_nm])</code>,
+<code>dispersion_spectrum([field_index, wavelengths_nm])</code></td><td>Both against wavelength</td></tr>
+<tr><td><code>image_simulation([picture, width, wavelengths_nm, pixels, field_index])</code></td><td>A picture as imaged</td></tr>
+<tr><td><code>teaching_overlays([field_index])</code></td><td>Chief and marginal rays, pupils, cardinal points</td></tr>
+<tr><th>Named designs</th><th></th></tr>
+<tr><td><code>save_design(name, [note, overwrite])</code>, <code>choose_design(name)</code></td><td>Keep, put on the bench</td></tr>
+<tr><td><code>edit_design(name, [new_name, note])</code>, <code>remove_design(name)</code></td><td>Rename, forget</td></tr>
+<tr><td><code>write_comparison(file_path, [open_in_browser])</code></td><td>Side-by-side HTML page</td></tr>
 <tr><td><code>detector_fractions()</code></td><td>Share of each field&rsquo;s light on the detector</td></tr>
 <tr><td><code>plot(kind, [field_index])</code></td><td>matplotlib <code>Figure</code></td></tr>
 <tr><th>Files</th><th></th></tr>
@@ -695,6 +910,7 @@ and, next to it, <code>design_files.py</code> and the <code>*_methods.py</code> 
 <tr><td><code>load_project(file_path, [discard_unsaved])</code></td><td>Open a project</td></tr>
 <tr><td><code>load_zmx(file_path, [discard_unsaved])</code>, <code>save_zmx(file_path)</code></td><td>Import, export Zemax files</td></tr>
 <tr><td><code>write_report(file_path, [open_in_browser])</code></td><td>HTML report</td></tr>
+<tr><td><code>save_step(file_path, [ray_rings])</code></td><td>STEP file for CAD</td></tr>
 </table></div>
 </main>
 </div>

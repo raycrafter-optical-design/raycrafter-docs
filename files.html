@@ -20,6 +20,7 @@
   <a href="tour.html">A tour</a>
   <div class="sub">
     <a href="tour.html#window">The window</a>
+    <a href="tour.html#examples">Example designs</a>
     <a href="tour.html#lenses">Adding and moving lenses</a>
     <a href="tour.html#gaps">Gaps and locks</a>
     <a href="tour.html#focal-points">Focal points and snapping</a>
@@ -29,11 +30,16 @@
     <a href="tour.html#source">Source plane and objects</a>
     <a href="tour.html#detector">The detector</a>
     <a href="tour.html#analysis">Analysis plots</a>
+    <a href="tour.html#designs">Named designs</a>
+    <a href="tour.html#teaching">Teaching overlays</a>
+    <a href="tour.html#tutorials">Optics tutorials</a>
     <a href="tour.html#view-3d">3D view</a>
     <a href="tour.html#bench">The Bench list</a>
     <a href="tour.html#undo">Undo and redo</a>
     <a href="tour.html#keys">Shortcuts</a>
   </div>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html" class="here">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
@@ -50,13 +56,14 @@
 <h2 id="projects">Project files</h2>
 <p><b>File → Save</b> and <b>Save As</b> write a project file, ending in <code>.raycrafter</code>; <b>File → Open</b>
 reads one back. A project keeps the whole design: every lens with its full prescription, apertures and the aperture stop,
-all fields and their colour settings, assemblies, locked gaps, the source and image planes, the detector and, for an
-imported design, the original Zemax file. (The <b>Lock focus</b> button is not saved.) Because each lens is stored in
+all fields and their colour settings, assemblies, locked gaps, the source and image planes, the detector, the back
+aperture, your <a href="tour.html#designs">named designs</a> and, for an imported design, the original Zemax file. (The <b>Lock focus</b> button is not saved.) Because each lens is stored in
 full, a later change to the catalogue does not change a saved design.</p>
 <p>The window title shows the project&rsquo;s name and marks unsaved changes. RayCrafter asks before New, Open, Import or
 Quit would throw changes away.</p>
-<p><b>File &rarr; New from Example</b> starts from a ready-made design, such as a
-<a href="tour.html#microscope">basic microscope</a>.</p>
+<p><b>File &rarr; Open Recent</b> lists the last five files you opened, saved or imported.</p>
+<p><b>File &rarr; New from Example</b> starts from a <a href="tour.html#examples">ready-made design</a>, such as a
+beam expander, a telescope or a microscope.</p>
 
 <h2 id="import">Importing Zemax files</h2>
 <p><b>File → Import ZMX</b> replaces the design with the system in a <code>.zmx</code> file. RayCrafter works with whole
@@ -87,12 +94,28 @@ hold all of it:</p>
   <li>A finite object is written with its distance, the selected point&rsquo;s numerical aperture, and each point&rsquo;s
       height as its distance from the axis.</li>
   <li>The aperture stop is written only while the fields fill it. Otherwise the first lens is written as the stop.</li>
-  <li>Assemblies, locked gaps, part details and the <a href="tour.html#detector">detector</a>
-      (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/105">#105</a>) are not recorded. A set
+  <li>Assemblies, locked gaps, part details, the <a href="tour.html#detector">detector</a>
+      (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/105">#105</a>), the back aperture
+      (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/110">#110</a>) and named designs
+      (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/111">#111</a>) are not recorded. A set
       aperture is written, but RayCrafter does not read it back.</li>
 </ul>
 <div class="note warn"><p><b>Exported files currently look wrong in Zemax</b> (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/9">#9</a>).
 Do not rely on them yet.</p></div>
+
+<h2 id="step">Exporting to CAD (STEP)</h2>
+<p><b>File &rarr; Export STEP</b> writes the lenses, and rays if you want them, for CAD programs, where you can design the
+mounts. It needs an <a href="install.html#cad">optional library</a>; without it, RayCrafter says how to install it.</p>
+<ul class="problems">
+  <li><b>Lenses.</b> One solid for each glass element, with its two surfaces exact. A cemented or air-spaced lens is a
+      sub-assembly of its elements.</li>
+  <li><b>Rays.</b> Choose how many for each field, or none. Each ray is a thin rod in its field&rsquo;s colour, ending
+      where it is blocked.</li>
+  <li><b>Coordinates</b> are the bench&rsquo;s, in mm: z along the optical axis, y up in the side view.</li>
+  <li><b>Not included:</b> paraxial lenses, apertures and the detector. Edge flats and chamfers are not modelled, and the
+      surfaces run to the clear diameter
+      (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/120">#120</a>).</li>
+</ul>
 
 <h2 id="parts">User parts</h2>
 <p>A <a href="tour.html#user-parts">user part</a> is a saved assembly, which may include apertures. Each is a small <code>.raycrafter-part</code> file in
@@ -107,9 +130,10 @@ your own data folder, so it is available in every design:</p>
 
 <h2 id="report">Web report</h2>
 <p><b>View &rarr; Web report</b> opens a page about the current design in your web browser: the first-order numbers, the
-ray diagram, an interactive 3D view, spot diagram, through-focus curve, MTF, ray fan and field curvature, plus the
-distortion plots for a finite object and the detector if there is one. Click the <b>?</b> beside a plot for an explanation
-of what it shows.</p>
+ray diagram, an interactive 3D view and the <a href="analyses.html">analysis plots</a>, with those that apply only
+sometimes (distortion, colour, glass losses and dispersion, the detector, where scanned beams cross) when they do. Click
+the <b>?</b> beside a plot for an explanation of what it shows. The <b>Tutorial</b> switch adds the
+<a href="tour.html#teaching">teaching overlays</a>.</p>
 <ul class="problems">
   <li><b>It stays up to date.</b> The page reloads itself after you change the design, at most every 10 seconds. It is
       served to your own computer only, and stops updating when RayCrafter closes.</li>

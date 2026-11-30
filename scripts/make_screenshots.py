@@ -6,17 +6,23 @@ Run from the RayCrafter repository so that its environment is used:
     QT_QPA_PLATFORM=offscreen uv run python path/to/raycrafter-docs/scripts/make_screenshots.py \
         path/to/raycrafter-docs/img
 
-The 3D view has no picture: OpenGL cannot be drawn off screen.
+The 3D view has no picture: OpenGL cannot be drawn off screen. The comparison of named
+designs is a web page, so this script only writes it (to ``comparison.html`` in the system's
+temporary folder); picture it with a headless browser, for example:
+
+    chrome --headless --window-size=1100,1000 --screenshot=img/comparison.png comparison.html
 """
 
 import sys
+import tempfile
 from pathlib import Path
 
 from PyQt6.QtWidgets import QApplication
 
 from raycrafter.gui.main_window import MainWindow
-from raycrafter.gui.style import force_light_colour_scheme
+from raycrafter.gui.style import app_palette, force_light_colour_scheme
 from raycrafter.gui.tool_palette import Tool
+from raycrafter.report.comparison import ComparedDesign, build_comparison_html
 
 
 def settle(app: QApplication, window: MainWindow) -> None:
@@ -189,15 +195,174 @@ def microscope_pictures(app: QApplication, output_dir: Path) -> None:
     save(window, output_dir, "microscope")
 
 
+def analysis_tab_pictures(app: QApplication, output_dir: Path) -> None:
+    """The newer plot tabs: close-ups of the focus, the wavefront and colour."""
+    window = new_window(app)
+    model = window.model
+    model.add_lens("LA1509-A")
+    model.state.fields[0].diameter_mm = 8.0
+    model.state.fields[0].wavelength_nm = 486.1
+    for wavelength_nm in (587.6, 656.3):
+        model.add_field()
+        model.state.fields[-1].wavelength_nm = wavelength_nm
+    model.select_field(1)
+    model.autofocus()
+
+    window.spot_tabs.setCurrentWidget(window.focal_rays_panel)
+    window.mtf_tabs.setCurrentWidget(window.footprint_panel)
+    window.field_tabs.setCurrentWidget(window.colour_panel)
+    redraw_design(app, window)
+    save(window, output_dir, "colour-and-focus")
+
+    window.spot_tabs.setCurrentWidget(window.psf_panel)
+    window.mtf_tabs.setCurrentWidget(window.rms_vs_field_panel)
+    window.field_tabs.setCurrentWidget(window.wavefront_panel)
+    redraw_design(app, window)
+    save(window, output_dir, "wavefront")
+
+
+def scan_system_pictures(app: QApplication, output_dir: Path) -> None:
+    """The 4f scan system example: collimated output, back aperture and vignetting."""
+    window = new_window(app)
+    window.model.new_design_from_example("4f scan system")
+    window.spot_tabs.setCurrentWidget(window.spot_panel)
+    window.mtf_tabs.setCurrentWidget(window.vignetting_panel)
+    window.field_tabs.setCurrentWidget(window.back_aperture_panel)
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "scan-system")
+
+
+def teaching_pictures(app: QApplication, output_dir: Path) -> None:
+    """The teaching overlays on two paraxial lenses with a stop between them."""
+    window = new_window(app)
+    model = window.model
+    add_paraxial_lens(model, 150.0, z=150.0)
+    add_paraxial_lens(model, 100.0, z=250.0)
+    model.insert_element(model.make_aperture(200.0, diameter_mm=14.0))
+    model.add_field()
+    model.state.fields[1].angle_deg = 5.0
+    model.select_field(1)
+    model.set_stop(1)
+    model.autofocus()
+    window.set_teaching_groups({"rays", "pupils"})
+    redraw_design(app, window)
+    save(window.side_view, output_dir, "teaching-rays")
+
+    # Lenses closer together keep the focal points and principal planes apart in the picture.
+    model.state.elements[0].z, model.state.elements[1].z = 150.0, 190.0
+    model.state.elements[2].z = 230.0
+    model.autofocus()
+    window.set_teaching_groups({"cardinal", "lengths"})
+    redraw_design(app, window)
+    save(window.side_view, output_dir, "teaching-cardinal")
+
+
+def vignetting_pictures(app: QApplication, output_dir: Path) -> None:
+    """The vignetting plot of a design whose small second lens cuts off tilted beams."""
+    window = new_window(app)
+    model = window.model
+    model.add_lens("AC254-100-A")
+    model.add_lens("AC127-050-A")
+    model.set_gap(0, 55.0)
+    model.state.fields[0].diameter_mm = 12.0
+    model.add_field()
+    model.state.fields[1].angle_deg = 8.0
+    model.select_field(0)
+    model.autofocus()
+    window.mtf_tabs.setCurrentWidget(window.vignetting_panel)
+    redraw_design(app, window)
+    save(window.vignetting_panel, output_dir, "vignetting")
+
+
+def focus_notice_pictures(app: QApplication, output_dir: Path) -> None:
+    """The bar that says a lens change took a plane off a focal point."""
+    window = new_window(app)
+    window.model.new_design_from_example("Basic microscope")
+    redraw_design(app, window)
+    window.model.replace_lens(0, window.model.make_paraxial_lens(9.0, z=0.0))
+    redraw_design(app, window)
+    assert window.focus_notice.isVisible(), "the notice should be showing"
+    save(window, output_dir, "focus-notice")
+
+
+def glass_pictures(app: QApplication, output_dir: Path) -> None:
+    """The window of transmission and pulse dispersion, at 920 nm."""
+    window = new_window(app)
+    model = window.model
+    model.add_lens("AC254-100-B")
+    model.add_lens("AC254-050-B")
+    model.state.fields[0].wavelength_nm = 920.0
+    model.autofocus()
+    redraw_design(app, window)
+    window.glass_readout.show_dialog()
+    settle(app, window)
+    save(window.glass_readout.dialog, output_dir, "glass")
+    window.glass_readout.dialog.close()
+
+
+def image_simulation_pictures(app: QApplication, output_dir: Path) -> None:
+    """A chessboard as a single plano-convex lens images it."""
+    window = new_window(app)
+    model = window.model
+    model.add_lens("LA1509-A")
+    model.state.fields[0].diameter_mm = 10.0
+    model.state.fields[0].wavelength_nm = 587.6
+    model.add_field()
+    model.state.fields[1].angle_deg = 12.0
+    model.select_field(0)
+    model.autofocus()
+    redraw_design(app, window)
+    window.show_image_simulation()
+    simulation = window.image_window
+    app.processEvents()
+    simulation.light_box.setCurrentIndex(simulation.light_box.findData("white"))
+    simulation.render_image()
+    simulation.wait_until_rendered()
+    for _ in range(5):
+        app.processEvents()
+    save(simulation, output_dir, "image-simulation")
+    simulation.close()
+
+
+def design_pictures(app: QApplication, output_dir: Path) -> None:
+    """Two named designs: the context bar that chooses them, and the comparison page."""
+    window = new_window(app)
+    two_lenses(window)
+    model = window.model
+    model.add_named_design("Achromat pair", "AC254-100-A then AC254-050-A")
+    model.replace_lens(1, model.make_lens("LA1131-A"))
+    model.autofocus()
+    model.add_named_design("Singlet second", "LA1131-A as the second lens")
+    redraw_design(app, window)
+    window.design_bar.refresh()
+    app.processEvents()
+    save(window.context_bar, output_dir, "design-bar")
+    designs = [ComparedDesign(d.name, d.note, d.state) for d in model.named_designs]
+    page = Path(tempfile.gettempdir()) / "comparison.html"
+    page.write_text(build_comparison_html(designs), encoding="utf-8")
+    print("wrote", page)
+
+
 def main(output_dir: Path) -> None:
     app = QApplication(sys.argv)
     force_light_colour_scheme(app)
+    app.setPalette(app_palette())
     main_window_pictures(app, output_dir)
     gap_pictures(app, output_dir)
     focal_point_pictures(app, output_dir)
     stop_pictures(app, output_dir)
     detector_pictures(app, output_dir)
     microscope_pictures(app, output_dir)
+    analysis_tab_pictures(app, output_dir)
+    scan_system_pictures(app, output_dir)
+    teaching_pictures(app, output_dir)
+    vignetting_pictures(app, output_dir)
+    focus_notice_pictures(app, output_dir)
+    glass_pictures(app, output_dir)
+    image_simulation_pictures(app, output_dir)
+    design_pictures(app, output_dir)
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@
   <a href="tour.html">A tour</a>
   <div class="sub">
     <a href="tour.html#window">The window</a>
+    <a href="tour.html#examples">Example designs</a>
     <a href="tour.html#lenses">Adding and moving lenses</a>
     <a href="tour.html#gaps">Gaps and locks</a>
     <a href="tour.html#focal-points">Focal points and snapping</a>
@@ -29,11 +30,16 @@
     <a href="tour.html#source">Source plane and objects</a>
     <a href="tour.html#detector">The detector</a>
     <a href="tour.html#analysis">Analysis plots</a>
+    <a href="tour.html#designs">Named designs</a>
+    <a href="tour.html#teaching">Teaching overlays</a>
+    <a href="tour.html#tutorials">Optics tutorials</a>
     <a href="tour.html#view-3d">3D view</a>
     <a href="tour.html#bench">The Bench list</a>
     <a href="tour.html#undo">Undo and redo</a>
     <a href="tour.html#keys">Shortcuts</a>
   </div>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
@@ -70,10 +76,12 @@ Preliminary results, however, indicate good alignment with Zemax on many metrics
   It allows designers to freely place lenses on an optical path and immediately see results on spot diagrams, MTF plots, etc.
   Lenses can be grouped into assemblies and the distances between them locked, and a chosen distance can be optimised to collimate or focus the light.
   A web report summarises the system, with explanatory text to help the user interpret the results.
+  For students, teaching overlays draw the chief and marginal rays, pupils and focal points on the design, and guided
+  tutorials build designs step by step in the program.
 </p>
 
 <h2>Current features</h2>
-<p>As of version 0.0.5:</p>
+<p>RayCrafter currently has:</p>
 <ul>
   <li><b>Built around real, off-the-shelf lenses.</b> The full Thorlabs catalogue (spherical lenses, achromats,
       air-spaced doublets, triplets and matched pairs) is built in, plus ideal (paraxial) lenses with a focal length you choose.</li>
@@ -91,10 +99,20 @@ Preliminary results, however, indicate good alignment with Zemax on many metrics
       and wavelength, or <a href="tour.html#finite-object">points of a finite object</a>.</li>
   <li><b>Apertures and detectors.</b> Variable <a href="tour.html#apertures">apertures</a>, an aperture stop that the
       light can be made to fill, and a <a href="tour.html#detector">detector</a> that reports how much light lands on it.</li>
-  <li><b>Analysis.</b> Spot diagram, through-focus, MTF, ray fan, field curvature, grid distortion and a
+  <li><b>Analysis.</b> <a href="analyses.html">Spot diagram, through-focus, MTF, ray fan, field curvature and distortion</a>;
+      point spread function and Strehl ratio; field of view, vignetting and relative illumination; colour; and a
       <a href="tour.html#view-3d">3D view</a>.</li>
+  <li><b>Lasers and scanning.</b> Readouts for <a href="analyses.html#collimated">collimated output</a>, the beams on a
+      <a href="analyses.html#back-aperture">back aperture</a>, and
+      <a href="analyses.html#glass">transmission and pulse dispersion</a>.</li>
+  <li><b>Image simulation.</b> See <a href="analyses.html#image-simulation">a picture as your design images it</a>.</li>
+  <li><b>Compare designs.</b> Keep <a href="tour.html#designs">named variants</a> in one project and view them side by
+      side.</li>
+  <li><b>Teaching.</b> <a href="tour.html#teaching">Teaching overlays</a>,
+      <a href="tour.html#examples">example designs</a> and <a href="tour.html#tutorials">optics tutorials</a>.</li>
   <li><b>Files and reports.</b> Save your work as a <a href="files.html">project file</a>, import and export Zemax
-      <code>.zmx</code> files, and open a <a href="files.html#report">web report</a> that updates as you work.</li>
+      <code>.zmx</code> files, <a href="files.html#step">export STEP files</a> for CAD, and open a
+      <a href="files.html#report">web report</a> that updates as you work.</li>
   <li><b>Scriptable.</b> Use it from <a href="python-api.html">Python</a>, or let an <a href="agents.html">AI agent</a>
       build and analyse designs while you watch.</li>
   <li><b>Cross platform.</b> Runs on Windows, macOS and Linux.</li>
@@ -109,6 +127,8 @@ build and understand a lens system rather than design one from scratch.</p>
 <ul>
   <li><a href="install.html">Install and start RayCrafter</a>, with step-by-step instructions for Windows and Mac.</li>
   <li><a href="tour.html">A tour</a> of what is on the screen.</li>
+  <li><a href="analyses.html">Analysis plots</a>.</li>
+  <li>The <a href="lessons/index.html">optics tutorials</a>.</li>
   <li><a href="files.html">Files and reports</a>.</li>
   <li>The <a href="python-api.html">Python API</a> and <a href="agents.html">AI agents</a>.</li>
   <li><a href="known-problems.html">Known problems</a>.</li>
