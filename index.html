@@ -16,7 +16,7 @@
 <nav>
   <a href="index.html" class="here">What is RayCrafter?</a>
   <a href="install.html">Install and start</a>
-  <details open>
+  <details>
     <summary>Quickstart</summary>
     <div class="sub">
       <a href="tour.html#window">The window</a>
@@ -24,17 +24,17 @@
       <a href="tour.html#examples">Example designs</a>
     </div>
   </details>
-  <details open>
+  <details>
     <summary>A tour</summary>
     <div class="sub">
-      <details open>
+      <details>
         <summary>Tools</summary>
         <div class="sub">
           <a href="tour.html#palette">Tool palette</a>
           <a href="tour.html#focus">Focus</a>
         </div>
       </details>
-      <details open>
+      <details>
         <summary>Lenses</summary>
         <div class="sub">
           <a href="tour.html#add-lens">Add a catalogue lens</a>
@@ -45,7 +45,7 @@
           <a href="tour.html#on-focus">Is a plane on a focal point?</a>
         </div>
       </details>
-      <details open>
+      <details>
         <summary>Gaps and locks</summary>
         <div class="sub">
           <a href="tour.html#type-gap">Type a gap</a>
@@ -55,7 +55,7 @@
           <a href="tour.html#locks-add-delete">Locks when adding or deleting</a>
         </div>
       </details>
-      <details open>
+      <details>
         <summary>Assemblies and user parts</summary>
         <div class="sub">
           <a href="tour.html#make-assembly">Make an assembly</a>
@@ -64,7 +64,7 @@
           <a href="tour.html#plossl">Plossl pairs</a>
         </div>
       </details>
-      <details open>
+      <details>
         <summary>Apertures and the detector</summary>
         <div class="sub">
           <a href="tour.html#add-aperture">Add an aperture</a>
@@ -74,7 +74,7 @@
           <a href="tour.html#detector">The detector</a>
         </div>
       </details>
-      <details open>
+      <details>
         <summary>Fields and the source plane</summary>
         <div class="sub">
           <a href="tour.html#fields">Fields (beams)</a>
@@ -85,14 +85,14 @@
           <a href="tour.html#microscope">Example: a basic microscope</a>
         </div>
       </details>
-      <details open>
+      <details>
         <summary>Beginner tools</summary>
         <div class="sub">
           <a href="tour.html#teaching">Teaching overlays</a>
           <a href="tour.html#tutorials">Optics tutorials</a>
         </div>
       </details>
-      <details open>
+      <details>
         <summary>Designs and views</summary>
         <div class="sub">
           <a href="tour.html#designs">Named designs</a>
@@ -123,8 +123,7 @@ result update as you move them.</p>
 
 <div class="note warn"><p><b>Very early stages of development.</b> RayCrafter is pre-alpha. It has bugs, features are
 missing, and anything may change, including file formats. Please check results against other tools before you
-rely on them. See <a href="known-problems.html">known problems</a>. Detailed validation against Zemax is in the pipeline but is not yet started.
-Preliminary results, however, indicate good alignment with Zemax on many metrics. </p></div>
+rely on them. See <a href="known-problems.html">known problems</a>.</p></div>
 
 <p>
   It is common for custom microscopes to be designed and built around off-the-shelf components and lenses.
@@ -186,7 +185,9 @@ Preliminary results, however, indicate good alignment with Zemax on many metrics
 <h2>Built on Optiland</h2>
 <p>The ray tracing itself is done by <a href="https://github.com/HarrisonKramer/optiland">Optiland</a>, an open-source
 Python optical design library. RayCrafter is a simple front end for it, aimed at people who want to
-build and understand a lens system rather than design one from scratch.</p>
+build and understand a lens system rather than design one from scratch.
+See <a href="https://raycrafter-optical-design.github.io/evaluation/index.html">how Optiland and RayCrafter compare with Zemax</a>,
+design by design.</p>
 
 <h2>Where next</h2>
 <ul>
