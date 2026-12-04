@@ -121,7 +121,7 @@
 <p>Contents: <a href="#layout">Where the plots are</a> · <a href="#about">About the plots</a> · <a href="#focus">Image and focus</a> ·
 <a href="#contrast">Contrast and wavefront</a> · <a href="#field">Across the field</a> ·
 <a href="#distortion">Distortion</a> · <a href="#vignetting">Vignetting</a> · <a href="#back-aperture">Back aperture</a> ·
-<a href="#colour">Colour</a> · <a href="#collimated">Collimated output</a> ·
+<a href="#colour">Colour</a> · <a href="#f-number">f-number</a> · <a href="#collimated">Collimated output</a> ·
 <a href="#glass">Transmission and dispersion</a> · <a href="#image-simulation">Image simulation</a></p>
 
 <div class="note warn"><p><b>Check important results elsewhere.</b> RayCrafter is pre-alpha and has not yet been
@@ -237,6 +237,18 @@ to show when your fields differ in wavelength.</p>
   <li><b>Focus shift</b>: the best focus against wavelength.</li>
 </ul>
 <figure><a href="img/colour-and-focus.png" title="Open full size"><img src="img/colour-and-focus.png" alt="Rays at focus for three wavelengths, the footprint and field of view, and the combined spot at all wavelengths"></a><figcaption>The same singlet: rays at focus, footprint, and the spot at all wavelengths.</figcaption></figure>
+
+<h2 id="f-number">f-number</h2>
+<p>The status bar shows the f-number: the focal length divided by the width of the beam that gets through every lens, for
+the selected field. It is not shown for a finite object or an afocal system. When a lens rim, aperture or fold mirror
+clips the beam, the status bar adds e.g. &ldquo;(beam clipped to 10.8&nbsp;mm)&rdquo;. The report shows the same value.</p>
+<div class="note warn"><p><b>This can differ from the f-number in Zemax.</b> RayCrafter&rsquo;s f-number follows the
+light that gets through, so it grows when a lens rim, aperture or fold mirror clips the beam (a clipped beam counts as the
+round beam of the same area). Where nothing clips the beam it is the same as Zemax&rsquo;s image-space and working F/#.
+Where a rim clips it, it differs: Zemax takes the whole beam and ignores apertures, unless <i>Float By Stop Size</i> is
+on, when it sizes the beam by the stop, which need not be what gets through. For an example, see the
+<a href="https://raycrafter-optical-design.github.io/evaluation/designs/from_raycrafter/clipped_negative_lens/HTML_summary/index.html"><code>clipped_negative_lens</code></a>
+page of the evaluation.</p></div>
 
 <h2 id="collimated">Collimated output</h2>
 <p>When the selected field leaves the last lens collimated (an RMS divergence below 1&nbsp;mrad), spots and other
