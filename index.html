@@ -116,8 +116,9 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">What is RayCrafter?</h2>
-<p class="lead">RayCrafter is simple software for tracing rays through optical systems built from off-the-shelf
-parts. You pick lenses from a catalogue, drop them on an optical axis, drag them around, and watch the
+<p class="lead">RayCrafter is not another lens design package.
+It is design software for optical systems built with off-the-shelf parts.
+You pick lenses from a catalogue, drop them on an optical axis, drag them around, and watch the
 result update as you move them.</p>
 <figure><a href="img/main-window.png" title="Open full size"><img src="img/main-window.png" alt="The RayCrafter window: a tool palette, a side view of two lenses with rays, and spot, MTF and field curvature plots below"></a><figcaption>The RayCrafter window. Left: the tools. Top: the lenses and rays. Bottom: the spot diagram, MTF and field curvature.</figcaption></figure>
 
@@ -129,31 +130,16 @@ rely on them. See <a href="known-problems.html">known problems</a>.</p></div>
   It is common for custom microscopes to be designed and built around off-the-shelf components and lenses.
   The optical paths of these systems need to be ray-traced and analysed, but no new lenses need to be designed or optimised.
   RayCrafter addresses this need, as it works on the lens level rather than the surface level, as is common in software such as Zemax.
-  Furthermore, software such as Zemax is complicated and aimed at optical engineers.
-  Many builders of DIY microscopes are not optical engineers, and so would benefit from software that has a smaller and more tailored subset of features.
+  It offers a smaller and more tailored subset of features to promote ease of use.
   Finally, RayCrafter is also aimed at being a teaching tool for students new to optical design.
   Students will be able to play with arrangements of ideal lenses before replacing them with real lenses to see the consequences.
 </p>
 
-<p>
-  RayCrafter aims to fill this gap.
-  It allows designers to freely place lenses on an optical path and immediately see results on spot diagrams, MTF plots, etc.
-  Lenses can be grouped into assemblies and the distances between them locked, and a chosen distance can be optimised to collimate or focus the light.
-  A web report summarises the system, with explanatory text to help the user interpret the results.
-  For students, teaching overlays draw the chief and marginal rays, pupils and focal points on the design, and guided
-  tutorials build designs step by step in the program.
-</p>
 
-<h2>Current features</h2>
-<p>RayCrafter currently has:</p>
+
+<h2>Key features</h2>
 <ul>
-  <li><b>Built around real, off-the-shelf lenses.</b> The full Thorlabs catalogue (spherical lenses, achromats,
-      air-spaced doublets, triplets and matched pairs) is built in, plus ideal (paraxial) lenses with a focal length you choose.</li>
-  <li><b>Not surface based.</b> You do not enter radii, thicknesses and glasses one surface at a time. You place whole lenses.</li>
-  <li><b>Not lens design.</b> RayCrafter does not optimise or invent lenses. It helps you work out how a set of lenses
-      you could buy will behave together: spacing, focus, aberrations, image quality.</li>
-  <li><b>Easy to use.</b> Drag lenses and watch the plots update live. <a href="tour.html#replace">Replace one lens with
-      another</a> in place. Undo and redo.</li>
+  <li><b>Built-in lens catalogues</b> You have access to most of the Thorlabs and Edmund Optics lens catalogues, plus ideal (paraxial) lenses.</li>
   <li><b>Exact spacing.</b> <a href="tour.html#gaps">Type the gaps</a> between lenses, lock the ones that should not
       change, or have a gap <a href="tour.html#optimise-gap">found for you</a>. Elements
       <a href="tour.html#focal-points">snap to focal points</a>.</li>
@@ -166,19 +152,18 @@ rely on them. See <a href="known-problems.html">known problems</a>.</p></div>
   <li><b>Analysis.</b> <a href="analyses.html">Spot diagram, through-focus, MTF, ray fan, field curvature and distortion</a>;
       point spread function and Strehl ratio; field of view, vignetting and relative illumination; colour; and a
       <a href="tour.html#view-3d">3D view</a>.</li>
+  <li><b>AI-assisted design.</b> <a href="agents.html">AI agents</a> can critique, explaine, or optimise your RayCrafter designs.
+      You have access to tolerancing tools to ensure designs are buildable. A <a href="python-api.html">Python API</a> is also available.</li>
   <li><b>Lasers and scanning.</b> Readouts for <a href="analyses.html#collimated">collimated output</a>, the beams on a
       <a href="analyses.html#back-aperture">back aperture</a>, and
       <a href="analyses.html#glass">transmission and pulse dispersion</a>.</li>
-  <li><b>Image simulation.</b> See <a href="analyses.html#image-simulation">a picture as your design images it</a>.</li>
   <li><b>Compare designs.</b> Keep <a href="tour.html#designs">named variants</a> in one project and view them side by
       side.</li>
-  <li><b>Teaching.</b> <a href="tour.html#teaching">Teaching overlays</a>,
-      <a href="tour.html#examples">example designs</a> and <a href="tour.html#tutorials">optics tutorials</a>.</li>
   <li><b>Files and reports.</b> Save your work as a <a href="files.html">project file</a>, import and export Zemax
       <code>.zmx</code> files, <a href="files.html#step">export STEP files</a> for CAD, and open a
       <a href="files.html#report">web report</a> that updates as you work.</li>
-  <li><b>Scriptable.</b> Use it from <a href="python-api.html">Python</a>, or let an <a href="agents.html">AI agent</a>
-      build and analyse designs while you watch.</li>
+  <li><b>Teaching.</b> <a href="tour.html#teaching">Teaching overlays</a>,
+      <a href="tour.html#examples">example designs</a> and <a href="tour.html#tutorials">optics tutorials</a>.</li>
   <li><b>Cross platform.</b> Runs on Windows, macOS and Linux.</li>
 </ul>
 
