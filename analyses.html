@@ -119,7 +119,7 @@
 <p class="lead">What each plot under the side view shows, and the other results RayCrafter works out.</p>
 
 <p>Contents: <a href="#layout">Where the plots are</a> · <a href="#about">About the plots</a> · <a href="#focus">Image and focus</a> ·
-<a href="#contrast">Contrast and wavefront</a> · <a href="#field">Across the field</a> ·
+<a href="#contrast">Contrast and wavefront</a> · <a href="#field">Across the field</a> · <a href="#footprint-diagram">Footprint diagram</a> ·
 <a href="#distortion">Distortion</a> · <a href="#vignetting">Vignetting</a> · <a href="#back-aperture">Back aperture</a> ·
 <a href="#colour">Colour</a> · <a href="#f-number">f-number</a> · <a href="#collimated">Collimated output</a> ·
 <a href="#glass">Transmission and dispersion</a> · <a href="#image-simulation">Image simulation</a></p>
@@ -132,7 +132,7 @@ validated in detail against Zemax. See <a href="known-problems.html#accuracy">kn
 <div class="table"><table>
 <tr><th>Group</th><th>Tabs</th></tr>
 <tr><td>Left</td><td>Spot, Through-focus, Focus rays, Detector, PSF</td></tr>
-<tr><td>Middle</td><td>MTF, Ray fan, Footprint, RMS/field, Vignetting</td></tr>
+<tr><td>Middle</td><td>MTF, Ray fan, Footprint diagram, Field of view, RMS/field, Vignetting</td></tr>
 <tr><td>Right</td><td>Field curvature, Distortion, Back aperture, Strehl/field, Colour</td></tr>
 </table></div>
 <p>While you add a catalogue lens or edit fields, the lens browser or field panel takes the place of the right-hand group.
@@ -141,10 +141,10 @@ The plots are described below, starting with the common rules.</p>
 
 <h2 id="about">About the plots</h2>
 <ul>
-  <li><b>Which fields.</b> The spot diagram, detector, footprint and back aperture show every field. The others show the
+  <li><b>Which fields.</b> The spot diagram, detector, field of view, footprint diagram and back aperture show every field. The others show the
       selected field. The colour plots, rays at focus, RMS/field and Strehl/field take in every wavelength of the
       design&rsquo;s fields.</li>
-  <li><b>Scanned plots.</b> The footprint, RMS/field, vignetting, Strehl/field and beam-centre plots swing the selected
+  <li><b>Scanned plots.</b> The field of view, RMS/field, vignetting, Strehl/field and beam-centre plots swing the selected
       field through a range of angles. A beam swings about the point where it crosses the
       <a href="tour.html#source">source plane</a>, so put the source plane at a scan mirror; while the fields
       <a href="tour.html#fill-stop">fill the aperture stop</a> it swings about the stop. The range reaches the largest angle
@@ -186,12 +186,25 @@ designs with paraxial lenses.</p>
 
 <h2 id="field">Across the field</h2>
 <ul>
-  <li><b>Footprint</b>: the image plane seen face-on, with everything where it really lands. The grey line is the path of
+  <li><b>Field of view</b>: the image plane seen face-on, with everything where it really lands. The grey line is the path of
       the chief ray as the selected field is swung up and down; the pale grid is where it goes when scanned in x and y
       together, as by a two-mirror scanner. The title gives the <b>field of view</b> in this plane.</li>
   <li><b>RMS/field</b>: RMS spot radius against field angle for each wavelength, with its Airy radius dashed. A hollow
       marker means some light is cut off at that angle.</li>
 </ul>
+
+<h2 id="footprint-diagram">Footprint diagram</h2>
+<p>The <b>Footprint diagram</b> tab shows where every field&rsquo;s beam crosses one surface, as Zemax does. Choose the
+surface in the <b>Surface</b> drop-down: any element, each surface of a lens, or the image plane. It starts on the back
+aperture, else the stop, else the first lens, else the image plane.</p>
+<ul>
+  <li>Each field has its own colour and marker, listed in the legend. The outline is the rim of its beam, with a cross at
+      the chief ray. A hollow marker means the surface cuts that ray off. The circle is the clear aperture.</li>
+  <li>Tick <b>Fill beams</b> to draw rays across each beam, not only round its edge.</li>
+  <li>The numbers are Zemax&rsquo;s: least and greatest ray x and y, the largest radius, the aperture diameter, and the
+      share of rays inside it.</li>
+</ul>
+<figure class="small"><a href="img/api-footprint-diagram.png" title="Open full size"><img src="img/api-footprint-diagram.png" alt="Three beams on the second lens, the one at 8 degrees mostly outside its clear aperture"></a><figcaption>The beam at 8&deg; falls almost entirely outside the second lens.</figcaption></figure>
 
 <h2 id="distortion">Distortion</h2>
 <p><b>Distortion</b> shows how a square grid is imaged (<i>Grid</i>), or the distortion <i>Against height</i> or
