@@ -485,7 +485,7 @@ bench.autofocus();
   <li><code>"through_focus"</code>, <code>"focal_rays"</code>, <code>"mtf"</code>, <code>"ray_fan"</code>,
       <code>"psf"</code></li>
   <li><code>"field_curvature"</code>, <code>"grid_distortion"</code>, <code>"distortion"</code></li>
-  <li><code>"footprint"</code>, <code>"rms_vs_field"</code>, <code>"vignetting"</code>,
+  <li><code>"footprint"</code> (the field of view), <code>"footprint_diagram"</code>, <code>"rms_vs_field"</code>, <code>"vignetting"</code>,
       <code>"wavefront_vs_field"</code>, <code>"back_aperture"</code>, <code>"pupil_walk"</code></li>
   <li><code>"colour_spot"</code>, <code>"colour_mtf"</code>, <code>"focal_shift"</code></li>
   <li><code>"transmission"</code>, <code>"dispersion"</code>, <code>"teaching"</code>,
@@ -625,6 +625,24 @@ scan.plot("back_aperture")
 #figure api-back-aperture
 </ipython>
 <p><code>set_back_aperture(element_index)</code> marks an element.</p>
+<p>The <b>footprint diagram</b> is the same view for any element, as in Zemax. <code>footprint_surfaces()</code> lists
+the choices. Leave the element out for the back aperture, else the stop, else the first lens. Pass
+<code>fill_beams=True</code> to <code>plot</code> to draw the rays over each beam&rsquo;s area.</p>
+<ipython>
+wide.add_field(angle_deg=4, colour="#d62728");
+wide.set_field(0, colour="#2ca02c");
+wide.set_field(1, colour="#1f77b4");
+wide.set_back_aperture(1)
+
+diagram = wide.footprint_diagram()
+
+diagram.aperture_diameter_mm, round(diagram.max_radius_mm, 2)
+
+[round(each.fraction_inside, 2) for each in diagram.footprints]
+
+wide.plot("footprint_diagram")
+#figure api-footprint-diagram
+</ipython>
 
 <h2 id="wavefront">Wavefront and colour</h2>
 <p>Focus first: the point spread function and Strehl ratio describe the current image plane.</p>
@@ -954,6 +972,7 @@ and, next to it, <code>design_files.py</code> and the <code>*_methods.py</code> 
 <tr><td><code>footprint(...)</code>, <code>rms_vs_field(...)</code>, <code>vignetting(...)</code>,
 <code>wavefront_vs_field(...)</code></td><td>Across the field: <code>[field_index, max_angle_deg, points]</code></td></tr>
 <tr><td><code>set_back_aperture(element_index)</code>, <code>back_aperture_footprint([element_index, ...])</code></td><td>Beams on one element</td></tr>
+<tr><td><code>footprint_diagram([element, surface, fields, wavelengths_nm])</code>, <code>footprint_surfaces()</code></td><td>Every field&rsquo;s rays on one surface, as Zemax</td></tr>
 <tr><td><code>psf([field_index])</code></td><td>Point spread function and Strehl ratio</td></tr>
 <tr><td><code>polychromatic_spot([field_index])</code>, <code>polychromatic_mtf([field_index])</code>,
 <code>focal_shift([field_index, points])</code></td><td>All wavelengths together</td></tr>
