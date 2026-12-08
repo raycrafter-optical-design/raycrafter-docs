@@ -392,7 +392,8 @@ def seidel_lens_pictures(app: QApplication, output_dir: Path) -> None:
     window.mtf_tabs.setCurrentWidget(window.ray_fan_panel)
     redraw_design(app, window)
     window.side_view.fit_to_design()
-    window.side_view.set_selected_element(0)  # a lens with aberrations: its panel opens
+    window.side_view.set_selected_element(0)
+    window.aberrations.open()  # as the context bar's "Aberrations" button does
     settle(app, window)
     save(window, output_dir, "seidel-panel")
 
