@@ -17,100 +17,32 @@
   <a href="index.html">What is RayCrafter?</a>
   <a href="install.html" class="here">Install and start</a>
   <details>
-    <summary>Quickstart</summary>
+    <summary>Using RayCrafter</summary>
     <div class="sub">
       <a href="tour.html#window">The window</a>
-      <a href="tour.html#menus">Menus</a>
-      <a href="tour.html#examples">Example designs</a>
-    </div>
-  </details>
-  <details>
-    <summary>A tour</summary>
-    <div class="sub">
-      <details>
-        <summary>Tools</summary>
-        <div class="sub">
-          <a href="tour.html#palette">Tool palette</a>
-          <a href="tour.html#focus">Focus</a>
-        </div>
-      </details>
-      <details>
-        <summary>Lenses</summary>
-        <div class="sub">
-          <a href="tour.html#add-lens">Add a catalogue lens</a>
-          <a href="tour.html#paraxial">Add an ideal lens</a>
-          <a href="tour.html#move-lens">Move, flip and delete</a>
-          <a href="tour.html#replace">Replace a lens</a>
-          <a href="tour.html#focal-points">Focal points and snapping</a>
-          <a href="tour.html#on-focus">Is a plane on a focal point?</a>
-        </div>
-      </details>
-      <details>
-        <summary>Gaps and locks</summary>
-        <div class="sub">
-          <a href="tour.html#type-gap">Type a gap</a>
-          <a href="tour.html#lock-gap">Lock a gap</a>
-          <a href="tour.html#optimise-gap">Let RayCrafter find a gap</a>
-          <a href="tour.html#lock-image-gap">Lock the gap to the image plane</a>
-          <a href="tour.html#locks-add-delete">Locks when adding or deleting</a>
-        </div>
-      </details>
-      <details>
-        <summary>Assemblies and user parts</summary>
-        <div class="sub">
-          <a href="tour.html#make-assembly">Make an assembly</a>
-          <a href="tour.html#flip-assembly">Flip, split or delete</a>
-          <a href="tour.html#user-parts">User parts</a>
-          <a href="tour.html#plossl">Plossl pairs</a>
-        </div>
-      </details>
-      <details>
-        <summary>Apertures and the detector</summary>
-        <div class="sub">
-          <a href="tour.html#add-aperture">Add an aperture</a>
-          <a href="tour.html#stop">Choose the aperture stop</a>
-          <a href="tour.html#fill-stop">Make the fields fill the stop</a>
-          <a href="tour.html#back-aperture">Mark a back aperture</a>
-          <a href="tour.html#detector">The detector</a>
-        </div>
-      </details>
-      <details>
-        <summary>Fields and the source plane</summary>
-        <div class="sub">
-          <a href="tour.html#fields">Fields (beams)</a>
-          <a href="tour.html#source">The source plane</a>
-          <a href="tour.html#move-source">Move the source plane</a>
-          <a href="tour.html#offset">Beam offset</a>
-          <a href="tour.html#finite-object">A finite object</a>
-          <a href="tour.html#microscope">Example: a basic microscope</a>
-        </div>
-      </details>
-      <details>
-        <summary>Beginner tools</summary>
-        <div class="sub">
-          <a href="tour.html#teaching">Teaching overlays</a>
-          <a href="tour.html#tutorials">Optics tutorials</a>
-        </div>
-      </details>
-      <details>
-        <summary>Designs and views</summary>
-        <div class="sub">
-          <a href="tour.html#designs">Named designs</a>
-          <a href="tour.html#view-3d">3D view</a>
-          <a href="tour.html#bench">The Bench list</a>
-        </div>
-      </details>
-      <a href="tour.html#keys">Shortcuts</a>
+      <a href="tour.html#tools">Tools and focus</a>
+      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#gaps">Gaps and locks</a>
+      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#apertures">Apertures, stop and detector</a>
+      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#evaluation-plane">Evaluation plane</a>
+      <a href="tour.html#beginner">Teaching</a>
+      <a href="tour.html#views">Designs and views</a>
     </div>
   </details>
   <a href="analyses.html">Analysis plots</a>
+  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
   <a href="lens-model.html">How lenses work (vs Zemax)</a>
   <a href="known-problems.html">Known problems</a>
   <b>Links</b>
+  <a href="https://raycrafter-optical-design.github.io/evaluation/">Comparison with Zemax</a>
   <a href="https://github.com/raycrafter-optical-design/raycrafter">Source on GitHub</a>
   <a href="https://pypi.org/project/raycrafter/">PyPI</a>
 </nav>
@@ -170,13 +102,14 @@ start RayCrafter with it using uv:</p>
 <p>Or with pip:</p>
 <pre><code>pip install "raycrafter[cad]"</code></pre>
 
-<h2 id="main">Try the newest version (from GitHub)</h2>
-<p>The version on PyPI is the released one. The <code>main</code> branch on GitHub can have newer changes that are not
-released yet. To run that version instead, type this in a Terminal (Mac) or PowerShell (Windows) window and press Return:</p>
-<pre><code>uvx --from git+https://github.com/raycrafter-optical-design/raycrafter@main raycrafter</code></pre>
-<p>uv downloads the current code from GitHub and starts it, just as above. Expect behaviour to differ from the
-released version. This needs <b>git</b> on your computer. On a Mac, if git is missing, a window may offer to install
-the Command Line Tools; accept, then try again.</p>
+<h2 id="dev">Try the development version (from GitHub)</h2>
+<p>The version on PyPI is the released one. The <code>dev</code> branch on GitHub has newer features that are not
+released yet, such as the <a href="seidel-lens.html">lens with Seidel aberrations</a>. To run it, type this in a
+Terminal (Mac) or PowerShell (Windows) window and press Return:</p>
+<pre><code>uvx --from git+https://github.com/raycrafter-optical-design/raycrafter@dev raycrafter</code></pre>
+<p>uv downloads the current code from GitHub and starts it, just as above. It may have new bugs, and files it saves may
+not open in the released version. This needs <b>git</b> on your computer. On a Mac, if git is missing, a window may
+offer to install the Command Line Tools; accept, then try again.</p>
 
 <h2>If something goes wrong</h2>
 <ul>

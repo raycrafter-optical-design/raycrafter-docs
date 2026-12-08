@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A lens with Seidel aberrations · RayCrafter docs</title>
+<meta name="description" content="A perfect thin lens with the five Seidel aberrations on sliders: how to use it, with worked examples.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
+  <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
+</header>
+<div class="wrap">
+<nav>
+  <a href="index.html">What is RayCrafter?</a>
+  <a href="install.html">Install and start</a>
+  <details>
+    <summary>Using RayCrafter</summary>
+    <div class="sub">
+      <a href="tour.html#window">The window</a>
+      <a href="tour.html#tools">Tools and focus</a>
+      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#gaps">Gaps and locks</a>
+      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#apertures">Apertures, stop and detector</a>
+      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#evaluation-plane">Evaluation plane</a>
+      <a href="tour.html#beginner">Teaching</a>
+      <a href="tour.html#views">Designs and views</a>
+    </div>
+  </details>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="seidel-lens.html" class="here">Lens with Seidel aberrations</a>
+  <a href="lessons/index.html">Optics tutorials</a>
+  <a href="files.html">Files and reports</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="lens-model.html">How lenses work (vs Zemax)</a>
+  <a href="known-problems.html">Known problems</a>
+  <b>Links</b>
+  <a href="https://raycrafter-optical-design.github.io/evaluation/">Comparison with Zemax</a>
+  <a href="https://github.com/raycrafter-optical-design/raycrafter">Source on GitHub</a>
+  <a href="https://pypi.org/project/raycrafter/">PyPI</a>
+</nav>
+<main>
+<h2 style="margin-top:10px">A lens with Seidel aberrations</h2>
+<p class="lead">A perfect thin lens to which you add the five Seidel aberrations, one slider each. Use it to see what
+each aberration does, how they combine, and how they change when the lens is not at the stop.</p>
+
+<div class="note"><p><b>New since 0.0.11.</b> Until the next release it is only in the
+<a href="install.html#dev">development version</a>.</p></div>
+
+<h2 id="what">What it is</h2>
+<p>The lens focuses like an <a href="tour.html#paraxial">ideal lens</a>, then adds the wavefront error</p>
+<pre><code>W = W040 ρ⁴ + W131 H ρ³ cos θ + W222 H² ρ² cos² θ + W220 H² ρ² + W311 H³ ρ cos θ</code></pre>
+<ul>
+  <li><b>ρ</b> is the ray&rsquo;s height on the lens over the lens&rsquo;s radius. <b>H</b> is the field angle of the
+      light, as seen from the centre of the lens, over the lens&rsquo;s <b>full field</b>. For a collimated beam that is
+      the beam&rsquo;s angle; behind another lens it is the angle of the point the light comes from or converges on.
+      θ is measured from the field&rsquo;s direction.</li>
+  <li>The terms are spherical aberration, coma, astigmatism, field curvature (sagittal) and distortion, in waves at
+      ρ&nbsp;=&nbsp;H&nbsp;=&nbsp;1. The Petzval part of the field curvature is W220&nbsp;&minus;&nbsp;W222/2.</li>
+  <li>Signs are Zemax&rsquo;s: a positive W040 focuses the rim short, as a simple positive lens does.</li>
+  <li>The waves are at the selected field&rsquo;s wavelength. The terms are kept as lengths, so at a longer wavelength
+      they are fewer waves.</li>
+</ul>
+<p>It is RayCrafter&rsquo;s own element: it has not been compared with Zemax, and an exported ZMX file gets a plain
+paraxial lens.</p>
+
+<h2 id="window">In the window</h2>
+<ol class="steps">
+  <li>Place a <a href="tour.html#paraxial">paraxial lens</a> and click it with the Move tool.</li>
+  <li>Press <b>Aberrations&hellip;</b> in the context bar and tick <b>Add Seidel aberrations</b>. This fits the beams to
+      the lens: it becomes the <a href="tour.html#stop">aperture stop</a>, the fields fill it, and its full field becomes
+      the design&rsquo;s largest field angle (10&deg; if every field is on the axis). Nothing is locked.</li>
+  <li>Drag the sliders (&plusmn;5 waves; type larger values in the boxes). The panel also shows the Petzval term and
+      the lens&rsquo;s Seidel sums S&nbsp;I&ndash;V in mm, as Zemax lists them.</li>
+  <li>Watch the Spot, Ray fan, PSF and Strehl/field tabs. To read the terms back, open <b>Analyse &rarr; Web report</b>
+      and press <b>waves</b> on the <b>Seidel coefficients</b> card.</li>
+</ol>
+<figure class="small"><a href="img/seidel-panel.png" title="Open full size"><img src="img/seidel-panel.png" alt="The Aberrations panel: a tick box, the full field, five sliders in waves, the Petzval term, the Seidel sums in mm, a note that the beam fills 20 % of the lens, and a Fill this lens button"></a><figcaption>The Aberrations panel, with a 10&nbsp;mm beam in a 50.8&nbsp;mm lens.</figcaption></figure>
+<p>The card reads the sliders&rsquo; values only when the beam fills the lens and the largest field is the full field.
+Otherwise a note under the sliders and on the card gives the factors: W040&nbsp;&times;&nbsp;ρ⁴,
+W131&nbsp;&times;&nbsp;ρ³H, W222 and W220&nbsp;&times;&nbsp;ρ²H², W311&nbsp;&times;&nbsp;ρH³, with ρ and H those of the
+beam. <b>Fill this lens</b> fits the beams again.</p>
+<figure><a href="img/seidel-card.png" title="Open full size"><img src="img/seidel-card.png" alt="The Seidel coefficients card of the web report in waves, with bars of 1, 0.5 and 0.25 waves for W040, W131 and W222"></a><figcaption>The report&rsquo;s Seidel card in waves, reading back W040&nbsp;=&nbsp;1, W131&nbsp;=&nbsp;0.5 and W222&nbsp;=&nbsp;0.25.</figcaption></figure>
+
+<h3 id="scripts">From Python and AI agents</h3>
+<ul>
+  <li><code>Bench.add_aberrated_lens(f, w040_waves=..., ..., full_field_deg=..., fill=True)</code> places one;
+      <code>fill=False</code> leaves the stop and beams alone.</li>
+  <li><code>Bench.set_lens_aberrations(element, w131_waves=..., fill=None)</code> changes one, or makes a paraxial lens
+      one. <code>fill=True</code> is <b>Fill this lens</b>; <code>remove=True</code> makes it plain again.</li>
+  <li><code>Bench.seidel()</code> gives the Seidel sums in mm (<code>sums</code>), in waves
+      (<code>wavefront_coefficients_waves</code>) and the notes (<code>lens_notes</code>).</li>
+  <li>MCP tools for <a href="agents.html">agents</a>: <code>add_aberrated_lens</code>,
+      <code>set_lens_aberrations</code>, <code>get_seidel</code>; <code>get_design</code> lists each lens&rsquo;s
+      aberrations.</li>
+</ul>
+<p>Each example below was run for real; open <b>Python</b> under it for the session.</p>
+
+<h2 id="one-term">1. One term at a time</h2>
+<ol class="steps">
+  <li><b>File &rarr; New</b> (one 10&nbsp;mm beam). Add a paraxial lens of f&nbsp;=&nbsp;100&nbsp;mm, 25.4&nbsp;mm across,
+      and a second beam at 5&deg; in the <a href="tour.html#fields">field panel</a>.</li>
+  <li>Tick <b>Add Seidel aberrations</b>. The beams now fill the lens, and the full field is 5&deg;.</li>
+  <li>Set one slider to 1&nbsp;λ and press <b>Focus</b> with the 0&deg; beam selected. Select the 5&deg; beam to see its
+      ray fan and PSF.</li>
+</ol>
+<figure><a href="img/seidel-ex-terms.png" title="Open full size"><img src="img/seidel-ex-terms.png" alt="For each of the five terms at 1 wave: the spot, the ray fan and the wavefront of the 5 degree beam"></a><figcaption>Each term at 1 wave, the 5&deg; beam at the 0&deg; beam&rsquo;s best focus. Distortion
+only moves the image, so its spot, fan and wavefront are flat.</figcaption></figure>
+<div class="table"><table>
+<tr><th>Term (1 wave)</th><th>Seidel card</th><th>RMS spot 0&deg; | 5&deg;</th><th>5&deg;: RMS wavefront, Strehl</th></tr>
+<tr><td>W040 spherical</td><td>1.000</td><td>3.0 | 3.0&nbsp;µm</td><td>0.12 waves, 0.56</td></tr>
+<tr><td>W131 coma</td><td>1.000</td><td>0.0 | 3.7&nbsp;µm</td><td>0.12 waves, 0.57</td></tr>
+<tr><td>W222 astigmatism</td><td>1.000</td><td>0.0 | 4.5&nbsp;µm</td><td>0.25 waves, 0.23</td></tr>
+<tr><td>W220 field curvature</td><td>1.000</td><td>0.0 | 6.3&nbsp;µm</td><td>0.29 waves, 0.05</td></tr>
+<tr><td>W311 distortion</td><td>1.000</td><td>0.0 | 0.1&nbsp;µm</td><td>0.00 waves, 1.00; the image is 4.4&nbsp;µm nearer the axis</td></tr>
+</table></div>
+<details><summary>Python</summary>
+<ipython>
+from raycrafter import Bench
+
+import math
+
+bench = Bench(empty=True)  # one 10 mm beam at 555 nm, on the axis
+bench.set_field(0, diameter_mm=25.4)
+bench.add_field(angle_deg=5.0)
+bench.select_field(0)
+
+lens = bench.add_aberrated_lens(100.0, diameter_mm=25.4)  # fill=True: the beams are fitted to it
+
+lens.is_stop, lens.aberrations["full_field_deg"]
+
+TERMS = ["w040", "w131", "w222", "w220", "w311"]
+
+def only(term):
+    return {f"{name}_waves": float(name == term) for name in TERMS}
+
+for term in TERMS:
+    bench.set_lens_aberrations(lens.index, **only(term))
+    bench.autofocus()
+    read = bench.seidel().wavefront_coefficients_waves[term.upper()]
+    summary, psf = bench.summary(), bench.psf(1)
+    spots = " | ".join(f"{radius:.1f}" for radius in summary.rms_spot_radius_um)
+    ideal_y_mm = (summary.image_z_mm - lens.front_z_mm) * math.tan(math.radians(5.0))
+    moved_um = 1000 * (summary.chief_ray_image_mm[1][1] - ideal_y_mm)
+    print(f"{term.upper()}: reads {read:.3f}, RMS spot {spots} um, 5 deg {psf.rms_wavefront_waves:.2f} waves, "
+          f"Strehl {psf.strehl:.2f}, image moved {moved_um:+.1f} um")
+
+import matplotlib.pyplot as plt
+
+from raycrafter.core.wavefront_map import compute_wavefront_map
+
+figure, axes = plt.subplots(3, 5, figsize=(11, 7), layout="constrained")
+for column, term in enumerate(TERMS):
+    bench.set_lens_aberrations(lens.index, **only(term))
+    bench.autofocus()
+    spot, fan = bench.spots()[1], bench.ray_fan(1)
+    bench.select_field(1)
+    wave = compute_wavefront_map(bench.state())  # what plot("wavefront_map") draws
+    bench.select_field(0)
+    top, middle, bottom = axes[:, column]
+    top.plot(spot.x * 1e3, spot.y * 1e3, ".", ms=1)
+    top.set(title=f"{term.upper()} = 1 wave", aspect="equal", xlim=(-20, 20), ylim=(-20, 20))
+    middle.plot(fan.pupil, fan.tangential_error * 1e3, label="tangential (y)")
+    middle.plot(fan.pupil, fan.sagittal_error * 1e3, label="sagittal (x)")
+    middle.set(ylim=(-30, 30), xlabel="pupil")
+    image = bottom.imshow(wave.opd_waves, extent=(-1, 1, -1, 1), origin="lower", cmap="RdBu_r", vmin=-1, vmax=1)
+    bottom.set(xticks=[], yticks=[])
+axes[0, 0].set_ylabel("spot at 5° (µm)")
+axes[1, 0].set_ylabel("ray error at 5° (µm)")
+axes[2, 0].set_ylabel("wavefront at 5°")
+axes[1, 0].legend(fontsize=7)
+figure.colorbar(image, ax=axes[2, :], label="waves", shrink=0.8)
+figure
+#save seidel-ex-terms
+</ipython>
+</details>
+
+<h3 id="fill">A beam smaller than the lens</h3>
+<p>Give a 50.8&nbsp;mm lens W040&nbsp;=&nbsp;1, W131&nbsp;=&nbsp;0.5 and W222&nbsp;=&nbsp;0.25. Filled, the card reads
+1, 0.5 and 0.25. Untick <b>Fields fill the stop</b> and the 10&nbsp;mm beam covers ρ&nbsp;=&nbsp;0.2 of the lens, so
+the card reads 0.0015, 0.0038 and 0.0097 (ρ⁴, ρ³ and ρ² of the values) and the note says why. <b>Fill this lens</b>
+brings back 1, 0.5 and 0.25.</p>
+<details><summary>Python</summary>
+<ipython>
+bench = Bench(empty=True)
+
+lens = bench.add_aberrated_lens(100.0, w040_waves=1.0, w131_waves=0.5, w222_waves=0.25)  # 50.8 mm
+
+def card():
+    return {name: round(value, 4) for name, value in bench.seidel().wavefront_coefficients_waves.items()}
+
+card()
+
+bench.set_fields_fill_stop(False)  # back to the 10 mm beam
+
+card()
+
+bench.seidel().lens_note_lines()
+
+bench.set_lens_aberrations(lens.index, fill=True).is_stop  # "Fill this lens"
+
+card()
+</ipython>
+</details>
+
+<h2 id="adding">2. The terms add; spot sizes do not</h2>
+<p>W is the sum of the terms, so the Seidel card reads each one and the ray errors add exactly. Spot size, RMS wavefront
+and Strehl ratio depend on W squared, so they do not add, and two aberrations can partly cancel. Same lens and beams as
+example 1, image plane at the paraxial focus, 5&deg; beam:</p>
+<div class="table"><table>
+<tr><th>Terms</th><th>RMS spot</th><th>RMS wavefront</th><th>Strehl</th></tr>
+<tr><td>W040&nbsp;=&nbsp;1</td><td>9.0&nbsp;µm</td><td>0.30 waves</td><td>0.09</td></tr>
+<tr><td>W131&nbsp;=&nbsp;1</td><td>3.7&nbsp;µm</td><td>0.12 waves</td><td>0.57</td></tr>
+<tr><td>Both</td><td>9.5&nbsp;µm</td><td>0.32 waves</td><td>0.22</td></tr>
+<tr><td>W040&nbsp;=&nbsp;1, W220&nbsp;=&nbsp;&minus;1</td><td>3.7&nbsp;µm</td><td>0.08 waves</td><td>0.80</td></tr>
+</table></div>
+<p>The last row is <b>balancing</b>: at 5&deg; the field curvature is a defocus, &minus;ρ², which takes out most of the
+ρ⁴. Moving the image plane does the same on the axis. Right-click <b>Focus</b> to choose what it minimises:</p>
+<div class="table"><table>
+<tr><th>W040&nbsp;=&nbsp;1, on the axis</th><th>Image plane</th><th>RMS spot</th><th>RMS wavefront</th><th>Strehl</th></tr>
+<tr><td>Paraxial focus</td><td>0</td><td>8.9&nbsp;µm</td><td>0.30 waves</td><td>0.09</td></tr>
+<tr><td>Focus: smallest spot</td><td>&minus;93&nbsp;µm</td><td>3.0&nbsp;µm</td><td>0.12 waves</td><td>0.55</td></tr>
+<tr><td>Focus: smallest wavefront error</td><td>&minus;70&nbsp;µm</td><td>3.7&nbsp;µm</td><td>0.075 waves</td><td>0.80</td></tr>
+</table></div>
+<p>The smallest spot and the best wavefront are not at the same place.</p>
+<details><summary>Python</summary>
+<ipython>
+bench = Bench(empty=True)
+bench.add_field(angle_deg=5.0)
+lens = bench.add_aberrated_lens(100.0, diameter_mm=25.4)
+
+paraxial_focus = lens.front_z_mm + 100.0
+
+def set_terms(**terms):  # e.g. set_terms(w040=1): every term not given is 0
+    bench.set_lens_aberrations(lens.index, **{f"{name}_waves": terms.get(name, 0.0) for name in TERMS})
+    bench.set_image_z(paraxial_focus)
+
+def five_degrees(**terms):
+    set_terms(**terms)
+    psf, spot = bench.psf(1), bench.summary().rms_spot_radius_um[1]
+    print(f"{terms}: RMS spot {spot:.1f} um, {psf.rms_wavefront_waves:.3f} waves, Strehl {psf.strehl:.2f}")
+
+five_degrees(w040=1)
+
+five_degrees(w131=1)
+
+five_degrees(w040=1, w131=1)
+
+{name: round(value, 3) for name, value in bench.seidel().wavefront_coefficients_waves.items()}
+
+def fan_um(**terms):
+    set_terms(**terms)
+    return bench.ray_fan(1).tangential_error * 1e3
+
+import numpy as np
+
+float(np.nanmax(abs(fan_um(w040=1, w131=1) - fan_um(w040=1) - fan_um(w131=1))))  # the fans add (um)
+
+five_degrees(w040=1, w220=-1)
+
+set_terms(w040=1)
+bench.select_field(0)
+
+for focus in ("paraxial", "spot", "wavefront"):
+    z = paraxial_focus if focus == "paraxial" else bench.autofocus(focus)
+    bench.set_image_z(z)
+    psf, spot = bench.psf(0), bench.summary().rms_spot_radius_um[0]
+    print(f"{focus:9}: {1000 * (z - paraxial_focus):+4.0f} um, RMS spot {spot:.1f} um, "
+          f"{psf.rms_wavefront_waves:.3f} waves, Strehl {psf.strehl:.2f}")
+</ipython>
+</details>
+
+<h2 id="cancel">3. Two lenses with opposite terms cancel</h2>
+<p>An f&nbsp;=&nbsp;200&nbsp;mm lens, 50.8&nbsp;mm across, with W040&nbsp;=&nbsp;W222&nbsp;=&nbsp;1, and beams filling it at
+0, 1.5 and 3&deg;. A second aberrated lens of no power (f&nbsp;=&nbsp;9999.9&nbsp;mm in the window, the largest it
+takes) gets &minus;1 and &minus;1.</p>
+<div class="table"><table>
+<tr><th></th><th>RMS wavefront at 0, 1.5, 3&deg;</th></tr>
+<tr><td>The lens alone</td><td>0.075, 0.098, 0.262 waves</td></tr>
+<tr><td>Second lens in contact</td><td>0.002, 0.002, 0.004</td></tr>
+<tr><td>Second lens 10&nbsp;mm behind</td><td>0.014, 0.015, 0.016</td></tr>
+</table></div>
+<p>In contact they cancel. 10&nbsp;mm behind, the converging beam is 0.95 as wide, so the second lens takes out only
+0.95⁴ of the spherical aberration: 1&nbsp;&minus;&nbsp;0.95⁴&nbsp;=&nbsp;0.185 waves of W040 is left, as the Seidel
+card says. The astigmatism still cancels: the field there is 1/0.95 as large, and H²ρ² is unchanged.</p>
+<p>In the window, ticking the second lens&rsquo;s box fits the beams to it. 10&nbsp;mm behind, undo that: right-click
+the first lens and tick <b>Aperture stop</b>, and set the second lens&rsquo;s full field to 3&deg;.</p>
+<details><summary>Python</summary>
+<ipython>
+def rms_waves(bench, max_angle_deg):
+    bench.autofocus("wavefront")
+    result = bench.wavefront_vs_field(field_index=0, max_angle_deg=max_angle_deg, points=3)
+    return ", ".join(f"{value:.3f}" for value in result.rms_waves[0])
+
+def opposite_pair(gap_mm):  # None: the first lens alone
+    bench = Bench(empty=True)
+    bench.set_field(0, diameter_mm=50.8, wavelength_nm=550.0)
+    bench.add_field(angle_deg=1.5)
+    bench.add_field(angle_deg=3.0)
+    bench.select_field(0)
+    lens = bench.add_aberrated_lens(200.0, diameter_mm=50.8, w040_waves=1.0, w222_waves=1.0)  # full field 3 deg
+    if gap_mm is not None:
+        bench.add_aberrated_lens(1e6, front_z_mm=lens.front_z_mm + gap_mm, diameter_mm=50.8, full_field_deg=3.0,
+                                 w040_waves=-1.0, w222_waves=-1.0, fill=False)
+    terms = bench.seidel().wavefront_coefficients_waves
+    print(f"{gap_mm}: RMS {rms_waves(bench, 3.0)} waves; Seidel W040 {terms['W040']:.3f}, W222 {terms['W222']:.3f}")
+
+for gap_mm in (None, 0.0, 10.0):
+    opposite_pair(gap_mm)
+</ipython>
+</details>
+
+<h2 id="correct">4. Correcting a real lens</h2>
+<p>Put an aberrated lens of no power 1&nbsp;mm in front of a real lens and give it minus the real lens&rsquo;s Seidel
+terms. In front, the beam is collimated and the same width as on the real lens, so the corrector needs the beam&rsquo;s
+diameter and the largest field angle as its full field, and no rescaling.</p>
+<ol class="steps">
+  <li><b>File &rarr; New</b>, add LA1509-A, make the beam 25.4&nbsp;mm at 550&nbsp;nm and add beams at 0.5 and
+      1&deg;. Right-click the lens and tick <b>Aperture stop</b>. Right-click <b>Focus</b>, choose the smallest wavefront
+      error, and press it. Read the terms on the report&rsquo;s Seidel card (waves).</li>
+  <li>Add a paraxial lens 1&nbsp;mm in front, f&nbsp;=&nbsp;9999.9&nbsp;mm, as wide as the beam. Tick <b>Add Seidel
+      aberrations</b> and type minus each term. Ticking also made the corrector the stop; that makes no difference here,
+      but in Python <code>fill=False</code> keeps the stop on the real lens.</li>
+  <li>Focus again.</li>
+</ol>
+<div class="table"><table>
+<tr><th>Lens, beam, fields</th><th>RMS wavefront at 0, half, full field: before</th><th>after</th></tr>
+<tr><td>LA1509-A, 25.4&nbsp;mm, to 1&deg;</td><td>1.02, 1.02, 1.04 waves</td><td>0.055, 0.057, 0.063</td></tr>
+<tr><td>LA1509-A, 12&nbsp;mm, to 3&deg;</td><td>0.049, 0.11, 0.40</td><td>0.001, 0.002, 0.006</td></tr>
+<tr><td>AC254-100-A, 12&nbsp;mm, to 3&deg;</td><td>0.007, 0.095, 0.38</td><td>0.001, 0.001, 0.003</td></tr>
+<tr><td>AC254-100-A, 25.4&nbsp;mm, to 1&deg;</td><td>0.069, 0.083, 0.20</td><td><b>0.099</b>, 0.100, 0.102</td></tr>
+</table></div>
+<p>The singlet goes from about 1 wave to 0.06: what is left is beyond third order, which five Seidel terms cannot
+touch. The filled achromat gets <b>worse</b> on the axis. Its designer balanced its third-order spherical aberration
+against fifth order; taking out only the third order leaves the fifth unbalanced.</p>
+<details><summary>Python</summary>
+<ipython>
+def correct(part, beam_mm, max_angle_deg):
+    bench = Bench(empty=True)
+    real = bench.add_lens(part)
+    bench.set_field(0, diameter_mm=beam_mm, wavelength_nm=550.0)
+    bench.add_field(angle_deg=max_angle_deg / 2)
+    bench.add_field(angle_deg=max_angle_deg)
+    bench.select_field(0)
+    bench.set_stop(real.index)
+    before = rms_waves(bench, max_angle_deg)
+    terms = bench.seidel().wavefront_coefficients_waves
+    minus = {f"{name.lower()}_waves": -value for name, value in terms.items()}
+    bench.add_aberrated_lens(1e6, front_z_mm=real.front_z_mm - 1.0, diameter_mm=beam_mm,
+                             full_field_deg=max_angle_deg, fill=False, **minus)
+    after = rms_waves(bench, max_angle_deg)
+    print(f"{part}, {beam_mm} mm, to {max_angle_deg} deg: W040 {terms['W040']:.2f} waves; RMS {before}, then {after}")
+
+correct("LA1509-A", 25.4, 1.0)
+
+correct("LA1509-A", 12.0, 3.0)
+
+correct("AC254-100-A", 12.0, 3.0)
+
+correct("AC254-100-A", 25.4, 1.0)
+</ipython>
+</details>
+
+<h2 id="stop-shift">5. Moving the stop</h2>
+<p>Give the lens of example 1 only W040&nbsp;=&nbsp;1 and put a 25.4&nbsp;mm aperture in front of it as the stop, with
+<b>Fields fill the stop</b> ticked. The 5&deg; beam now crosses the lens off centre, so its spherical aberration brings
+coma, astigmatism and distortion:</p>
+<div class="table"><table>
+<tr><th>Stop in front of the lens</th><th>W040</th><th>W131</th><th>W222</th><th>W220</th><th>W311</th></tr>
+<tr><td>At the lens</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>10&nbsp;mm</td><td>1</td><td>0.28</td><td>0.019</td><td>0.009</td><td>0.001</td></tr>
+<tr><td>25&nbsp;mm</td><td>1</td><td>0.69</td><td>0.12</td><td>0.06</td><td>0.02</td></tr>
+<tr><td>50&nbsp;mm</td><td>1</td><td>1.38</td><td>0.48</td><td>0.24</td><td>0.16</td></tr>
+</table></div>
+<p>These are the stop-shift formulas: with E the chief ray&rsquo;s height over the marginal ray&rsquo;s at the lens,
+W131&nbsp;=&nbsp;4E&nbsp;W040, W222&nbsp;=&nbsp;4E²&nbsp;W040, W220&nbsp;=&nbsp;2E²&nbsp;W040 and
+W311&nbsp;=&nbsp;4E³&nbsp;W040. At 25&nbsp;mm, E&nbsp;=&nbsp;25&nbsp;tan&nbsp;5&deg;&nbsp;/&nbsp;12.7&nbsp;=&nbsp;0.17.</p>
+<details><summary>Python</summary>
+<ipython>
+def stop_in_front(distance_mm):
+    bench = Bench(empty=True)
+    bench.add_field(angle_deg=5.0)
+    bench.select_field(0)
+    lens = bench.add_aberrated_lens(100.0, diameter_mm=25.4, w040_waves=1.0)
+    if distance_mm > 0:
+        stop = bench.add_aperture(front_z_mm=lens.front_z_mm - distance_mm, diameter_mm=25.4)
+        bench.set_stop(stop.index)
+        bench.set_fields_fill_stop(True)
+    terms = bench.seidel().wavefront_coefficients_waves
+    print(f"{distance_mm:2} mm: " + ", ".join(f"{name} {value:.3f}" for name, value in terms.items()))
+
+for distance_mm in (0, 10, 25, 50):
+    stop_in_front(distance_mm)
+</ipython>
+</details>
+</main>
+</div>
+<footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
+</body>
+</html>

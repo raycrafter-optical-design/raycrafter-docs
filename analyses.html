@@ -17,100 +17,32 @@
   <a href="index.html">What is RayCrafter?</a>
   <a href="install.html">Install and start</a>
   <details>
-    <summary>Quickstart</summary>
+    <summary>Using RayCrafter</summary>
     <div class="sub">
       <a href="tour.html#window">The window</a>
-      <a href="tour.html#menus">Menus</a>
-      <a href="tour.html#examples">Example designs</a>
-    </div>
-  </details>
-  <details>
-    <summary>A tour</summary>
-    <div class="sub">
-      <details>
-        <summary>Tools</summary>
-        <div class="sub">
-          <a href="tour.html#palette">Tool palette</a>
-          <a href="tour.html#focus">Focus</a>
-        </div>
-      </details>
-      <details>
-        <summary>Lenses</summary>
-        <div class="sub">
-          <a href="tour.html#add-lens">Add a catalogue lens</a>
-          <a href="tour.html#paraxial">Add an ideal lens</a>
-          <a href="tour.html#move-lens">Move, flip and delete</a>
-          <a href="tour.html#replace">Replace a lens</a>
-          <a href="tour.html#focal-points">Focal points and snapping</a>
-          <a href="tour.html#on-focus">Is a plane on a focal point?</a>
-        </div>
-      </details>
-      <details>
-        <summary>Gaps and locks</summary>
-        <div class="sub">
-          <a href="tour.html#type-gap">Type a gap</a>
-          <a href="tour.html#lock-gap">Lock a gap</a>
-          <a href="tour.html#optimise-gap">Let RayCrafter find a gap</a>
-          <a href="tour.html#lock-image-gap">Lock the gap to the image plane</a>
-          <a href="tour.html#locks-add-delete">Locks when adding or deleting</a>
-        </div>
-      </details>
-      <details>
-        <summary>Assemblies and user parts</summary>
-        <div class="sub">
-          <a href="tour.html#make-assembly">Make an assembly</a>
-          <a href="tour.html#flip-assembly">Flip, split or delete</a>
-          <a href="tour.html#user-parts">User parts</a>
-          <a href="tour.html#plossl">Plossl pairs</a>
-        </div>
-      </details>
-      <details>
-        <summary>Apertures and the detector</summary>
-        <div class="sub">
-          <a href="tour.html#add-aperture">Add an aperture</a>
-          <a href="tour.html#stop">Choose the aperture stop</a>
-          <a href="tour.html#fill-stop">Make the fields fill the stop</a>
-          <a href="tour.html#back-aperture">Mark a back aperture</a>
-          <a href="tour.html#detector">The detector</a>
-        </div>
-      </details>
-      <details>
-        <summary>Fields and the source plane</summary>
-        <div class="sub">
-          <a href="tour.html#fields">Fields (beams)</a>
-          <a href="tour.html#source">The source plane</a>
-          <a href="tour.html#move-source">Move the source plane</a>
-          <a href="tour.html#offset">Beam offset</a>
-          <a href="tour.html#finite-object">A finite object</a>
-          <a href="tour.html#microscope">Example: a basic microscope</a>
-        </div>
-      </details>
-      <details>
-        <summary>Beginner tools</summary>
-        <div class="sub">
-          <a href="tour.html#teaching">Teaching overlays</a>
-          <a href="tour.html#tutorials">Optics tutorials</a>
-        </div>
-      </details>
-      <details>
-        <summary>Designs and views</summary>
-        <div class="sub">
-          <a href="tour.html#designs">Named designs</a>
-          <a href="tour.html#view-3d">3D view</a>
-          <a href="tour.html#bench">The Bench list</a>
-        </div>
-      </details>
-      <a href="tour.html#keys">Shortcuts</a>
+      <a href="tour.html#tools">Tools and focus</a>
+      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#gaps">Gaps and locks</a>
+      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#apertures">Apertures, stop and detector</a>
+      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#evaluation-plane">Evaluation plane</a>
+      <a href="tour.html#beginner">Teaching</a>
+      <a href="tour.html#views">Designs and views</a>
     </div>
   </details>
   <a href="analyses.html" class="here">Analysis plots</a>
+  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
   <a href="lens-model.html">How lenses work (vs Zemax)</a>
   <a href="known-problems.html">Known problems</a>
   <b>Links</b>
+  <a href="https://raycrafter-optical-design.github.io/evaluation/">Comparison with Zemax</a>
   <a href="https://github.com/raycrafter-optical-design/raycrafter">Source on GitHub</a>
   <a href="https://pypi.org/project/raycrafter/">PyPI</a>
 </nav>
@@ -121,11 +53,14 @@
 <p>Contents: <a href="#layout">Where the plots are</a> · <a href="#about">About the plots</a> · <a href="#focus">Image and focus</a> ·
 <a href="#contrast">Contrast and wavefront</a> · <a href="#field">Across the field</a> · <a href="#footprint-diagram">Footprint diagram</a> ·
 <a href="#distortion">Distortion</a> · <a href="#vignetting">Vignetting</a> · <a href="#back-aperture">Back aperture</a> ·
-<a href="#colour">Colour</a> · <a href="#f-number">f-number</a> · <a href="#collimated">Collimated output</a> ·
-<a href="#glass">Transmission and dispersion</a> · <a href="#image-simulation">Image simulation</a></p>
+<a href="#colour">Colour</a> · <a href="#report-only">In the report only</a> · <a href="#f-number">f-number</a> ·
+<a href="#collimated">Collimated output</a> · <a href="#light-delivered">Light delivered</a> ·
+<a href="#glass">Glass, coatings and dispersion</a> · <a href="#image-simulation">Image simulation</a> ·
+<a href="#tolerancing">Tolerance analysis</a></p>
 
-<div class="note warn"><p><b>Check important results elsewhere.</b> RayCrafter is pre-alpha and has not yet been
-validated in detail against Zemax. See <a href="known-problems.html#accuracy">known problems</a>.</p></div>
+<div class="note"><p><b>Checked against Zemax.</b> These analyses match Zemax OpticStudio on 1082 of 1137 compared
+results across 62 test designs; 54 come close and 1 fails. See
+<a href="https://raycrafter-optical-design.github.io/evaluation/">the comparison</a>.</p></div>
 
 <h2 id="layout">Where the plots are</h2>
 <p>Under the side view are three groups of plots. Click a tab to choose what each group shows:</p>
@@ -135,8 +70,8 @@ validated in detail against Zemax. See <a href="known-problems.html#accuracy">kn
 <tr><td>Middle</td><td>MTF, Ray fan, Footprint diagram, Field of view, RMS/field, Vignetting</td></tr>
 <tr><td>Right</td><td>Field curvature, Distortion, Back aperture, Strehl/field, Colour</td></tr>
 </table></div>
-<p>While you add a catalogue lens or edit fields, the lens browser or field panel takes the place of the right-hand group.
-The plots are described below, starting with the common rules.</p>
+<p>While you add a catalogue lens or edit fields, the lens browser or field panel takes the place of the right-hand
+group.</p>
 <figure><a href="img/through-focus.png" title="Open full size"><img src="img/through-focus.png" alt="The window with the through-focus tab selected"></a><figcaption>The Through-focus tab.</figcaption></figure>
 
 <h2 id="about">About the plots</h2>
@@ -147,8 +82,10 @@ The plots are described below, starting with the common rules.</p>
   <li><b>Scanned plots.</b> The field of view, RMS/field, vignetting, Strehl/field and beam-centre plots swing the selected
       field through a range of angles. A beam swings about the point where it crosses the
       <a href="tour.html#source">source plane</a>, so put the source plane at a scan mirror; while the fields
-      <a href="tour.html#fill-stop">fill the aperture stop</a> it swings about the stop. The range reaches the largest angle
+      <a href="tour.html#stop">fill the aperture stop</a> it swings about the stop. The range reaches the largest angle
       among your fields, or 10&deg; if they are all on the axis.</li>
+  <li><b>Where.</b> The plots are of the image plane, or of the <a href="tour.html#evaluation-plane">evaluation
+      plane</a> while it is ticked.</li>
   <li><b>Speed.</b> The spot, through-focus and detector plots update as you drag. The rest are worked out only while
       their tab is showing, fade while you drag and refresh when you stop.</li>
   <li><b>Explanations.</b> The <a href="files.html#report">web report</a> shows these plots with a <b>?</b> button that
@@ -179,10 +116,8 @@ The plots are described below, starting with the common rules.</p>
       wavelength.</li>
 </ul>
 <figure><a href="img/wavefront.png" title="Open full size"><img src="img/wavefront.png" alt="A single lens with three wavelengths, showing the point spread function, RMS spot radius against field angle and Strehl ratio against field angle"></a><figcaption>A plano-convex lens with three wavelengths: PSF, RMS spot radius against field angle, and Strehl ratio against field angle.</figcaption></figure>
-<p>The PSF and Strehl ratio are computed from RayCrafter&rsquo;s own rays, so a beam&rsquo;s offset, a filled stop and
-vignetting count. They describe the current image plane, so focus first. The MTF tab
-<a href="known-problems.html#accuracy">ignores a field&rsquo;s offset</a> and is not to be trusted off the axis in
-designs with paraxial lenses.</p>
+<p>The MTF, PSF and Strehl ratio are computed from RayCrafter&rsquo;s own rays, so a beam&rsquo;s offset, a filled stop
+and vignetting count. They describe the current image plane, so focus first.</p>
 
 <h2 id="field">Across the field</h2>
 <ul>
@@ -251,6 +186,13 @@ to show when your fields differ in wavelength.</p>
 </ul>
 <figure><a href="img/colour-and-focus.png" title="Open full size"><img src="img/colour-and-focus.png" alt="Rays at focus for three wavelengths, the footprint and field of view, and the combined spot at all wavelengths"></a><figcaption>The same singlet: rays at focus, footprint, and the spot at all wavelengths.</figcaption></figure>
 
+<h2 id="report-only">In the report only</h2>
+<p>The <a href="files.html#report">web report</a> also has a <b>wavefront map</b> and <b>OPD fan</b>, the
+<b>encircled energy</b>, the <b>angle of incidence</b> on the image, and the <b>Seidel coefficients</b>: the sums S1 to
+S5 and the colour terms in mm, as Zemax gives them, or as W040 to W311 in waves. The Seidel card is not available with a
+black box in the design. To see what each Seidel term does, try the
+<a href="seidel-lens.html">lens with Seidel aberrations</a>.</p>
+
 <h2 id="f-number">f-number</h2>
 <p>The status bar shows the f-number: the focal length divided by the width of the beam that gets through every lens, for
 the selected field. It is not shown for a finite object or an afocal system. When a lens rim, aperture or fold mirror
@@ -274,10 +216,17 @@ image-plane results say little. The status bar then shows, in their place:</p>
 <p><a href="tour.html#focus">Autofocus</a> treats such an output differently, and a
 <a href="tour.html#optimise-gap">gap can be found</a> that collimates the light.</p>
 
-<h2 id="glass">Transmission and pulse dispersion</h2>
-<p>With at least one lens of real glass, a button at the right of the status bar gives the <b>transmission</b> of the
-lenses and the <b>group delay dispersion</b> (GDD) of their glass, along the central ray of the selected field. Press it
-for the numbers of each lens, and for how long a short pulse of the duration you type becomes.</p>
+<h2 id="light-delivered">Light delivered</h2>
+<p>With object points, the status bar shows <b>Light delivered</b>: of the light the objective collects from the object
+field (sampled evenly across it), the share that reaches the detector, or the image plane if there is none. The
+objective is everything up to the <a href="tour.html#back-aperture">back aperture</a>, else the first element. Hover
+for where the rest is lost. The report and the comparison of designs show it too.</p>
+
+<h2 id="glass">Glass, coatings and pulse dispersion</h2>
+<p>With at least one lens of real glass, the <b>Glass/coatings</b> button at the right of the status bar gives the
+transmission of the lenses&rsquo; glass and coatings and the <b>group delay dispersion</b> (GDD) of their glass, along
+the central ray of the selected field. Press it for the numbers of each lens, and for how long a short pulse of the
+duration you type becomes. A black box has no glass to report, but the Cousa has a measured transmission.</p>
 <figure class="small"><a href="img/glass.png" title="Open full size"><img src="img/glass.png" alt="A table of transmission and GDD for two lenses at 920 nm, and the output duration of a 100 fs pulse"></a><figcaption>Two near-infrared achromats at 920&nbsp;nm.</figcaption></figure>
 <ul>
   <li>A coated surface is assumed to reflect the limit its vendor publishes for that coating, within the coating&rsquo;s
@@ -301,6 +250,15 @@ with blur, distortion, colour fringes and shading all at once.</p>
 <p>The simulation is <b>geometric</b>: it has no diffraction, so a very good system looks perfect, and losses in the glass
 are not included. A collimated output makes no image. The picture does not update by itself: press <b>Render</b> again
 after changing the design.</p>
+
+<h2 id="tolerancing">Tolerance analysis</h2>
+<p><b>Analyse &rarr; Tolerance analysis&hellip;</b> asks how well a real build will turn out, with every lens a little
+decentred, tilted and out of place, and each lens&rsquo;s own manufacturing tolerances from its vendor. Set the
+mounting tolerances (the defaults suit Thorlabs lens tubes), whether a gap is adjusted after assembly, and the number
+of simulated builds, then press <b>Run</b>. The report opens in your browser and fills in as the builds come: which
+tolerances matter most, how tightly each must be held, and how good the builds are. It is saved beside the design file;
+<b>Analyse &rarr; Saved tolerance reports</b> opens it again.</p>
+<p>Tolerancing has not been compared with Zemax, and the default tolerances are not yet based on measured parts.</p>
 </main>
 </div>
 <footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>

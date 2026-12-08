@@ -141,3 +141,6 @@ footer svg { display: block; width: 22px; height: 22px; fill: currentColor; }
   .wrap { display: block; }
   main { border: none; box-shadow: none; padding: 0; background: none; }
 }
+main details { margin: 10px 0 16px; border: 1px solid var(--border); border-radius: 6px; padding: 0 12px; }
+main details > summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--accent-dark); }
+main details[open] > summary { border-bottom: 1px solid var(--border); margin-bottom: 8px; }
