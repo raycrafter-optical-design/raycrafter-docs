@@ -82,24 +82,26 @@ paraxial lens.</p>
       the terms stay in the panel, greyed, and ticking gives them back.</li>
   <li>Press <b>Fill this lens</b> so that the Seidel analysis reads the terms as you set them (below).</li>
   <li>Watch the Spot, Ray fan, PSF and Strehl/field tabs. To read the terms back, open <b>Analyse &rarr; Web report</b>
-      and press <b>waves</b> on the <b>Seidel coefficients</b> card.</li>
+      and press <b>waves</b> on the <b>Seidel coefficients</b> card: the switch sets the whole card, chart and table,
+      to mm or to waves.</li>
 </ol>
-<figure><a href="img/seidel-panel.png" title="Open full size"><img src="img/seidel-panel.png" alt="The side view with the aberrations panel at its right: the Seidel aberrations tick box, the full field, five sliders in waves with the Seidel sums S I to S V in mm beside them, the Petzval term, a Fill this lens button and a note that the beam fills 20 % of the lens"></a><figcaption>The aberrations panel beside the side view, with a 10&nbsp;mm beam in a 50.8&nbsp;mm lens.</figcaption></figure>
+<figure><a href="img/seidel-panel.png" title="Open full size"><img src="img/seidel-panel.png" alt="The window with the aberrations panel at the right of the side view: the Seidel aberrations tick box, the full field of 5 degrees, five sliders in waves (W040 1, W131 0.5, W222 0.25), the Petzval term and a Fill this lens button. The beams fill the lens, the image plane is at the focus, and the spot diagram and ray fan of the 5 degree field show the coma and astigmatism"></a><figcaption>A 50.8&nbsp;mm, f&nbsp;=&nbsp;100&nbsp;mm lens after <b>Fill this lens</b>, focused, with the spot and ray fan of
+the 5&deg; field.</figcaption></figure>
 <h3 id="panel">What the panel shows</h3>
 <ul>
   <li><b>Full field</b> is the field angle at which H&nbsp;=&nbsp;1; <b>λ</b> is the selected field&rsquo;s wavelength,
       in whose waves the terms are shown.</li>
   <li><b>Petzval</b> is the Petzval part of the field curvature, W220&nbsp;&minus;&nbsp;W222/2.</li>
-  <li><b>Sums (mm)</b>: S&nbsp;I&ndash;V are the lens&rsquo;s own Seidel sums, at its own rim and full field, as Zemax
-      lists them (S&nbsp;I&nbsp;=&nbsp;8&nbsp;W040, S&nbsp;II&nbsp;=&nbsp;2&nbsp;W131, S&nbsp;III&nbsp;=&nbsp;2&nbsp;W222,
-      S&nbsp;IV&nbsp;=&nbsp;4&nbsp;W220&nbsp;&minus;&nbsp;2&nbsp;W222, S&nbsp;V&nbsp;=&nbsp;2&nbsp;W311, in lengths).</li>
+  <li>For Zemax users: its Seidel sums are S1&nbsp;=&nbsp;8&nbsp;W040, S2&nbsp;=&nbsp;2&nbsp;W131,
+      S3&nbsp;=&nbsp;2&nbsp;W222, S4&nbsp;=&nbsp;4&nbsp;W220&nbsp;&minus;&nbsp;2&nbsp;W222, S5&nbsp;=&nbsp;2&nbsp;W311, as
+      lengths; the report&rsquo;s card gives them in mm.</li>
   <li><b>Fill this lens</b> fits the beams to the lens: it becomes the <a href="tour.html#stop">aperture stop</a>, the
       fields fill it, and its full field becomes the design&rsquo;s largest field angle at the lens (10&deg; if every
       field is on the axis). It is the only thing that changes the beams or the stop, and it is one undo step. Nothing
       is locked: change the beams afterwards if you like.</li>
   <li>The line beside it says how much of the lens the design uses, e.g. &ldquo;Beam fills 20&nbsp;% of the lens&rdquo;
-      or &ldquo;Largest field is 60&nbsp;% of the full field&rdquo;. It is empty when the Seidel
-      analysis reads the terms as set.</li>
+      or &ldquo;Largest field 3.0&deg; (full field 5&deg;)&rdquo;; the field is left out while every field is on the
+      axis. It is empty when the Seidel analysis reads the terms as set.</li>
 </ul>
 <p>The Seidel analysis (the report&rsquo;s card, <code>Bench.seidel()</code>) reads the sliders&rsquo; values exactly only
 when the lens is the stop, the beam fills the lens and the largest field is the full field. Otherwise it reads them
@@ -107,7 +109,8 @@ scaled, W040&nbsp;&times;&nbsp;ρ⁴, W131&nbsp;&times;&nbsp;ρ³H, W222 and W22
 W311&nbsp;&times;&nbsp;ρH³, with ρ and H those of the beam, and a line on the card gives the factors; away from the stop
 the terms also mix (<a href="#stop-shift">example 5</a>). The terms add, but spot size, RMS wavefront and Strehl ratio
 do not (<a href="#adding">example 2</a>).</p>
-<figure><a href="img/seidel-card.png" title="Open full size"><img src="img/seidel-card.png" alt="The Seidel coefficients card of the web report in waves, with bars of 1, 0.5 and 0.25 waves for W040, W131 and W222"></a><figcaption>The report&rsquo;s Seidel card in waves, reading back W040&nbsp;=&nbsp;1, W131&nbsp;=&nbsp;0.5 and W222&nbsp;=&nbsp;0.25.</figcaption></figure>
+<figure><a href="img/seidel-card.png" title="Open full size"><img src="img/seidel-card.png" alt="The Seidel coefficients card of the web report in waves: bars and a table of 1, 0.5 and 0.25 waves for W040, W131 and W222"></a><figcaption>The report&rsquo;s Seidel card in waves, reading back W040&nbsp;=&nbsp;1, W131&nbsp;=&nbsp;0.5 and W222&nbsp;=&nbsp;0.25.
+In mm it shows S1 to S5, CL and CT instead.</figcaption></figure>
 
 <h3 id="scripts">From Python and AI agents</h3>
 <ul>

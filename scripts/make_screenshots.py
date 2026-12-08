@@ -14,7 +14,7 @@ designs and the report's Seidel card are web pages, so this script only writes t
 with a headless browser, for example:
 
     chrome --headless --window-size=1100,1000 --screenshot=img/comparison.png comparison.html
-    chrome --headless --hide-scrollbars --window-size=1000,450 --virtual-time-budget=3000 \
+    chrome --headless --hide-scrollbars --window-size=1000,385 --virtual-time-budget=3000 \
         --screenshot=img/seidel-card.png seidel_card.html
 """
 
@@ -368,27 +368,33 @@ window.addEventListener("load", () => {
 
 
 def seidel_lens_pictures(app: QApplication, output_dir: Path) -> None:
-    """For seidel-lens.html: the side view with the aberrations panel beside it, File > New's
-    10 mm beam in a 50.8 mm lens with Seidel aberrations, so its note shows; and the report's
-    Seidel card, the beam filling the lens, as a page for a headless browser."""
+    """For seidel-lens.html: the window with the aberrations panel open, on a teaching bench: a
+    50.8 mm, f = 100 mm lens with a wave of spherical, half of coma and a quarter of
+    astigmatism, filled by beams on the axis and at its 5 degree full field ("Fill this lens"),
+    the image plane at the focus, and the spot diagram and ray fan of the field at 5 degrees.
+    Also the report's Seidel card of the same bench, in waves, as a page for a headless
+    browser: it reads the terms back as they were set."""
     window = new_window(app)
-    window.resize(1200, 760)
-    model = window.model
+    window.resize(1450, 900)
     terms = dict(w040_waves=1.0, w131_waves=0.5, w222_waves=0.25)
     bench = Bench(empty=True)
-    bench.add_aberrated_lens(100.0, **terms, fill=True)  # 50.8 mm: the card reads 1, 0.5, 0.25
+    bench.add_field(angle_deg=5.0)
+    bench.add_aberrated_lens(100.0, full_field_deg=5.0, **terms, fill=True)
+    bench.autofocus()
     page = Path(tempfile.gettempdir()) / "seidel_card.html"
     bench.write_report(page)
     page.write_text(page.read_text(encoding="utf-8") + CARD_ONLY_SCRIPT, encoding="utf-8")
     print("wrote", page)
 
-    bench.set_fields_fill_stop(False)  # the 10 mm beam again
-    model.state = bench.state()
-    window.side_view.rebuild_element_graphics()
-    window.field_editor.refresh()
+    window.model.state = bench.state()
+    window.model.select_field(1)  # the field at 5 degrees: coma and astigmatism show
+    window.spot_tabs.setCurrentWidget(window.spot_panel)
+    window.mtf_tabs.setCurrentWidget(window.ray_fan_panel)
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
     window.side_view.set_selected_element(0)  # a lens with aberrations: its panel opens
     settle(app, window)
-    save(window.ipython.row, output_dir, "seidel-panel")
+    save(window, output_dir, "seidel-panel")
 
 
 PICTURES = {
