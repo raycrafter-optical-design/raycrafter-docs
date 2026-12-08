@@ -17,100 +17,32 @@
   <a href="index.html">What is RayCrafter?</a>
   <a href="install.html">Install and start</a>
   <details>
-    <summary>Quickstart</summary>
+    <summary>Using RayCrafter</summary>
     <div class="sub">
       <a href="tour.html#window">The window</a>
-      <a href="tour.html#menus">Menus</a>
-      <a href="tour.html#examples">Example designs</a>
-    </div>
-  </details>
-  <details>
-    <summary>A tour</summary>
-    <div class="sub">
-      <details>
-        <summary>Tools</summary>
-        <div class="sub">
-          <a href="tour.html#palette">Tool palette</a>
-          <a href="tour.html#focus">Focus</a>
-        </div>
-      </details>
-      <details>
-        <summary>Lenses</summary>
-        <div class="sub">
-          <a href="tour.html#add-lens">Add a catalogue lens</a>
-          <a href="tour.html#paraxial">Add an ideal lens</a>
-          <a href="tour.html#move-lens">Move, flip and delete</a>
-          <a href="tour.html#replace">Replace a lens</a>
-          <a href="tour.html#focal-points">Focal points and snapping</a>
-          <a href="tour.html#on-focus">Is a plane on a focal point?</a>
-        </div>
-      </details>
-      <details>
-        <summary>Gaps and locks</summary>
-        <div class="sub">
-          <a href="tour.html#type-gap">Type a gap</a>
-          <a href="tour.html#lock-gap">Lock a gap</a>
-          <a href="tour.html#optimise-gap">Let RayCrafter find a gap</a>
-          <a href="tour.html#lock-image-gap">Lock the gap to the image plane</a>
-          <a href="tour.html#locks-add-delete">Locks when adding or deleting</a>
-        </div>
-      </details>
-      <details>
-        <summary>Assemblies and user parts</summary>
-        <div class="sub">
-          <a href="tour.html#make-assembly">Make an assembly</a>
-          <a href="tour.html#flip-assembly">Flip, split or delete</a>
-          <a href="tour.html#user-parts">User parts</a>
-          <a href="tour.html#plossl">Plossl pairs</a>
-        </div>
-      </details>
-      <details>
-        <summary>Apertures and the detector</summary>
-        <div class="sub">
-          <a href="tour.html#add-aperture">Add an aperture</a>
-          <a href="tour.html#stop">Choose the aperture stop</a>
-          <a href="tour.html#fill-stop">Make the fields fill the stop</a>
-          <a href="tour.html#back-aperture">Mark a back aperture</a>
-          <a href="tour.html#detector">The detector</a>
-        </div>
-      </details>
-      <details>
-        <summary>Fields and the source plane</summary>
-        <div class="sub">
-          <a href="tour.html#fields">Fields (beams)</a>
-          <a href="tour.html#source">The source plane</a>
-          <a href="tour.html#move-source">Move the source plane</a>
-          <a href="tour.html#offset">Beam offset</a>
-          <a href="tour.html#finite-object">A finite object</a>
-          <a href="tour.html#microscope">Example: a basic microscope</a>
-        </div>
-      </details>
-      <details>
-        <summary>Beginner tools</summary>
-        <div class="sub">
-          <a href="tour.html#teaching">Teaching overlays</a>
-          <a href="tour.html#tutorials">Optics tutorials</a>
-        </div>
-      </details>
-      <details>
-        <summary>Designs and views</summary>
-        <div class="sub">
-          <a href="tour.html#designs">Named designs</a>
-          <a href="tour.html#view-3d">3D view</a>
-          <a href="tour.html#bench">The Bench list</a>
-        </div>
-      </details>
-      <a href="tour.html#keys">Shortcuts</a>
+      <a href="tour.html#tools">Tools and focus</a>
+      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#gaps">Gaps and locks</a>
+      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#apertures">Apertures, stop and detector</a>
+      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#evaluation-plane">Evaluation plane</a>
+      <a href="tour.html#beginner">Teaching</a>
+      <a href="tour.html#views">Designs and views</a>
     </div>
   </details>
   <a href="analyses.html">Analysis plots</a>
+  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html" class="here">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
   <a href="lens-model.html">How lenses work (vs Zemax)</a>
   <a href="known-problems.html">Known problems</a>
   <b>Links</b>
+  <a href="https://raycrafter-optical-design.github.io/evaluation/">Comparison with Zemax</a>
   <a href="https://github.com/raycrafter-optical-design/raycrafter">Source on GitHub</a>
   <a href="https://pypi.org/project/raycrafter/">PyPI</a>
 </nav>
@@ -173,27 +105,32 @@ terminal. Find it with <code>which raycrafter-mcp</code> (macOS, Linux) or <code
   <li>&ldquo;How much of the light lands on a 3&nbsp;mm detector?&rdquo;</li>
   <li>&ldquo;Keep this as one design, try a better scan lens as another, and compare them.&rdquo;</li>
   <li>&ldquo;How long will a 100&nbsp;fs pulse at 920&nbsp;nm be after these lenses?&rdquo;</li>
+  <li>&ldquo;Give this ideal lens one wave of coma and tell me what happens to the spot at 5&deg;.&rdquo;</li>
 </ul>
 <div class="note warn"><p><b>Check what it tells you.</b> Agents make mistakes, and RayCrafter is pre-alpha. Save your
 work first.</p></div>
 
 <h2 id="tools">What an agent can do</h2>
 <div class="table"><table>
-<tr><td>Look</td><td>Read the design, search the catalogue, read spot sizes, focal lengths, magnification and any of the
-<a href="analyses.html">analyses</a> (including collimation, transmission, pulse dispersion, wavefront, colour,
-vignetting, field of view, the footprint diagram on any surface and image simulation), find focal points and foci, get the teaching overlays, and see any plot
-as a picture</td></tr>
-<tr><td>Lenses and apertures</td><td>Add, insert, move, flip, delete and replace; set aperture diameters; put an element
-exactly on a focal point or focus</td></tr>
-<tr><td>Gaps</td><td>Set and lock gaps and the source plane; optimise a gap to collimate or focus</td></tr>
-<tr><td>Assemblies</td><td>Make, split and flip assemblies and Plossl pairs; save, list and insert user parts</td></tr>
-<tr><td>Light and focus</td><td>Add, change and remove fields; switch between beams and a finite object; choose field
-colours and rays per field; move the image plane; autofocus</td></tr>
-<tr><td>Stop and detector</td><td>Choose the aperture stop and make the fields fill it; mark a back aperture; add, size and
-remove the detector, and read how much light lands on it</td></tr>
+<tr><td>Look</td><td>Read the design, search the catalogue, and read any of the <a href="analyses.html">analyses</a>:
+spot sizes, focal lengths, collimation, glass and dispersion, light delivered, wavefront, PSF, Seidel coefficients,
+colour, vignetting, field of view, footprints and image simulation; find focal points and foci; see any plot as a
+picture</td></tr>
+<tr><td>Elements</td><td>Add, insert, move, flip, name, delete and replace lenses (black boxes too), windows, fold mirrors
+and apertures; give a paraxial lens <a href="seidel-lens.html">Seidel aberrations</a>; put an element exactly on a
+focal point or focus</td></tr>
+<tr><td>Gaps</td><td>Set and lock gaps and the source plane; fill a gap with a medium; optimise a gap to collimate or
+focus</td></tr>
+<tr><td>Assemblies</td><td>Make, split, flip and name assemblies and Plossl pairs; save, rename, delete and insert user
+parts</td></tr>
+<tr><td>Light and focus</td><td>Add, change and remove fields; beams or object points; beam profile and scan mirror;
+colours and rays per field; autofocus; move or curve the image plane; set the evaluation plane</td></tr>
+<tr><td>Stop and detector</td><td>Choose the aperture stop and fill it; mark a back aperture; add, size and remove the
+detector</td></tr>
+<tr><td>Tolerancing</td><td>Set tolerances, run a tolerance analysis in the background and write its report</td></tr>
 <tr><td>Named designs</td><td>Keep, choose, rename, remove and compare variants of a design</td></tr>
-<tr><td>Files</td><td>New design (also from an example), save and open projects, import and export Zemax files, export
-STEP files</td></tr>
+<tr><td>Files</td><td>New design (also from an example), save and open projects, import, re-import and export Zemax
+files, export STEP files</td></tr>
 </table></div>
 <p>Agents cannot open the web report. Agents cannot undo. They can read and write design files anywhere your user account can. Starting, opening or
 importing a design is refused while there are unsaved changes, unless the agent says to discard them.</p>

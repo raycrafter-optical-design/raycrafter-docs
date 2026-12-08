@@ -17,100 +17,32 @@
   <a href="index.html">What is RayCrafter?</a>
   <a href="install.html">Install and start</a>
   <details>
-    <summary>Quickstart</summary>
+    <summary>Using RayCrafter</summary>
     <div class="sub">
       <a href="tour.html#window">The window</a>
-      <a href="tour.html#menus">Menus</a>
-      <a href="tour.html#examples">Example designs</a>
-    </div>
-  </details>
-  <details>
-    <summary>A tour</summary>
-    <div class="sub">
-      <details>
-        <summary>Tools</summary>
-        <div class="sub">
-          <a href="tour.html#palette">Tool palette</a>
-          <a href="tour.html#focus">Focus</a>
-        </div>
-      </details>
-      <details>
-        <summary>Lenses</summary>
-        <div class="sub">
-          <a href="tour.html#add-lens">Add a catalogue lens</a>
-          <a href="tour.html#paraxial">Add an ideal lens</a>
-          <a href="tour.html#move-lens">Move, flip and delete</a>
-          <a href="tour.html#replace">Replace a lens</a>
-          <a href="tour.html#focal-points">Focal points and snapping</a>
-          <a href="tour.html#on-focus">Is a plane on a focal point?</a>
-        </div>
-      </details>
-      <details>
-        <summary>Gaps and locks</summary>
-        <div class="sub">
-          <a href="tour.html#type-gap">Type a gap</a>
-          <a href="tour.html#lock-gap">Lock a gap</a>
-          <a href="tour.html#optimise-gap">Let RayCrafter find a gap</a>
-          <a href="tour.html#lock-image-gap">Lock the gap to the image plane</a>
-          <a href="tour.html#locks-add-delete">Locks when adding or deleting</a>
-        </div>
-      </details>
-      <details>
-        <summary>Assemblies and user parts</summary>
-        <div class="sub">
-          <a href="tour.html#make-assembly">Make an assembly</a>
-          <a href="tour.html#flip-assembly">Flip, split or delete</a>
-          <a href="tour.html#user-parts">User parts</a>
-          <a href="tour.html#plossl">Plossl pairs</a>
-        </div>
-      </details>
-      <details>
-        <summary>Apertures and the detector</summary>
-        <div class="sub">
-          <a href="tour.html#add-aperture">Add an aperture</a>
-          <a href="tour.html#stop">Choose the aperture stop</a>
-          <a href="tour.html#fill-stop">Make the fields fill the stop</a>
-          <a href="tour.html#back-aperture">Mark a back aperture</a>
-          <a href="tour.html#detector">The detector</a>
-        </div>
-      </details>
-      <details>
-        <summary>Fields and the source plane</summary>
-        <div class="sub">
-          <a href="tour.html#fields">Fields (beams)</a>
-          <a href="tour.html#source">The source plane</a>
-          <a href="tour.html#move-source">Move the source plane</a>
-          <a href="tour.html#offset">Beam offset</a>
-          <a href="tour.html#finite-object">A finite object</a>
-          <a href="tour.html#microscope">Example: a basic microscope</a>
-        </div>
-      </details>
-      <details>
-        <summary>Beginner tools</summary>
-        <div class="sub">
-          <a href="tour.html#teaching">Teaching overlays</a>
-          <a href="tour.html#tutorials">Optics tutorials</a>
-        </div>
-      </details>
-      <details>
-        <summary>Designs and views</summary>
-        <div class="sub">
-          <a href="tour.html#designs">Named designs</a>
-          <a href="tour.html#view-3d">3D view</a>
-          <a href="tour.html#bench">The Bench list</a>
-        </div>
-      </details>
-      <a href="tour.html#keys">Shortcuts</a>
+      <a href="tour.html#tools">Tools and focus</a>
+      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#gaps">Gaps and locks</a>
+      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#apertures">Apertures, stop and detector</a>
+      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#evaluation-plane">Evaluation plane</a>
+      <a href="tour.html#beginner">Teaching</a>
+      <a href="tour.html#views">Designs and views</a>
     </div>
   </details>
   <a href="analyses.html">Analysis plots</a>
+  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
   <a href="lens-model.html" class="here">How lenses work (vs Zemax)</a>
   <a href="known-problems.html">Known problems</a>
   <b>Links</b>
+  <a href="https://raycrafter-optical-design.github.io/evaluation/">Comparison with Zemax</a>
   <a href="https://github.com/raycrafter-optical-design/raycrafter">Source on GitHub</a>
   <a href="https://pypi.org/project/raycrafter/">PyPI</a>
 </nav>
@@ -143,34 +75,33 @@ file, the catalogue size if the lens is recognised, or the drawn semi-diameter (
 widen a lens to match Zemax; after importing, it adds a note for each lens that now blocks rays Zemax lets through.</p>
 
 <h2 id="loading">What this means when importing a Zemax file</h2>
+<p>The import is not exact, and a window lists every change it makes. In short:</p>
 <ul class="problems">
-  <li><b>Lenses are grouped from surfaces.</b> A lens is a run of surfaces with glass between them, ending at the first
-      surface followed by air. Each glass lens is looked up in the lens catalogue, so a vendor lens comes back with its
-      part number and catalogue data. A lens that is not found keeps its prescription and is named
-      &ldquo;Imported lens N&rdquo;. A paraxial surface becomes a paraxial lens.</li>
-  <li><b>Rectangular apertures</b> (such as a beamsplitter cube) are replaced by the round aperture that fits inside
-      them. A note says so.</li>
-  <li><b>Apertures on surfaces in air</b> (not part of a lens) are not imported yet; a note says so. RayCrafter has its
-      own <a href="tour.html#apertures">apertures</a>, which you can add by hand where the file had them.</li>
+  <li><b>Lenses are grouped from surfaces.</b> A lens is a run of surfaces with glass between them. Each is looked up in
+      the catalogue, so a vendor lens comes back with its part number. A lens that is not found keeps its prescription
+      and is named &ldquo;Imported lens N&rdquo;. A paraxial surface becomes a paraxial lens.</li>
+  <li><b>Apertures.</b> Round apertures on surfaces in air become RayCrafter <a href="tour.html#apertures">apertures</a>.
+      A rectangular aperture becomes the circle that fits inside it. Obscurations and off-centre apertures are left
+      out.</li>
+  <li><b>Fold mirrors</b> come in as RayCrafter mirrors, and the side view straightens the path.</li>
+  <li><b>Glasses and media.</b> Catalogue glasses, model glasses and liquids between lenses (such as water) come in;
+      a medium becomes an <a href="tour.html#media">immersion medium</a> in its gap.</li>
 </ul>
 
-<h2 id="fields">Fields</h2>
-<p>Zemax gives every field the same entrance pupil and object, and pairs every field angle with every wavelength.
-RayCrafter makes one field for each field angle at the primary wavelength, and one on-axis field for each other
-wavelength. With several angles, the fields are <a href="tour.html#fields">coloured by angle</a>, as in Zemax. Field x
-coordinates are dropped, because RayCrafter tilts beams in y only. A finite object is imported as diverging beams.</p>
-<p>When the stop is in air in front of the first lens (a scan mirror, for example), the
-<a href="tour.html#source">source plane</a> is put at the stop, so each beam&rsquo;s chief ray passes through its centre.
-Otherwise the source plane is at the first lens and the beams are centred on it. Either way the gap from the source plane
-is locked, so moving the first lens carries the beams with it. If the stop is behind the first lens, angled beams are not
-aimed through it, and a note says so.</p>
-<p>The import does not mark any element as the <a href="tour.html#stop">aperture stop</a>. To aim the fields through a stop
-inside the system, right-click a lens (or an aperture you add) and tick <b>Aperture stop</b>, then tick
-<a href="tour.html#fill-stop">Fields fill the stop</a>.</p>
+<h2 id="fields">Fields and the stop</h2>
+<p>Zemax pairs every field angle with every wavelength. RayCrafter makes one field for each field angle at the primary
+wavelength, and one on-axis field for each other wavelength. Zemax&rsquo;s vignetting factors are applied to the
+beams.</p>
+<p>The file&rsquo;s stop becomes the <a href="tour.html#stop">aperture stop</a>: the lens holding it, or an aperture in
+air. With real ray aiming in the file, the fields <a href="tour.html#stop">fill the stop</a>. A stop in air in front of
+the first lens (a scan mirror, for example) becomes the <a href="tour.html#source">source plane</a>, so each
+beam&rsquo;s chief ray passes through its centre. A finite object comes in as
+<a href="tour.html#finite-object">object points</a>.</p>
 
-<h2 id="unsupported">Not supported yet</h2>
-<p>Aspheres, conics, mirrors (and so folded paths), tilts and decentres are not supported: a file that contains them does
-not import. Nor does a file with a glass that has no catalogue name (a model glass).</p>
+<h2 id="unsupported">Not supported</h2>
+<p>A file does not import if it has surfaces other than spheres, conics and even aspheres, or tilts and decentres other
+than fold mirrors and a flat plate tilted and tilted back. See also the <a href="known-problems.html">known
+problems</a>.</p>
 
 <h2 id="saving">Keeping and exporting</h2>
 <p>An imported design is saved as a RayCrafter <a href="files.html#projects">project</a>, which keeps the original ZMX file.

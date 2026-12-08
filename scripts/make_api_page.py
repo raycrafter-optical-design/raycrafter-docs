@@ -1,13 +1,16 @@
-"""Build python-api.html by running every example on it in a real IPython session.
+"""Build a page of worked examples by running every example on it in a real IPython session.
 
-The text and the code of the page are in ``api_page_source.html``. Each ``<ipython>`` block
-there is run, in order, in one session, and replaced by a transcript of what IPython printed.
-Figures, and screenshots of the window, are saved to ``img/``. Edit the source, never
-``python-api.html``.
+Two pages are built this way (``PAGES``): python-api.html, from ``api_page_source.html``, and
+seidel-lens.html, from ``seidel_lens_source.html``. Each ``<ipython>`` block in the source is
+run, in order, in one session, and replaced by a transcript of what IPython printed. Figures,
+and screenshots of the window, are saved to ``img/``. Edit the source, never the page.
 
 Directives, each on its own line inside a block:
 
-    #figure NAME       save the matplotlib figure that the previous command returned
+    #figure NAME [ALT] save the matplotlib figure that the previous command returned, with
+                       ALT as its alternative text if given
+    #save NAME         save that figure to img/NAME.png but leave it out of the transcript (the
+                       page shows it elsewhere, with its own <figure>)
     #screenshot NAME   save pictures of the window (NAME.png) and its Bench list, if open
     #bench-viewer      open the window's "Bench" list and select the second lens, as a user would
 
@@ -16,7 +19,9 @@ User parts saved by the examples go to a demo folder, not to your own parts fold
 Run from the RayCrafter repository so that its environment (plus IPython) is used:
 
     cd path/to/raycrafter
-    uv run --with ipython python path/to/raycrafter-docs/scripts/make_api_page.py
+    uv run --with ipython python path/to/raycrafter-docs/scripts/make_api_page.py [PAGE]
+
+PAGE is ``python-api`` (the default) or ``seidel-lens``.
 
 No display is needed: the window is drawn off screen.
 """
@@ -36,7 +41,11 @@ from matplotlib.figure import Figure
 from traitlets.config import Config
 
 DOCS = Path(__file__).resolve().parent.parent
-SOURCE = DOCS / "scripts" / "api_page_source.html"
+# Each page: its source, and the prefix of its pictures in img/ (all removed before a build).
+PAGES = {
+    "python-api": ("api_page_source.html", "api-"),
+    "seidel-lens": ("seidel_lens_source.html", "seidel-ex-"),
+}
 WINDOW_TIMEOUT_S = 120
 # A fixed, tidy working folder, because some outputs show full paths.
 DEMO_DIR = Path("/tmp/raycrafter-demo")
@@ -154,11 +163,12 @@ class Session:
             )
 
         for cell in split_cells(block):
-            if cell.startswith("#figure "):
-                name = cell.split()[1]
+            if cell.startswith(("#figure ", "#save ")):
+                directive, name, *alt = cell.split(maxsplit=2)
                 assert isinstance(self.last_result, Figure), f"{name}: no figure to save"
                 self.last_result.savefig(DOCS / "img" / f"{name}.png", dpi=130, bbox_inches="tight")
-                picture(name, name.removeprefix("api-").replace("-", " "))
+                if directive == "#figure":
+                    picture(name, alt[0] if alt else name.split("-", 1)[1].replace("-", " "))
             elif cell.startswith("#screenshot "):
                 name = cell.split()[1]
                 self.window_request(f"{name}.shot")
@@ -207,7 +217,7 @@ def split_cells(block: str) -> list[str]:
     for chunk in re.split(r"\n\s*\n", block.strip("\n")):
         code = []
         for line in chunk.split("\n"):
-            if line.startswith(("#figure ", "#screenshot ", "#bench-viewer")):
+            if line.startswith(("#figure ", "#save ", "#screenshot ", "#bench-viewer")):
                 if code:
                     cells.append("\n".join(code))
                     code = []
@@ -219,31 +229,32 @@ def split_cells(block: str) -> list[str]:
     return cells
 
 
-def main() -> None:
+def main(page_name: str) -> None:
+    source_name, picture_prefix = PAGES[page_name]
     with tempfile.TemporaryDirectory() as temporary:
         work_dir = Path(temporary)
         os.environ["RAYCRAFTER_LINK_FILE"] = str(work_dir / "agent_link.json")
         DEMO_DIR.mkdir(exist_ok=True)
         os.chdir(DEMO_DIR)
         use_demo_parts_folder()
-        for old in (DOCS / "img").glob("api-*.png"):
+        for old in (DOCS / "img").glob(f"{picture_prefix}*.png"):
             old.unlink()
         session = Session(work_dir)
         try:
             page = re.sub(
                 r"<ipython>\n(.*?)</ipython>",
                 lambda match: session.run_block(match.group(1)),
-                SOURCE.read_text(encoding="utf-8"),
+                (DOCS / "scripts" / source_name).read_text(encoding="utf-8"),
                 flags=re.S,
             )
         finally:
             session.close()
-    (DOCS / "python-api.html").write_text(page, encoding="utf-8")
-    print("wrote python-api.html")
+    (DOCS / f"{page_name}.html").write_text(page, encoding="utf-8")
+    print(f"wrote {page_name}.html")
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--window"]:
         run_window(Path(sys.argv[2]))
     else:
-        main()
+        main(sys.argv[1] if len(sys.argv) > 1 else "python-api")

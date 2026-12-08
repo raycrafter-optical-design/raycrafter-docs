@@ -4,13 +4,18 @@ Run from the RayCrafter repository so that its environment is used:
 
     cd path/to/raycrafter
     QT_QPA_PLATFORM=offscreen uv run python path/to/raycrafter-docs/scripts/make_screenshots.py \
-        path/to/raycrafter-docs/img
+        path/to/raycrafter-docs/img [NAME ...]
+
+NAME picks some of the pictures (``PICTURES``, e.g. ``seidel``); with none, all are made.
 
 The 3D view has no picture: OpenGL cannot be drawn off screen. The comparison of named
-designs is a web page, so this script only writes it (to ``comparison.html`` in the system's
-temporary folder); picture it with a headless browser, for example:
+designs and the report's Seidel card are web pages, so this script only writes them (to
+``comparison.html`` and ``seidel_card.html`` in the system's temporary folder); picture them
+with a headless browser, for example:
 
     chrome --headless --window-size=1100,1000 --screenshot=img/comparison.png comparison.html
+    chrome --headless --hide-scrollbars --window-size=1000,385 --virtual-time-budget=3000 \
+        --screenshot=img/seidel-card.png seidel_card.html
 """
 
 import sys
@@ -19,6 +24,7 @@ from pathlib import Path
 
 from PyQt6.QtWidgets import QApplication
 
+from raycrafter import Bench
 from raycrafter.gui.main_window import MainWindow
 from raycrafter.gui.style import app_palette, force_light_colour_scheme
 from raycrafter.gui.tool_palette import Tool
@@ -44,9 +50,10 @@ def save(widget, output_dir: Path, name: str) -> None:
 
 
 def new_window(app: QApplication) -> MainWindow:
-    """A shown window with an empty bench, kept at its usual size."""
+    """A shown window with an empty bench and one 10 mm beam (File > New), kept at its usual
+    size."""
     window = MainWindow()
-    window.model.delete_element(0)  # start from an empty bench
+    window.model.new_design()
     window.side_view.rebuild_element_graphics()
     window.show()
     app.processEvents()
@@ -345,25 +352,78 @@ def design_pictures(app: QApplication, output_dir: Path) -> None:
     print("wrote", page)
 
 
-def main(output_dir: Path) -> None:
+# Isolates the Seidel card of a report, shows it in waves and fits the page to it, for a
+# headless browser's screenshot.
+CARD_ONLY_SCRIPT = """
+<script>
+window.addEventListener("load", () => {
+  const card = document.getElementById("card-seidel");
+  card.querySelector('.seidel-units button[data-units="waves"]').click();
+  document.body.replaceChildren(card);
+  document.body.style.cssText = "margin: 0; padding: 12px; background: white";
+  card.style.margin = "0";
+});
+</script>
+"""
+
+
+def seidel_lens_pictures(app: QApplication, output_dir: Path) -> None:
+    """For seidel-lens.html: the window with the aberrations panel open, on a teaching bench: a
+    50.8 mm, f = 100 mm lens with a wave of spherical, half of coma and a quarter of
+    astigmatism, filled by beams on the axis and at its 5 degree full field ("Fill this lens"),
+    the image plane at the focus, and the spot diagram and ray fan of the field at 5 degrees.
+    Also the report's Seidel card of the same bench, in waves, as a page for a headless
+    browser: it reads the terms back as they were set."""
+    window = new_window(app)
+    window.resize(1450, 900)
+    terms = dict(w040_waves=1.0, w131_waves=0.5, w222_waves=0.25)
+    bench = Bench(empty=True)
+    bench.add_field(angle_deg=5.0)
+    bench.add_aberrated_lens(100.0, full_field_deg=5.0, **terms, fill=True)
+    bench.autofocus()
+    page = Path(tempfile.gettempdir()) / "seidel_card.html"
+    bench.write_report(page)
+    page.write_text(page.read_text(encoding="utf-8") + CARD_ONLY_SCRIPT, encoding="utf-8")
+    print("wrote", page)
+
+    window.model.state = bench.state()
+    window.model.select_field(1)  # the field at 5 degrees: coma and astigmatism show
+    window.spot_tabs.setCurrentWidget(window.spot_panel)
+    window.mtf_tabs.setCurrentWidget(window.ray_fan_panel)
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    window.side_view.set_selected_element(0)
+    window.aberrations.open()  # as the context bar's "Aberrations" button does
+    settle(app, window)
+    save(window, output_dir, "seidel-panel")
+
+
+PICTURES = {
+    "main-window": main_window_pictures,
+    "gaps": gap_pictures,
+    "focal-points": focal_point_pictures,
+    "stop": stop_pictures,
+    "detector": detector_pictures,
+    "microscope": microscope_pictures,
+    "analysis-tabs": analysis_tab_pictures,
+    "scan-system": scan_system_pictures,
+    "teaching": teaching_pictures,
+    "vignetting": vignetting_pictures,
+    "focus-notice": focus_notice_pictures,
+    "glass": glass_pictures,
+    "image-simulation": image_simulation_pictures,
+    "designs": design_pictures,
+    "seidel": seidel_lens_pictures,
+}
+
+
+def main(output_dir: Path, names: list[str]) -> None:
     app = QApplication(sys.argv)
     force_light_colour_scheme(app)
     app.setPalette(app_palette())
-    main_window_pictures(app, output_dir)
-    gap_pictures(app, output_dir)
-    focal_point_pictures(app, output_dir)
-    stop_pictures(app, output_dir)
-    detector_pictures(app, output_dir)
-    microscope_pictures(app, output_dir)
-    analysis_tab_pictures(app, output_dir)
-    scan_system_pictures(app, output_dir)
-    teaching_pictures(app, output_dir)
-    vignetting_pictures(app, output_dir)
-    focus_notice_pictures(app, output_dir)
-    glass_pictures(app, output_dir)
-    image_simulation_pictures(app, output_dir)
-    design_pictures(app, output_dir)
+    for name in names or PICTURES:
+        PICTURES[name](app, output_dir)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), sys.argv[2:])

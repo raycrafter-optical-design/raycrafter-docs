@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quickstart and tour · RayCrafter docs</title>
-<meta name="description" content="A quickstart to the RayCrafter window, and a tour of its tools, lenses, apertures, fields, the detector, named designs, teaching overlays and tutorials.">
+<title>Using RayCrafter · RayCrafter docs</title>
+<meta name="description" content="The RayCrafter window: its tools, lenses, windows, media, mirrors, black boxes, apertures, fields, the evaluation plane, named designs and teaching tools.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,515 +16,314 @@
 <nav>
   <a href="index.html">What is RayCrafter?</a>
   <a href="install.html">Install and start</a>
-  <details>
-    <summary>Quickstart</summary>
+  <details open>
+    <summary>Using RayCrafter</summary>
     <div class="sub">
       <a href="tour.html#window">The window</a>
-      <a href="tour.html#menus">Menus</a>
-      <a href="tour.html#examples">Example designs</a>
-    </div>
-  </details>
-  <details>
-    <summary>A tour</summary>
-    <div class="sub">
-      <details>
-        <summary>Tools</summary>
-        <div class="sub">
-          <a href="tour.html#palette">Tool palette</a>
-          <a href="tour.html#focus">Focus</a>
-        </div>
-      </details>
-      <details>
-        <summary>Lenses</summary>
-        <div class="sub">
-          <a href="tour.html#add-lens">Add a catalogue lens</a>
-          <a href="tour.html#paraxial">Add an ideal lens</a>
-          <a href="tour.html#move-lens">Move, flip and delete</a>
-          <a href="tour.html#replace">Replace a lens</a>
-          <a href="tour.html#focal-points">Focal points and snapping</a>
-          <a href="tour.html#on-focus">Is a plane on a focal point?</a>
-        </div>
-      </details>
-      <details>
-        <summary>Gaps and locks</summary>
-        <div class="sub">
-          <a href="tour.html#type-gap">Type a gap</a>
-          <a href="tour.html#lock-gap">Lock a gap</a>
-          <a href="tour.html#optimise-gap">Let RayCrafter find a gap</a>
-          <a href="tour.html#lock-image-gap">Lock the gap to the image plane</a>
-          <a href="tour.html#locks-add-delete">Locks when adding or deleting</a>
-        </div>
-      </details>
-      <details>
-        <summary>Assemblies and user parts</summary>
-        <div class="sub">
-          <a href="tour.html#make-assembly">Make an assembly</a>
-          <a href="tour.html#flip-assembly">Flip, split or delete</a>
-          <a href="tour.html#user-parts">User parts</a>
-          <a href="tour.html#plossl">Plossl pairs</a>
-        </div>
-      </details>
-      <details>
-        <summary>Apertures and the detector</summary>
-        <div class="sub">
-          <a href="tour.html#add-aperture">Add an aperture</a>
-          <a href="tour.html#stop">Choose the aperture stop</a>
-          <a href="tour.html#fill-stop">Make the fields fill the stop</a>
-          <a href="tour.html#back-aperture">Mark a back aperture</a>
-          <a href="tour.html#detector">The detector</a>
-        </div>
-      </details>
-      <details>
-        <summary>Fields and the source plane</summary>
-        <div class="sub">
-          <a href="tour.html#fields">Fields (beams)</a>
-          <a href="tour.html#source">The source plane</a>
-          <a href="tour.html#move-source">Move the source plane</a>
-          <a href="tour.html#offset">Beam offset</a>
-          <a href="tour.html#finite-object">A finite object</a>
-          <a href="tour.html#microscope">Example: a basic microscope</a>
-        </div>
-      </details>
-      <details>
-        <summary>Beginner tools</summary>
-        <div class="sub">
-          <a href="tour.html#teaching">Teaching overlays</a>
-          <a href="tour.html#tutorials">Optics tutorials</a>
-        </div>
-      </details>
-      <details>
-        <summary>Designs and views</summary>
-        <div class="sub">
-          <a href="tour.html#designs">Named designs</a>
-          <a href="tour.html#view-3d">3D view</a>
-          <a href="tour.html#bench">The Bench list</a>
-        </div>
-      </details>
-      <a href="tour.html#keys">Shortcuts</a>
+      <a href="tour.html#tools">Tools and focus</a>
+      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#gaps">Gaps and locks</a>
+      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#apertures">Apertures, stop and detector</a>
+      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#evaluation-plane">Evaluation plane</a>
+      <a href="tour.html#beginner">Teaching</a>
+      <a href="tour.html#views">Designs and views</a>
     </div>
   </details>
   <a href="analyses.html">Analysis plots</a>
+  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
   <a href="lens-model.html">How lenses work (vs Zemax)</a>
   <a href="known-problems.html">Known problems</a>
   <b>Links</b>
+  <a href="https://raycrafter-optical-design.github.io/evaluation/">Comparison with Zemax</a>
   <a href="https://github.com/raycrafter-optical-design/raycrafter">Source on GitHub</a>
   <a href="https://pypi.org/project/raycrafter/">PyPI</a>
 </nav>
 <main>
-<h2 id="quickstart" style="margin-top:10px">Quickstart</h2>
-
-<h3 id="window">The window</h3>
-<p>The top part is the <b>side view</b>: the optical axis seen from the side, with light travelling left to right, a brown
-dashed line for the source plane and a green dashed line for the image plane. The distances between things are written
-along the bottom. The glyph in the bottom-left corner shows that z runs to the right and y up; every length on the bench
-is in mm. Below the side view are three groups of <a href="analyses.html">plots</a>, each with its own tabs.</p>
-<p>The status bar along the bottom gives the image position, RMS spot size, focal length (EFL), back focal length,
-<a href="analyses.html#f-number">f-number</a> and Airy radius, and any warnings. While the light leaves the last lens
-<a href="analyses.html#collimated">collimated</a>, it describes that beam instead. The button at its right end gives the
-<a href="analyses.html#glass">transmission and pulse dispersion</a> of the lenses.</p>
-<figure><a href="img/main-window.png" title="Open full size"><img src="img/main-window.png" alt="The main window: tool palette on the left, side view with two achromats and two beams, and spot, MTF and field curvature plots, with transmission and dispersion in the status bar"></a><figcaption>Two achromatic doublets, with an on-axis beam (blue) and a beam at 3&deg; (green).</figcaption></figure>
-<p>Two strips are always on the window:</p>
+<h2 id="window" style="margin-top:10px">The window</h2>
+<p>The top part is the <b>side view</b>: the optical axis seen from the side, light travelling left to right, a brown
+dashed line for the source plane and a green one for the image plane. The gaps between things are written along the
+bottom; every length is in mm. Below are three groups of <a href="analyses.html">plots</a>, each with its own tabs.</p>
+<figure><a href="img/main-window.png" title="Open full size"><img src="img/main-window.png" alt="The main window: tool palette on the left, side view with two achromats and two beams, and spot, MTF and field curvature plots, with readouts in the status bar"></a><figcaption>Two achromatic doublets, with an on-axis beam (blue) and a beam at 3&deg; (green).</figcaption></figure>
 <ul>
-  <li><b>Tool palette</b>: the narrow strip down the left, with the name of each tool under its icon. One tool is active
-      at a time. See <a href="#palette">Tool palette</a>.</li>
-  <li><b>Context bar</b>: the strip across the top. It shows the settings of the active tool, or of what you have
-      selected. At its right end are the controls for <a href="#designs">named designs</a>, the project&rsquo;s name and the
-      <a href="#focus">Lock focus</a> button.</li>
+  <li><b>Tool palette</b>, down the left: one <a href="#palette">tool</a> is active at a time.</li>
+  <li><b>Context bar</b>, across the top: the settings of the active tool or of what is selected, then the
+      <a href="#designs">named designs</a> and the <a href="#focus">Lock focus</a> padlock.</li>
+  <li><b>Status bar</b>: image position, RMS spot size, focal length, back focal length,
+      <a href="analyses.html#f-number">f-number</a>, Airy radius and warnings. A
+      <a href="analyses.html#collimated">collimated</a> output is described instead. At the right are
+      <a href="analyses.html#light-delivered">Light delivered</a> (object points only) and
+      <a href="analyses.html#glass">Glass and coatings</a>.</li>
+  <li><b>Evaluation plane</b> row, above the plots: see <a href="#evaluation-plane">below</a>.</li>
 </ul>
-
-<h3 id="menus">Menus</h3>
-<p>A new window starts with one lens, an ACT508-200-A achromat.</p>
-<ul>
-  <li><b>File</b> starts, opens and saves designs, imports and exports Zemax files and
-      <a href="files.html#step">exports STEP files</a> for CAD (see <a href="files.html">Files and reports</a>).
-      <b>Open Recent</b> lists the last five files, and <b>New from Example</b> starts from a
-      <a href="#examples">ready-made design</a>.</li>
-  <li><b>Edit</b> has Undo and Redo, with the <a href="#keys">shortcuts</a> for them.</li>
-  <li><b>View</b> has the <a href="files.html#report">Web report</a>, <a href="#bench">View bench</a>,
-      <a href="analyses.html#image-simulation">Image simulation</a>, <a href="#view-3d">Show 3D View</a> and
-      <a href="#teaching">Teaching overlays</a>.</li>
-  <li><b>Help</b> opens these pages and the <a href="#tutorials">optics tutorials</a>, and has the same
-      <a href="#examples">examples</a> as the File menu.</li>
-</ul>
-
-<h3 id="examples">Example designs</h3>
-<p><b>Help &rarr; Examples</b> (or <b>File &rarr; New from Example</b>) puts one of these on the bench, ready to change:</p>
-<div class="table"><table>
-<tr><th>Example</th><th>What it is</th></tr>
-<tr><td>Galilean beam expander</td><td>A negative and a positive lens that widen a 2.5&nbsp;mm HeNe beam 4 times</td></tr>
-<tr><td>Galilean telescope</td><td>A 10&times; telescope with a negative eyepiece, looked through by a model eye</td></tr>
-<tr><td>Keplerian telescope</td><td>The same objective and eye with a positive eyepiece, the eye at the exit pupil</td></tr>
-<tr><td>4f scan system</td><td>A scan mirror, a <a href="#plossl">Plossl</a> scan lens and a tube lens, with the scanned
-beams meeting at a <a href="#back-aperture">back aperture</a></td></tr>
-<tr><td><a href="#microscope">Basic microscope</a></td><td>An infinity-corrected microscope made of two paraxial lenses</td></tr>
-</table></div>
-
+<p>A new window starts with one ACT508-200-A achromat and three 25&nbsp;mm Gaussian beams at 488, 546 and
+647&nbsp;nm. <b>File &rarr; New</b> starts from an empty bench with one beam. The <b>Analyse</b> menu has the
+<a href="files.html#report">web report</a>, <a href="analyses.html#tolerancing">tolerance analysis</a> and the
+<a href="#ipython">iPython console</a>; <b>Help</b> has these pages, the <a href="#tutorials">optics tutorials</a>,
+the <a href="https://raycrafter-optical-design.github.io/evaluation/">comparison with Zemax</a> and the example
+designs.</p>
 
 <h2 id="tools">Tools</h2>
-
 <h3 id="palette">Tool palette</h3>
-<p>Each tool is chosen from the <b>tool palette</b>, and its settings appear in the context bar.</p>
 <div class="table"><table>
-<tr><th>Tool (key)</th><th>What it does</th></tr>
-<tr><td>Move <kbd>V</kbd></td><td>Drag, select and right-click things on the bench. The normal tool.</td></tr>
-<tr><td>Add paraxial lens <kbd>P</kbd></td><td>Place <a href="#paraxial">ideal thin lenses</a></td></tr>
-<tr><td>Add catalogue lens <kbd>L</kbd></td><td>Find and place a <a href="#add-lens">real lens</a></td></tr>
-<tr><td>Add user part <kbd>U</kbd></td><td>Place one of your <a href="#user-parts">saved parts</a></td></tr>
-<tr><td>Add aperture <kbd>A</kbd></td><td>Place a <a href="#apertures">variable aperture</a> (iris)</td></tr>
-<tr><td>Add detector <kbd>D</kbd></td><td>Put a <a href="#detector">detector</a> on the image plane</td></tr>
-<tr><td>Add field <kbd>R</kbd></td><td>Add and edit the <a href="#fields">light entering the bench</a></td></tr>
-<tr><td>Focus</td><td>Not a tool but a button: <a href="#focus">autofocus</a> moves the image plane to best focus, once</td></tr>
+<tr><th>Tool</th><th>What it does</th></tr>
+<tr><td>Move</td><td>Drag, select and right-click things on the bench. The normal tool.</td></tr>
+<tr><td>Paraxial</td><td>Place <a href="#paraxial">ideal thin lenses</a>, with or without <a href="seidel-lens.html">Seidel aberrations</a></td></tr>
+<tr><td>Lens</td><td>Find and place a <a href="#add-lens">catalogue lens</a>. Right-click it for <a href="#windows">Window</a> and <a href="#media">Immersion</a>.</td></tr>
+<tr><td>My parts</td><td>Place one of your <a href="#user-parts">saved parts</a></td></tr>
+<tr><td>Aperture</td><td>Place a <a href="#apertures">variable aperture</a> (iris)</td></tr>
+<tr><td>Mirror</td><td>Place a flat <a href="#mirrors">fold mirror</a></td></tr>
+<tr><td>Detector</td><td>Put a <a href="#detector">detector</a> on the image plane</td></tr>
+<tr><td>Fields</td><td>Add and edit the <a href="#fields">light entering the bench</a></td></tr>
+<tr><td>Focus</td><td>A button, not a tool: <a href="#focus">autofocus</a></td></tr>
 </table></div>
-<p><kbd>Esc</kbd> goes back to Move.</p>
+<p>The keys for each are on the <a href="shortcuts.html">Shortcuts</a> page.</p>
 
 <h3 id="focus">Focus</h3>
-<p><b>Focus</b> (autofocus), at the bottom of the tool palette, moves the image plane to the best focus of the selected
-field. The <b>Lock focus</b> button (the padlock at the right of the context bar) keeps it there as you change the
-design, as long as that focus is within the side view. You can also drag the green image line.</p>
-<p>Light that leaves the lenses <a href="analyses.html#collimated">collimated</a> has no focus, so the image plane goes
-somewhere else that means something:</p>
-<ul>
-  <li><b>Beams at one angle</b> (a beam expander, say): just behind the last element. If every beam is also collimated and
-      along the axis, autofocus puts the source plane on the first lens too, unless its gap is locked.</li>
-  <li><b>Beams at two or more angles, or object points:</b> where the source plane is imaged, which is where the beams
-      cross. In a 4f system with the source plane at a scan mirror, that is the back focal plane of the second lens.</li>
-</ul>
-<p><b>Lock focus</b> moves only the image plane. If there is nowhere for the image plane to go, for instance when the
-light diverges, it stays where it is.</p>
-
+<p><b>Focus</b> moves the image plane to the best focus of the selected field, once. Right-click it to choose what
+best means: the smallest RMS spot (the default) or the smallest RMS wavefront error. They differ when there is spherical
+aberration (see <a href="seidel-lens.html#adding">this example</a>). <b>Lock focus</b>, the padlock at the right of the
+context bar, keeps the image plane in focus as you change the design. You can also drag the green image line.</p>
+<p>Light that leaves <a href="analyses.html#collimated">collimated</a> has no focus. Then beams at one angle put the image
+plane just behind the last element; beams at two or more angles, or object points, put it where the source plane is
+imaged, which is where the beams cross (in a 4f system, the back focal plane of the second lens).</p>
 
 <h2 id="lenses">Lenses</h2>
 <h3 id="add-lens">Add a catalogue lens</h3>
 <ol class="steps">
-  <li>Choose <b>Add catalogue lens</b> (<kbd>L</kbd>). The lens browser appears at the bottom right, and its filters in
-      the context bar: positive and negative lenses, focal length, diameter and coating.</li>
-  <li>Type part of a part number in the search box (for example <code>AC254</code>), or open the groups, and select a lens.</li>
-  <li>Click on the axis to put the lens where you want it. <kbd>Esc</kbd> or right-click cancels.</li>
+  <li>Choose the <b>Lens</b> tool. The lens browser appears at the bottom right, and its filters in the context bar:
+      sign, focal length, diameter, vendor and coating.</li>
+  <li>Type part of a part number (for example <code>AC254</code>), or open the groups, and select a lens.</li>
+  <li>Click on the axis to put it there.</li>
 </ol>
-<p>By default only lenses whose coating suits the wavelengths of your fields are listed. If a lens you expect is missing,
-set the coating filter to <b>All coatings</b>.</p>
+<p>By default only lenses whose coating suits your fields&rsquo; wavelengths are listed. If one is missing, choose
+<b>All coatings</b>. The catalogue has most Thorlabs and Edmund Optics lenses, including aspheres, and a few complete
+designs such as microscope objectives.</p>
 <figure><a href="img/lens-browser.png" title="Open full size"><img src="img/lens-browser.png" alt="The lens browser at the bottom right, searching for AC254-1, with its filters in the context bar"></a><figcaption>The lens browser, searching for AC254-1.</figcaption></figure>
 
 <h3 id="paraxial">Add an ideal (paraxial) lens</h3>
-<p>Choose <b>Add paraxial lens</b> (<kbd>P</kbd>), set the focal length and diameter in the context bar (the <b>&plusmn;</b>
-button makes a diverging lens), then click on the axis. The tool stays active, so you can place several; the other add
-tools go back to Move after one. With Move, click a paraxial lens to change its focal length or diameter.</p>
+<p>Choose <b>Paraxial</b>, set the focal length and diameter in the context bar (<b>&plusmn;</b> makes it diverging),
+then click on the axis. The tool stays active, so you can place several. With Move, click a paraxial lens to change it.
+<b>Aberrations</b> opens a panel beside the side view that gives it <a href="seidel-lens.html">Seidel
+aberrations</a>.</p>
+
+<h3 id="black-boxes">Black boxes</h3>
+<p>Some lenses are sold without a prescription: Thorlabs scan lenses (such as SL50-2P2 and LSM54-850) and the Pacific
+Optica Cousa objective (405&ndash;1300&nbsp;nm). RayCrafter traces these as <b>black boxes</b>, from a
+model fitted to the vendor&rsquo;s data, and stamps each with its name. Find them in the lens browser under the vendor
+<b>Whitebox</b>.</p>
+<ul>
+  <li>A black box needs air on both sides, and wavelengths within its range.</li>
+  <li>Flip turns it round: the light then goes through it backwards, for example the Cousa collecting light from points
+      at its focus.</li>
+  <li>It has no glass to report and no Seidel terms, and it is not written to ZMX or STEP files.</li>
+</ul>
 
 <h3 id="move-lens">Move, flip and delete</h3>
-<ul>
-  <li>Drag a lens along the axis; the plots follow. Drag it past the middle of its neighbour to swap their order.</li>
-  <li>Right-click a lens to flip or delete it, or press <kbd>F</kbd> or <kbd>Delete</kbd> with the pointer over it.</li>
-</ul>
+<p>Drag a lens along the axis; the plots follow. Drag it past the middle of its neighbour to swap them. Right-click a
+lens to flip, name or delete it.</p>
 
 <h3 id="replace">Replace a lens</h3>
 <p>Right-click a lens to swap it for another without rebuilding the design, for example to turn a sketch made with
 paraxial lenses into real parts.</p>
 <ul>
-  <li><b>Replace with same f&hellip;</b> lists lenses of the same sign and within 10% of its focal length.</li>
+  <li><b>Replace with same f&hellip;</b> lists lenses of the same sign within 10% of its focal length.</li>
   <li><b>Swap lens&hellip;</b> lists every lens.</li>
   <li><b>Replace with paraxial</b> puts an ideal lens of the same focal length in its place.</li>
 </ul>
-<p>Choose in the lens browser and press <b>Replace</b>. The new lens goes where the old one&rsquo;s rear principal plane
-was, so a collimated beam still comes to a focus in about the same place. A locked gap next to the lens keeps its length
-instead. A lens that would overlap a neighbour is refused. For one lens of a <a href="#plossl">Plossl pair</a> you are
-asked what to do about the pair.</p>
+<p>The new lens goes where the old one&rsquo;s rear principal plane was, so a collimated beam still focuses in about the
+same place. A locked gap next to it keeps its length instead.</p>
 
 <h3 id="focal-points">Focal points and snapping</h3>
-<p>Point at a lens, or select it, to see its focal points <b>F</b> (in front) and <b>F&prime;</b> (behind), each with its
-distance from the glass. An <a href="#assemblies">assembly</a> is treated as one optic, with one pair of focal points.
-They are calculated at the selected field&rsquo;s wavelength.</p>
+<p>Point at a lens, or select it, to see its focal points <b>F</b> and <b>F&prime;</b>, each with its distance from the
+glass, at the selected field&rsquo;s wavelength. An <a href="#assemblies">assembly</a> has one pair.</p>
 <figure><a href="img/focal-points.png" title="Open full size"><img src="img/focal-points.png" alt="Two paraxial lenses forming a relay, with F and F prime of the second lens marked"></a><figcaption>A relay of two paraxial lenses, with the focal points of the second one marked.</figcaption></figure>
 <ul>
-  <li><b>Snapping.</b> While you drag or place something, the focal points of the other lenses and the places where the
-      selected field comes to a focus are marked, and what you are moving snaps to them. An aperture snaps by itself; a
-      lens also by its own F or F&prime;, so you can put an objective&rsquo;s focal plane on a tube lens&rsquo;s. The
-      source and image planes snap too. Hold <kbd>Alt</kbd> (<kbd>Option</kbd> on a Mac) to move freely.</li>
-  <li><b>Move to.</b> Right-click a lens or aperture and choose <b>Move to</b> to put it exactly on one of these planes.
-      The move is refused if something is in the way.</li>
+  <li><b>Snapping.</b> While you drag or place something, it snaps to the other lenses&rsquo; focal points and to where
+      the selected field focuses. A lens also snaps by its own F or F&prime;, so you can put an objective&rsquo;s focal
+      plane on a tube lens&rsquo;s. Lenses snap onto a scan mirror, a point source, or the pivot of beams at several
+      angles. The source, image and evaluation planes snap too.</li>
+  <li><b>Move to.</b> Right-click a lens or aperture and choose <b>Move to</b> to put it exactly on one of these
+      planes.</li>
 </ul>
 
 <h3 id="on-focus">Is a plane on a focal point?</h3>
-<p>Relays and infinity-corrected systems rely on a plane being on a focal point: the source or object plane on F of the
-first lens, the image plane on F&prime; of the last, an aperture on F or F&prime; of the lens beside it. The label of
-the gap between them says <b>= F</b> or <b>= F&prime;</b> when it is. When the output is collimated, and comes from beams
-at two or more angles or from object points, a label on an orange ground, such as <b>9.2 off F</b>, warns of a plane
-that is close to a focal point but not on it.</p>
-<p>If replacing or flipping a lens, or making a Plossl pair, takes a plane off a focal point it was on, a bar appears
-above the side view. <b>Move back</b> puts the plane on the new focal point.</p>
+<p>The label of a gap says <b>= F</b> or <b>= F&prime;</b> when the plane at its end is on a lens&rsquo;s focal point.
+With a collimated output from several beams or object points, an orange label such as <b>9.2 off F</b> warns of a plane
+that is near a focal point but not on it, and a scanner off F is flagged. If replacing or flipping a lens takes a plane
+off a focal point, a bar above the side view offers <b>Move back</b>.</p>
 <figure><a href="img/focus-notice.png" title="Open full size"><img src="img/focus-notice.png" alt="A bar above the side view saying the object plane was on F and is now 1.00 mm in front of it, with Move back and Dismiss buttons"></a><figcaption>The microscope example after its f&nbsp;=&nbsp;10&nbsp;mm objective is replaced by a 9&nbsp;mm one.</figcaption></figure>
 
+<h2 id="other-elements">Windows, media and mirrors</h2>
+<h3 id="windows">Windows</h3>
+<p>Right-click the <b>Lens</b> tool and choose <b>Window</b> to place a flat plate: set its diameter, thickness,
+material and coating in the context bar.</p>
+<h3 id="media">Immersion media</h3>
+<p>Choose <b>Immersion</b> (right-click the Lens tool), pick a medium under <b>Fill with</b>, and click a gap to fill it,
+for example water in front of a water-immersion objective. The analyses are then done in the medium. Click a filled gap
+with Move to change its medium; Delete empties it.</p>
+<h3 id="mirrors">Fold mirrors</h3>
+<p>The <b>Mirror</b> tool places a flat fold mirror; set its shape, size, angle of incidence and the way it turns the
+light in the context bar. The side view stays straight, with a tag at each fold; <b>View &rarr; Folded side view</b>
+draws the path folded, to look at, and the <a href="#view-3d">3D view</a> shows it in space.</p>
 
 <h2 id="gaps">Gaps and locks</h2>
-<p>A <b>gap</b> is the air distance along the axis, from the back of one lens or aperture to the front of the next, or
-from the last one to the image plane.</p>
-
-<h3 id="type-gap">Type a gap</h3>
-<p>Click the gap&rsquo;s label, enter the distance and press Return. Everything behind it, including the image plane,
-shifts together, so no other gap changes. A value that would make surfaces overlap, or put the image plane less than
-1&nbsp;mm behind the last element, is refused and the smallest allowed value is shown.</p>
-
-<h3 id="lock-gap">Lock a gap</h3>
-<p>Right-click the gap&rsquo;s label and choose <b>Lock gap</b>, or <b>Unlock gap</b> to release it. A locked label has
-a box round it. Lenses joined by locked gaps move as one.</p>
+<p>A <b>gap</b> is the air (or medium) along the axis from one element to the next, or from the last to the image
+plane.</p>
+<ul>
+  <li><b>Type a gap:</b> click its label, enter the distance and press Return. Everything behind it moves together. A
+      value that would make surfaces overlap is refused, and the smallest allowed is shown.</li>
+  <li><b>Lock a gap:</b> right-click its label. A locked label has a box round it, and lenses joined by locked gaps move
+      as one. A new lens cannot go into a locked gap; an aperture can.</li>
+  <li><b>Lock the gap to the image plane:</b> the image plane then moves with the last lens, and Focus and Lock focus
+      are off.</li>
+</ul>
 <figure><a href="img/gaps.png" title="Open full size"><img src="img/gaps.png" alt="Side view with a source plane, a single lens, a Plossl pair and locked gaps"></a><figcaption>A source plane 60&nbsp;mm in front of the first lens, and a Plossl pair (purple). The boxed gaps are locked.</figcaption></figure>
-
 <h3 id="optimise-gap">Let RayCrafter find a gap</h3>
-<p>Right-click an unlocked gap (not the one to the image plane) to have its length worked out:</p>
+<p>Right-click an unlocked gap:</p>
 <ul>
-  <li><b>Collimate output&hellip;</b> finds the length at which the rays leaving the last lens are parallel. Where there
-      is a choice, <b>Collimate after &hellip;</b> measures the light leaving the lens or assembly behind the gap, and
-      <b>Collimate system output&hellip;</b> the light leaving the last lens.</li>
+  <li><b>Collimate output&hellip;</b> finds the length at which the rays leaving the last lens (or the lens or assembly
+      behind the gap) are parallel.</li>
   <li><b>Focus on image plane&hellip;</b> finds the length that gives the smallest spot on the image plane, which stays
-      where it is. It is greyed out while Lock focus is on.</li>
+      where it is.</li>
 </ul>
-<p>Real rays of the selected field are used, and a length that clips rays is never chosen. A window shows the gap and the
-result before and after; press <b>Apply</b> to accept, with <b>Lock the gap</b> ticked if you want to keep it. If a lens
-next to the gap would do clearly better the other way round, the window says so and offers <b>Flip and apply</b>.
-If the best length is at the end of the allowed range, there may be no true solution.</p>
-<p>The gap from the <a href="#source">source plane</a> can be optimised too, for example to collimate a point source.</p>
-
-<h3 id="lock-image-gap">Lock the gap to the image plane</h3>
-<p>The image plane then moves with the last lens. Autofocus and Lock focus are unavailable. Likewise, while
-Lock focus is on, that gap cannot be typed or locked.</p>
-
-<h3 id="locks-add-delete">Locked gaps when adding or deleting</h3>
-<ul>
-  <li>A new lens cannot go into a locked gap. While you place it, it jumps to the nearest space where it fits, and is
-      drawn red if it fits nowhere. An <a href="#apertures">aperture</a> can go into a locked gap.</li>
-  <li>While the gap to the image plane is locked, a new lens cannot go behind the last lens.</li>
-  <li>Deleting a lens leaves the new, wider gap unlocked. The exception is the gap from the
-      <a href="#source">source plane</a>: if it was locked, it stays locked at the same distance from whichever lens is
-      now first.</li>
-</ul>
-
+<p>Real rays of the selected field are used, and a length that clips rays is never chosen. A window shows the result
+before and after; <b>Apply</b> accepts it. If flipping a lens next to the gap would do clearly better, it offers
+<b>Flip and apply</b>. The gap from the <a href="#source">source plane</a> can be optimised too, for example to
+collimate a point source.</p>
 
 <h2 id="assemblies">Assemblies and user parts</h2>
-<p>An <b>assembly</b> is a group of neighbouring lenses (and apertures) that moves and flips as one. It is drawn in
-purple, and pointing at one of its lenses shows the assembly&rsquo;s name.</p>
-
-<h3 id="make-assembly">Make an assembly</h3>
-<ol class="steps">
-  <li>Put the lenses where you want them relative to each other.</li>
-  <li><a href="#lock-gap">Lock the gaps</a> between them.</li>
-  <li>Right-click one of the lenses and choose <b>Make assembly</b>.</li>
-</ol>
-
-<h3 id="flip-assembly">Flip, split or delete</h3>
+<p>An <b>assembly</b> is a group of neighbouring lenses (and apertures) that moves and flips as one, drawn in purple.</p>
 <ul>
-  <li><kbd>F</kbd>, or <b>Flip assembly</b>, turns the whole group round: the order is reversed and each lens is
-      flipped.</li>
-  <li>The gaps inside an assembly are fixed. <b>Split assembly</b> releases the lenses so you can change them.</li>
-  <li>Deleting one of its lenses also dissolves it. The other gaps that were inside it stay locked.</li>
+  <li><b>Make one:</b> lock the gaps between the lenses, then right-click one and choose <b>Make assembly</b>.</li>
+  <li><b>Flip assembly</b> turns the group round. <b>Split assembly</b> releases it; the gaps stay locked.</li>
+  <li><b>Plossl pairs:</b> right-click a positive catalogue lens and choose <b>Make Plossl</b>. A second copy is added,
+      the two face each other 1&nbsp;mm apart, and the pair becomes an assembly.</li>
 </ul>
-
 <h3 id="user-parts">User parts</h3>
-<ul>
-  <li>Right-click an assembly and choose <b>Save as user part</b> to store it under a name. RayCrafter asks before
-      replacing a part of the same name.</li>
-  <li>To use it, choose <b>Add user part</b> (<kbd>U</kbd>), pick the part in the context bar and click on the axis. A
-      copy is placed in your design as an assembly. Parts are available in every design: see
-      <a href="files.html#parts">where they are kept</a>.</li>
-</ul>
+<p>Right-click a lens or assembly and choose <b>Save as user part</b> to keep it under a name. To use it, choose
+<b>My parts</b>, pick the part in the context bar (where you can also rename or delete it) and click on the axis. Parts
+are available in every design; see <a href="files.html#parts">where they are kept</a>.</p>
 
-<h3 id="plossl">Plossl pairs</h3>
-<p>Right-click a positive catalogue lens and choose <b>Make Plossl</b>. RayCrafter adds a second copy of it, turns the
-two to face each other 1&nbsp;mm apart, centres the pair where the single lens was and makes it an assembly. The design
-is then refocused (unless the gap to the image plane is locked). Locked gaps keep their length, and a pair that would
-overlap anything is refused. The option is not available for a paraxial or negative lens, or one that is already in an
-assembly. <b>Split assembly</b> separates the two again.</p>
-
-
-<h2 id="apertures">Apertures and the detector</h2>
+<h2 id="apertures">Apertures, stop and detector</h2>
 <h3 id="add-aperture">Add an aperture</h3>
-<p>Choose <b>Add aperture</b> (<kbd>A</kbd>) and click on the axis. A new aperture is <b>open</b>: it is drawn a little
-wider than the light and blocks nothing. Select it with Move and use the slider in the context bar to set its diameter,
-from 0 (closed) up. The right end of the slider opens it again.</p>
-<p>A set aperture blocks the rays outside it. Because it takes up no space, it can be placed or dragged into a locked gap
-or an assembly, for example at a focus inside a relay, and moves past lenses without pushing them.</p>
+<p>Choose <b>Aperture</b> and click on the axis. A new aperture is <b>open</b> and blocks nothing. Select it with Move
+and use the slider in the context bar to close it down. It takes up no space, so it can go into a locked gap or an
+assembly, for example at a focus inside a relay.</p>
 
 <h3 id="stop">Choose the aperture stop</h3>
-<p>Right-click a lens or an aperture and tick <b>Aperture stop</b>. It is tagged <b>stop</b> in the side view. A design
-has one stop at most. A lens used as the stop limits the light at its front surface. An open aperture keeps its present
-size when it becomes the stop, and cannot be opened while it is the stop.</p>
-
-<h3 id="fill-stop">Make the fields fill the stop</h3>
-<p>Choosing a stop does not change the light. To do that, tick <b>Fields fill the stop</b> in the
-<a href="#fields">field panel</a>. Every field&rsquo;s rays are then aimed so that they just fill the stop, with the chief
-ray through its centre:</p>
-<ul>
-  <li>a beam keeps its angle and vergence, and the stop sets its width and offset;</li>
-  <li>an object point keeps its position, and the stop sets its direction and numerical aperture.</li>
-</ul>
-<p>The sliders for the values set by the stop are greyed out and show the calculated values. Closing the stop then narrows
-the beams rather than blocking most of their rays.</p>
-<figure><a href="img/aperture-stop.png" title="Open full size"><img src="img/aperture-stop.png" alt="Two beams filling an aperture stop between two paraxial lenses"></a><figcaption>Two beams filling a 6&nbsp;mm aperture stop. Both lenses have f&nbsp;=&nbsp;100&nbsp;mm. The first is at
-z&nbsp;=&nbsp;50&nbsp;mm and the stop is 50&nbsp;mm behind it, half-way to where the beams come to a focus
-(z&nbsp;=&nbsp;150&nbsp;mm). Both chief rays pass through the centre of the stop.</figcaption></figure>
-<p>The status bar warns you if a field cannot fill the stop (it is then traced as typed; this happens, for instance, if
-the stop is where a beam comes to a point), or if a lens or another aperture clips the light before the stop does. In a
-large design with the stop behind many lenses, redrawing is slower.</p>
+<p>Right-click a lens or an aperture and tick <b>Aperture stop</b>. It is tagged <b>stop</b>. Choosing a stop does not
+change the light: to do that, tick <b>Fields fill the stop</b> in the <a href="#fields">field panel</a>. Every field is
+then aimed to fill the stop, with its chief ray through the centre: a beam keeps its angle and the stop sets its width
+and offset; an object point keeps its position and the stop sets its direction and NA. <b>Fill [n]&nbsp;%</b> fills only
+part of it.</p>
+<figure><a href="img/aperture-stop.png" title="Open full size"><img src="img/aperture-stop.png" alt="Two beams filling an aperture stop between two paraxial lenses"></a><figcaption>Two beams filling a 6&nbsp;mm aperture stop between two f&nbsp;=&nbsp;100&nbsp;mm lenses. Both chief rays pass through its centre.</figcaption></figure>
+<p>The status bar warns if a field cannot fill the stop (for instance where a beam comes to a point there), or if
+something clips the light before the stop does.</p>
 
 <h3 id="back-aperture">Mark a back aperture</h3>
-<p>To see the beams on one lens or aperture, such as the back of an objective, right-click it and tick
-<b>Back aperture</b>. It is tagged in the side view, and the <a href="analyses.html#back-aperture">Back aperture</a> tab
-shows the light on it. The mark changes no optics.</p>
+<p>Right-click a lens or aperture and tick <b>Back aperture</b> to see the beams on it in the
+<a href="analyses.html#back-aperture">Back aperture</a> tab, for example at the back of an objective. It changes no
+optics.</p>
 
-<h3 id="detector">The detector</h3>
-<p>A <b>detector</b> is the active area of a sensor on the image plane, such as a camera chip or a photomultiplier. A
-design can have one, round or rectangular, centred on the axis.</p>
-<ul>
-  <li>Choose <b>Add detector</b> (<kbd>D</kbd>), set its shape and size in the context bar, and click: the image plane
-      moves there, with the detector on it.</li>
-  <li>Select it with Move to change its shape or size, or to <b>Remove</b> it. <kbd>Delete</kbd> with the pointer over it
-      also removes it.</li>
-  <li>The <b>Detector</b> tab shows where each field&rsquo;s light meets the image plane, and what share lands on the
-      detector.</li>
-</ul>
+<h3 id="detector">The detector and the image surface</h3>
+<p>A <b>detector</b> is the active area of a sensor on the image plane, round or rectangular. Choose <b>Detector</b>, set
+its shape and size, and click: the image plane moves there. The <b>Detector</b> tab shows each field&rsquo;s light on
+the image plane and the share that lands on the detector.</p>
 <figure><a href="img/detector.png" title="Open full size"><img src="img/detector.png" alt="A rectangular detector on a defocused image plane, with the Detector tab showing 100% of one field and part of another on it"></a><figcaption>A 4 &times; 3&nbsp;mm detector behind the focus: all of the on-axis beam lands on it, but little of the other.</figcaption></figure>
-<p>The share is of the light that sets out, so light lost at lens rims or apertures counts as lost. It assumes the light
-is uniform across each beam and ignores losses in the glass; it is good to about half a percentage point. The detector
-blocks no rays.</p>
-
+<p>Click the image line with Move to curve the image surface (<b>Tangential R</b>, <b>Sagittal R</b>, <b>Bowl</b>) or
+give it a clear radius.</p>
 
 <h2 id="beams">Fields and the source plane</h2>
-<h3 id="fields">Fields (beams)</h3>
-<p>A <b>field</b> is light entering the bench. Choose <b>Add field</b> (<kbd>R</kbd>) to show the field panel at the
-bottom right.</p>
+<h3 id="fields">Fields</h3>
+<p>A <b>field</b> is light entering the bench. Choose <b>Fields</b> to show the field panel at the bottom right.</p>
 <figure class="small"><a href="img/field-panel.png" title="Open full size"><img src="img/field-panel.png" alt="The field panel: light type, sliders for width, angle, vergence, offset and wavelength, the list of fields, colour settings and rays per field"></a><figcaption>The field panel.</figcaption></figure>
 <ul>
-  <li><b>Values.</b> Each beam has a width, angle, vergence, offset and wavelength. Use the sliders for common values; the
-      boxes accept a wider range.</li>
-  <li><b>The list.</b> <b>+</b> adds a copy of the selected field and <b>&minus;</b> removes those selected. The rays of
-      the selected field are drawn thick.</li>
-  <li><b>Colour by</b> colours all fields by <i>Wavelength</i> (the default), <i>Angle</i>, <i>Offset</i> or <i>My
-      choice</i>. The colour strip, or the colour wheel, gives the selected field a colour of your own. A colour does not
-      change the wavelength.</li>
-  <li><b>Rays per field</b> sets how many rays are drawn for each field in the side view and report: an odd number from
-      3 to 31 (normally 5). It does not affect the analyses.</li>
-  <li><b>Fields fill the stop</b>: see <a href="#fill-stop">above</a>.</li>
+  <li><b>Light</b>: <i>Beams</i> (an object at infinity: each field a width, angle, vergence, offset and wavelength)
+      or <i>Object points</i> (a <a href="#finite-object">finite object</a>). Beside it, the beam profile: uniform or
+      Gaussian.</li>
+  <li><b>The list.</b> <b>+</b> adds a copy of the selected field, <b>&minus;</b> removes those selected, and
+      <b>λ</b> traces every angle at each of the wavelengths you type. The selected field&rsquo;s rays are drawn
+      thick.</li>
+  <li><b>Colour by</b>: <i>Automatic</i> (by angle for several angles at one wavelength, else by wavelength),
+      <i>Wavelength</i>, <i>Angle</i>, <i>Offset</i> or <i>My choice</i>. A colour does not change the wavelength.</li>
+  <li><b>Rays per field</b> drawn in the side view and report: an odd number from 3 to 31. It does not change the
+      analyses.</li>
+  <li><b>Fields fill the stop</b>: see <a href="#stop">above</a>. <b>Scan mirror</b> puts a scan mirror on the source
+      plane, overfilled or underfilled by the laser.</li>
 </ul>
-<p>The spot diagram, side view and detector show every field. The through-focus, MTF, ray fan and field curvature plots,
-the f-number, Autofocus, gap optimisation and the marked foci use the selected field.</p>
+<p>The spot diagram, side view and detector show every field; most other plots show the selected field.</p>
 
 <h3 id="source">The source plane</h3>
-<p>A beam&rsquo;s width, offset, angle and vergence are those it has at the <b>source plane</b>, which can stand for a
-light source or a scan mirror. By default it sits at the front of the first lens and moves with it.</p>
-
-<h3 id="move-source">Move the source plane</h3>
-<ul>
-  <li>To place it elsewhere, right-click the <b>source</b> label and unlock it. Then drag the dashed line, or click the
-      gap in front of the first lens and type the distance.</li>
-  <li>Dragging the line moves only the source plane. Typing the gap leaves the source plane where it is and moves the
-      lenses and image plane.</li>
-  <li>While unlocked, the source plane stays put when lenses move, and no lens can be moved in front of it.</li>
-</ul>
-
-<h3 id="offset">Beam offset</h3>
-<p><i>Offset</i> is the height of the beam&rsquo;s centre at the source plane. With an offset of 0, beams at every angle
-pass through the axis there, as at a scan mirror.</p>
+<p>A beam&rsquo;s width, offset, angle and vergence are those at the <b>source plane</b>, which can stand for a light
+source or a scan mirror. Beams at several angles pivot on it. By default it sits at the front of the first lens and
+moves with it. To place it elsewhere, right-click the <b>source</b> label and unlock it, then drag the line or type the
+gap. <i>Offset</i> is the height of the beam&rsquo;s centre there.</p>
 
 <h3 id="finite-object">A finite object</h3>
-<p>Fields are normally <b>beams</b>, from an object at infinity. To image an object at a finite distance, set <b>Light</b>
-in the field panel to <b>Object points</b>. Every field is then a point on the source plane, now labelled
-<b>object</b>, with a height (y and x) and a numerical aperture (NA) that sets the width of its cone of light. A design
-has either beams or object points, not both. If the source plane was on the first lens, switching moves it to the
-lens&rsquo;s front focal plane.</p>
-<p>With a finite object the status bar also shows the magnification (M) and where the selected point is imaged, and the
-<a href="analyses.html#distortion">Distortion</a> plot is available. No f-number is shown.</p>
+<p>Set <b>Light</b> to <b>Object points</b>. Every field is then a point on the source plane, now labelled
+<b>object</b>, with a height and a numerical aperture. The status bar shows the magnification and
+<a href="analyses.html#light-delivered">Light delivered</a>, and <a href="analyses.html#distortion">Distortion</a>
+shows a grid of object points.</p>
+<figure><a href="img/microscope.png" title="Open full size"><img src="img/microscope.png" alt="A microscope with an object plane, a paraxial objective and a real tube lens, with the grid distortion plot"></a><figcaption>The Basic microscope example with a real tube lens. Bottom right: grid distortion.</figcaption></figure>
 
-<h3 id="microscope">Example: a basic microscope</h3>
-<p><b>Help &rarr; Examples &rarr; Basic microscope</b> builds an infinity-corrected microscope from two paraxial
-lenses: an f&nbsp;=&nbsp;10&nbsp;mm objective and an f&nbsp;=&nbsp;200&nbsp;mm tube lens, with a point on the axis and
-one 0.5&nbsp;mm off it. Try <a href="#replace">replacing</a> the lenses with real ones.</p>
-<figure><a href="img/microscope.png" title="Open full size"><img src="img/microscope.png" alt="A microscope with an object plane, a paraxial objective and a real tube lens, with the grid distortion plot"></a><figcaption>The microscope example with a real tube lens and the second point moved to 0.8&nbsp;mm. Bottom right: grid distortion.</figcaption></figure>
+<h2 id="evaluation-plane">Evaluation plane</h2>
+<p>Normally every analysis is of the image plane. Tick <b>Evaluation plane</b> in the row above the plots to work them
+out at another plane instead, for example at an intermediate image inside a relay, while the design and its image plane
+stay as they are. The plane is an indigo dashed line in the side view: drag it (it snaps), type its z, or press the
+button beside the box to move it to the nearest focus. The status bar&rsquo;s spot size and image height then say
+<b>at EP</b>. The plane is flat.</p>
 
-
-<h2 id="beginner">Beginner tools</h2>
-<p>Two tools for learning the optics, built into RayCrafter.</p>
-
+<h2 id="beginner">Teaching</h2>
 <h3 id="teaching">Teaching overlays</h3>
-<p><b>View &rarr; Teaching overlays</b> draws the ideas of first-order optics on the side view, for the selected field.
-Each of the four groups can be switched on by itself:</p>
-<ul>
-  <li><b>Chief and marginal rays</b>: the real rays through the centre and the edges of the aperture stop.</li>
-  <li><b>Stop and pupils</b>: the aperture stop and its images, the entrance and exit pupils.</li>
-  <li><b>Focal points and principal planes</b>: F and F&prime;, the principal planes P and P&prime;, and the nodal points
-      N and N&prime;.</li>
-  <li><b>Focal lengths and distances</b>: effective focal length, front and back focal distances and working distance.</li>
-</ul>
-<p>Point at anything drawn for a one-line explanation. The field&rsquo;s own rays are faded while an overlay is on. If no
-<a href="#stop">aperture stop</a> is chosen, the front of the first lens stands in for it. The web report has the same
-overlays, behind its <b>Tutorial</b> switch.</p>
-<figure><a href="img/teaching-rays.png" title="Open full size"><img src="img/teaching-rays.png" alt="Side view with the chief ray, the marginal rays, the stop and the entrance and exit pupils drawn over faded rays"></a><figcaption>Chief and marginal rays, stop and pupils. The dashed lines carry the rays on to the pupils.</figcaption></figure>
+<p><b>View &rarr; Teaching overlays</b> draws first-order optics on the side view for the selected field: chief and
+marginal rays; the stop and pupils; focal points, principal planes and nodal points; and focal lengths and distances.
+Point at anything drawn for a one-line explanation. The web report has the same overlays behind its <b>Tutorial</b>
+switch.</p>
+<figure><a href="img/teaching-rays.png" title="Open full size"><img src="img/teaching-rays.png" alt="Side view with the chief ray, the marginal rays, the stop and the entrance and exit pupils drawn over faded rays"></a><figcaption>Chief and marginal rays, stop and pupils.</figcaption></figure>
 <figure><a href="img/teaching-cardinal.png" title="Open full size"><img src="img/teaching-cardinal.png" alt="Side view with focal points, principal planes, nodal points and the focal distances marked"></a><figcaption>Focal points, principal planes and focal distances of a pair of lenses.</figcaption></figure>
 
 <h3 id="tutorials">Optics tutorials</h3>
-<p><b>Help &rarr; Optics tutorials</b> opens guided lessons in your web browser. As you step through a lesson,
-RayCrafter puts each step&rsquo;s design on the bench, with the plots and overlays it talks about, for you to change and
-explore. <b>Switch to RayCrafter</b> on the lesson page and <b>Switch to lesson</b> in the window take you from one to
-the other.</p>
-<ul>
-  <li>Camera lenses and focal length</li>
-  <li>Real lenses against paraxial lenses</li>
-  <li>Telescopes and afocal systems</li>
-  <li>4f scan systems and pupil relays</li>
-  <li>The infinity-corrected microscope</li>
-</ul>
-<p>Your own design, named designs and undo history are set aside while a lesson runs, and come back when it ends. During
-a lesson the named designs are the lesson&rsquo;s steps.</p>
-<p>You can also <a href="lessons/index.html">read the lessons online</a>, without RayCrafter.</p>
-
+<p><b>Help &rarr; Optics tutorials</b> opens guided lessons in your web browser. Each step puts its design on the bench
+for you to change. Your own design comes back when the lesson ends. You can also
+<a href="lessons/index.html">read the lessons online</a>.</p>
+<p>The <a href="seidel-lens.html">lens with Seidel aberrations</a> is another way to learn: dial in each aberration and
+watch what it does.</p>
 
 <h2 id="views">Designs and views</h2>
 <h3 id="designs">Named designs</h3>
-<p>A project can keep several variants of a design, such as a relay with singlets and the same one with achromats, so
-that you can switch between them and compare them. Each named design is a whole copy of the bench: lenses, fields, image
-plane and the rest. The controls are at the right of the context bar.</p>
+<p>A project can keep several variants of a design, so that you can switch between them and compare them. Each is a
+whole copy of the bench. The controls are at the right of the context bar.</p>
 <figure><a href="img/design-bar.png" title="Open full size"><img src="img/design-bar.png" alt="The design controls in the context bar: a drop-down showing Singlet second, then plus, Update, a menu button and Compare"></a></figure>
 <ul>
-  <li><b>+ Keep design</b> (afterwards just <b>+</b>) keeps the bench under a name, with a note if you like.</li>
-  <li><b>The drop-down</b> puts another design on the bench. <kbd>Alt</kbd> (<kbd>Option</kbd> on a Mac) with the left or
-      right arrow steps through them. A design shows <i>(edited)</i> once you change the bench, and before another is
-      chosen RayCrafter asks whether to keep the changes.</li>
-  <li><b>Update</b> keeps the changes in the current design.</li>
-  <li><b>&ctdot;</b> renames the current design, changes its note, or forgets it.</li>
-  <li><b>Compare</b> opens a page in your web browser with every design side by side: the first-order numbers and the
-      main plots. Plots in a row share their scales. Click one to see it large, and use the arrow keys to step through the
-      designs.</li>
+  <li><b>+ Keep design</b> keeps the bench under a name, with a note if you like.</li>
+  <li><b>The drop-down</b> puts another design on the bench, keeping the selected field. A design shows
+      <i>(edited)</i> once you change it; RayCrafter asks before throwing changes away.</li>
+  <li><b>Update</b> keeps the changes; <b>&ctdot;</b> renames, changes the note or forgets the design.</li>
+  <li><b>Compare</b> opens a page in your web browser with every design side by side, sharing scales.</li>
 </ul>
 <figure><a href="img/comparison.png" title="Open full size"><img src="img/comparison.png" alt="A web page comparing two designs in columns: focal lengths, spot sizes, ray diagrams, spot diagrams and further plots"></a><figcaption>The top of a comparison page.</figcaption></figure>
-<p>Named designs are saved in the <a href="files.html#projects">project file</a>.</p>
 
 <h3 id="view-3d">3D view</h3>
-<p><b>View &rarr; Show 3D View</b> opens a window showing the lenses and rays in three dimensions. Drag to turn it, or
-use the <b>3D</b>, <b>Side</b>, <b>Top</b> and <b>End</b> buttons. It catches up once you stop changing the design.</p>
+<p><b>View &rarr; Show 3D View</b> shows the lenses, mirrors and rays in three dimensions. Drag to turn it, or use the
+<b>3D</b>, <b>Side</b>, <b>Top</b> and <b>End</b> buttons.</p>
 
 <h3 id="bench">The Bench list</h3>
-<p><b>View &rarr; View bench</b> lists the lenses and apertures (with vendor, size and surface numbers), the fields and
-the image plane. Click a row to highlight that item in the side view. You can delete items and fields from here.</p>
-<figure><a href="img/bench-viewer.png" title="Open full size"><img src="img/bench-viewer.png" alt="The Bench list showing two lenses, an aperture, two fields and the image plane"></a></figure>
-<p>The numbers in this list are the ones <a href="python-api.html">scripts</a> and <a href="agents.html">AI agents</a>
-use. They start at 0, and lenses and apertures are numbered together from left to right.</p>
+<p><b>View &rarr; View bench</b> lists the elements, fields and image plane, with the numbers
+<a href="python-api.html">scripts</a> and <a href="agents.html">AI agents</a> use (from 0, elements left to right).
+Click a row to highlight it; double-click a name to change it.</p>
+<figure class="small"><a href="img/bench-viewer.png" title="Open full size"><img src="img/bench-viewer.png" alt="The Bench list showing two lenses, an aperture, two fields and the image plane"></a></figure>
 
-
-<h2 id="keys">Shortcuts</h2>
-<div class="table"><table>
-<tr><td><kbd>V</kbd></td><td>Move tool</td></tr>
-<tr><td><kbd>P</kbd>, <kbd>L</kbd>, <kbd>U</kbd></td><td>Add a paraxial lens, catalogue lens or user part</td></tr>
-<tr><td><kbd>A</kbd>, <kbd>D</kbd>, <kbd>R</kbd></td><td>Add an aperture, detector or field</td></tr>
-<tr><td><kbd>F</kbd></td><td>Flip the lens, or assembly, under the pointer</td></tr>
-<tr><td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td><td>Delete what is under the pointer</td></tr>
-<tr><td><kbd>Esc</kbd></td><td>Cancel placing, and go back to Move</td></tr>
-<tr><td><kbd>Alt</kbd> (<kbd>Option</kbd>) while dragging</td><td>Do not snap</td></tr>
-<tr><td><kbd>Alt</kbd> (<kbd>Option</kbd>) + <kbd>&larr;</kbd>, <kbd>&rarr;</kbd></td><td>Previous, next named design</td></tr>
-<tr><td><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
-<tr><td><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></td><td>Redo (also <kbd>Ctrl</kbd> + <kbd>Y</kbd> on Windows)</td></tr>
-<tr><td><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>N</kbd>, <kbd>O</kbd>, <kbd>S</kbd></td><td>New, open, save</td></tr>
-</table></div>
+<h3 id="ipython">iPython console</h3>
+<p><b>Analyse &rarr; iPython console</b> opens a Python prompt beside the side view, where <code>rc</code> is a
+<a href="python-api.html">Bench</a> connected to the window: what you type changes the design you see.</p>
 </main>
 </div>
 <footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
