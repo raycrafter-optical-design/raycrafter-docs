@@ -368,14 +368,15 @@ window.addEventListener("load", () => {
 
 
 def seidel_lens_pictures(app: QApplication, output_dir: Path) -> None:
-    """For seidel-lens.html: the Aberrations panel of a paraxial lens with Seidel aberrations,
-    with File > New's 10 mm beam in a 50.8 mm lens, so its note shows; and the report's Seidel
-    card, the beam filling the lens, as a page for a headless browser."""
+    """For seidel-lens.html: the side view with the aberrations panel beside it, File > New's
+    10 mm beam in a 50.8 mm lens with Seidel aberrations, so its note shows; and the report's
+    Seidel card, the beam filling the lens, as a page for a headless browser."""
     window = new_window(app)
+    window.resize(1200, 760)
     model = window.model
     terms = dict(w040_waves=1.0, w131_waves=0.5, w222_waves=0.25)
     bench = Bench(empty=True)
-    bench.add_aberrated_lens(100.0, **terms)  # 50.8 mm, filled: the card reads 1, 0.5, 0.25
+    bench.add_aberrated_lens(100.0, **terms, fill=True)  # 50.8 mm: the card reads 1, 0.5, 0.25
     page = Path(tempfile.gettempdir()) / "seidel_card.html"
     bench.write_report(page)
     page.write_text(page.read_text(encoding="utf-8") + CARD_ONLY_SCRIPT, encoding="utf-8")
@@ -385,13 +386,9 @@ def seidel_lens_pictures(app: QApplication, output_dir: Path) -> None:
     model.state = bench.state()
     window.side_view.rebuild_element_graphics()
     window.field_editor.refresh()
+    window.side_view.set_selected_element(0)  # a lens with aberrations: its panel opens
     settle(app, window)
-    window.side_view.set_selected_element(0)
-    window.tools.on_element_selected(0)
-    panel = window.context_bar.aberration_settings
-    panel.adjustSize()
-    app.processEvents()
-    save(panel, output_dir, "seidel-panel")
+    save(window.ipython.row, output_dir, "seidel-panel")
 
 
 PICTURES = {
