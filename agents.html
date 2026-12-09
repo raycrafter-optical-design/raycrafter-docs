@@ -60,42 +60,17 @@ Claude can search for lenses, build and edit a design, and read back the optics.
   <li>Every result says which of the two it came from.</li>
 </ul>
 
-<h2 id="install">1. Install the MCP extra</h2>
-<p>With pip:</p>
-<pre><code>pip install "raycrafter[mcp]"</code></pre>
-<p>Or with <a href="install.html">uv</a>, which installs both <code>raycrafter</code> and <code>raycrafter-mcp</code>:</p>
-<pre><code>uv tool install "raycrafter[mcp]"</code></pre>
-<p>With uv you can also install nothing and let it fetch RayCrafter when needed (see below).</p>
+<h2 id="install">1. Connect RayCrafter to Claude</h2>
+<p>The MCP server comes with <a href="install.html">RayCrafter</a>; there is nothing more to install. In RayCrafter,
+choose <b>Help → Connect to Claude…</b>. A page opens with the exact lines for your install: click
+<b>Connect to Claude desktop</b> or <b>Connect to Claude Code</b>, copy the lines and paste them where it says. If you
+later move or reinstall RayCrafter and Claude stops finding it, open the page again: it shows the new lines and says
+if the old ones point at nothing.</p>
+<p>For other MCP clients, the server is the command <code>raycrafter-mcp</code> (give its full path, which
+<code>where raycrafter-mcp</code> on Windows or <code>which raycrafter-mcp</code> elsewhere shows). If you installed
+nothing and use <code>uvx</code>, run <code>uvx --from raycrafter raycrafter-mcp</code>.</p>
 
-<h2 id="configure">2. Tell your AI app where it is</h2>
-<h3>Claude desktop app</h3>
-<p>Open <b>Settings → Developer → Edit Config</b>. This opens <code>claude_desktop_config.json</code> (in
-<code>~/Library/Application Support/Claude/</code> on macOS, <code>%APPDATA%\Claude\</code> on Windows). Add RayCrafter
-under <code>mcpServers</code>, then quit and reopen the app:</p>
-<pre><code>{
-  "mcpServers": {
-    "raycrafter": {
-      "command": "/full/path/to/raycrafter-mcp"
-    }
-  }
-}</code></pre>
-<p>Write the path in full: the app does not expand <code>~</code> and may not see the same <code>PATH</code> as your
-terminal. Find it with <code>which raycrafter-mcp</code> (macOS, Linux) or <code>where raycrafter-mcp</code>
-(Windows).</p>
-<p>If you use uv and installed nothing, use this instead (find the path with <code>which uvx</code>):</p>
-<pre><code>{
-  "mcpServers": {
-    "raycrafter": {
-      "command": "/full/path/to/uvx",
-      "args": ["--from", "raycrafter[mcp]", "raycrafter-mcp"]
-    }
-  }
-}</code></pre>
-<h3>Claude Code and other MCP clients</h3>
-<pre><code>claude mcp add raycrafter -- raycrafter-mcp</code></pre>
-<p>Other clients take the same command.</p>
-
-<h2 id="use">3. Ask for something</h2>
+<h2 id="use">2. Ask for something</h2>
 <p>Start RayCrafter, then ask in plain words, for example:</p>
 <ul>
   <li>&ldquo;Build a 2:1 beam reducer from 1 inch achromats and tell me how good the output is.&rdquo;</li>
