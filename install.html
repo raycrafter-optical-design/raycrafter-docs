@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install and start · RayCrafter docs</title>
-<meta name="description" content="How to install uv on Windows and Mac and start RayCrafter with uvx raycrafter.">
+<meta name="description" content="How to install uv and RayCrafter on Windows and Mac, or try RayCrafter without installing it.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -49,8 +49,8 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">Install and start</h2>
-<p class="lead">You do not need to know Python. You install one small tool, called <b>uv</b>, and then a single
-command downloads and starts RayCrafter. Do the uv step once; after that, starting RayCrafter is one line.</p>
+<p class="lead">You do not need to know Python. You install one small tool, called <b>uv</b>, and then use it
+to run or install RayCrafter.</p>
 
 <h2 id="mac">On a Mac</h2>
 <ol class="steps">
@@ -75,33 +75,25 @@ command downloads and starts RayCrafter. Do the uv step once; after that, starti
 <p>If your organisation blocks this, uv can also be installed with <code>winget install --id=astral-sh.uv -e</code>,
 or ask your IT support. More options are in the <a href="https://docs.astral.sh/uv/getting-started/installation/">uv installation guide</a>.</p>
 
-<h2 id="start">Start RayCrafter</h2>
-<p>In a Terminal (Mac) or PowerShell (Windows) window, type:</p>
+<h2 id="try">Try without installing</h2>
+<p>Once you have uv, type this in a Terminal (Mac) or PowerShell (Windows) window and press Return:</p>
 <pre><code>uvx raycrafter</code></pre>
-<p>and press Return. The first time, uv downloads RayCrafter and everything it needs, including a suitable
-version of Python. That can take a minute or two. Messages appear in the window while RayCrafter loads, and then the
-RayCrafter window opens.</p>
+<p>uv downloads RayCrafter and everything it needs, including a suitable version of Python. That can take a minute
+or two. Messages appear in the window while RayCrafter loads, and then the RayCrafter window opens.</p>
+
+<h2 id="start">Installing</h2>
+<p>To install RayCrafter, type:</p>
+<pre><code>uv tool install raycrafter</code></pre>
+<p>Then start it by typing <code>raycrafter</code>. To get a newer release later, use
+<code>uv tool upgrade raycrafter</code>.</p>
 
 <div class="note"><p><b>The first run can be slow.</b> The first time rays are traced, RayCrafter may spend several minutes
 compiling its maths code. It tells you when this is happening. The result is saved, so later starts are quick.</p></div>
 
-<p>To start it again later, open a new Terminal or PowerShell window and type <code>uvx raycrafter</code> again.
-To make sure you have the newest release, use <code>uvx raycrafter@latest</code>. To stop RayCrafter from the
-terminal, press <b>Ctrl+C</b> in that window.</p>
-
-<h2 id="pip">If you already use Python</h2>
-<p>RayCrafter is on <a href="https://pypi.org/project/raycrafter/">PyPI</a> and needs Python 3.12 or later:</p>
-<pre><code>pip install raycrafter
-raycrafter</code></pre>
-<p>This also gives you the <a href="python-api.html">Python API</a>. To let AI agents use RayCrafter, install the extra
-described on the <a href="agents.html">AI agents</a> page.</p>
-
 <h2 id="cad">Optional: STEP export</h2>
-<p><a href="files.html#step">Exporting STEP files</a> for CAD needs an extra library, about a 60&nbsp;MB download. To
-start RayCrafter with it using uv:</p>
-<pre><code>uvx --from "raycrafter[cad]" raycrafter</code></pre>
-<p>Or with pip:</p>
-<pre><code>pip install "raycrafter[cad]"</code></pre>
+<p><a href="files.html#step">Exporting STEP files</a> for CAD needs an extra library, about a 60&nbsp;MB download.
+You can install it from within RayCrafter: choose <b>File &rarr; Export STEP</b> and, if the library is missing,
+RayCrafter offers to install it and restart. This needs RayCrafter to be <a href="#start">installed</a>.</p>
 
 <h2 id="dev">Try the development version (from GitHub)</h2>
 <p>The version on PyPI is the released one. The <code>dev</code> branch on GitHub has newer features that are not
@@ -115,6 +107,7 @@ offer to install the Command Line Tools; accept, then try again.</p>
 <h2>If something goes wrong</h2>
 <ul>
   <li><b>"uv" or "uvx" is not recognised / command not found.</b> You probably did not open a <i>new</i> window after installing. Close it and open another.</li>
+  <li><b>"raycrafter" is not recognised / command not found.</b> Run <code>uv tool update-shell</code>, then open a new window.</li>
   <li><b>Something else.</b> Please <a href="https://github.com/raycrafter-optical-design/raycrafter/issues">open an issue</a>
       and include the text printed in the window.</li>
 </ul>
