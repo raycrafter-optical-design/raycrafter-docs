@@ -159,3 +159,16 @@ pre.python code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .shots figure img { padding: 2px; }
 .shots figcaption { font-size: 13px; line-height: 1.35; text-align: center; margin-top: 4px; }
 .shots-note { font-size: 13px; color: var(--text-secondary); text-align: center; margin: 4px 0 12px; }
+
+/* A picture from a row, shown large (lightbox.js) */
+.lightbox { width: min(720px, 96vw); max-height: 96vh; padding: 12px; background: var(--paper);
+  border: 1px solid var(--border); border-radius: 10px; color: var(--text); }
+.lightbox::backdrop { background: rgba(40, 30, 20, 0.7); }
+.lightbox .stage { display: flex; align-items: center; gap: 8px; height: 68vh; }
+.lightbox img { flex: 1; min-width: 0; height: 100%; object-fit: contain; }
+.lightbox button { cursor: pointer; background: var(--paper); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--accent-dark); font: inherit; line-height: 1; }
+.lightbox .stage button { flex: none; width: 40px; height: 64px; font-size: 30px; }
+.lightbox .close { display: block; margin: 0 0 6px auto; width: 30px; height: 30px; font-size: 20px; }
+.lightbox .legend { margin: 10px 48px 0; text-align: center; font-size: 15px; min-height: 4.5em; }
+.lightbox .count { margin: 4px 0 0; text-align: center; font-size: 13px; color: var(--text-secondary); }
