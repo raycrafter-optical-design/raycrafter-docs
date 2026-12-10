@@ -12,6 +12,7 @@
   <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
   <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
 </header>
+
 <div class="wrap">
 <nav>
   <a href="index.html">What is RayCrafter?</a>
@@ -34,7 +35,7 @@
   </details>
   <a href="analyses.html">Analysis plots</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
-  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
+  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
@@ -49,61 +50,139 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">Known problems</h2>
-<p class="lead">RayCrafter is pre-alpha. These are the known problems at the time of writing; the current list is on
-GitHub under the
-<a href="https://github.com/raycrafter-optical-design/raycrafter/issues?q=is%3Aissue+state%3Aopen+label%3A%22known+problem%22">known problem</a> label.
-For how closely RayCrafter matches Zemax, design by design, see
-<a href="https://raycrafter-optical-design.github.io/evaluation/">the comparison</a>.</p>
+
+<p class="lead">
+  RayCrafter is pre-alpha. These are the known problems at the time of writing; the current list is
+  on GitHub under the
+  <a href="https://github.com/raycrafter-optical-design/raycrafter/issues?q=is%3Aissue+state%3Aopen+label%3A%22known+problem%22">known
+  problem</a> label. For how closely RayCrafter matches Zemax, design by design, see
+  <a href="https://raycrafter-optical-design.github.io/evaluation/">the comparison</a>.
+</p>
 
 <h2>Zemax files</h2>
+
 <ul class="problems">
-  <li><b>Rectangular apertures become circles</b>: the circle that fits inside, so rays near the corners are blocked. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/23">#23</a></li>
-  <li><b>A mirror with a fixed diameter</b> in a Zemax file is imported unclipped; whether Zemax clips it is not yet
-      known. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/272">#272</a></li>
-  <li><b>A conic or aspheric image surface is imported flat.</b> <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/195">#195</a></li>
-  <li><b>A fold mirror in a medium</b> cannot be exported to or imported from ZMX. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/201">#201</a></li>
-  <li><b>Glass data may differ from your Zemax</b> for a catalogue RayCrafter takes from Optiland, or a glass catalogue
-      of another version. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/221">#221</a></li>
+  <li>
+    <b>Rectangular apertures become circles</b>: the circle that fits inside, so rays near the
+    corners are blocked.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/23">#23</a>
+  </li>
+
+  <li>
+    <b>A mirror with a fixed diameter</b> in a Zemax file is imported unclipped; whether Zemax clips
+    it is not yet known.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/272">#272</a>
+  </li>
+
+  <li>
+    <b>A conic or aspheric image surface is imported flat.</b>
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/195">#195</a>
+  </li>
+
+  <li>
+    <b>A fold mirror in a medium</b> cannot be exported to or imported from ZMX.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/201">#201</a>
+  </li>
+
+  <li>
+    <b>Glass data may differ from your Zemax</b> for a catalogue RayCrafter takes from Optiland, or
+    a glass catalogue of another version.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/221">#221</a>
+  </li>
 </ul>
 
 <h2>Building a design</h2>
+
 <ul class="problems">
-  <li><b>The context bar is untested on Windows and Linux.</b> <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/73">#73</a></li>
-  <li><b>Small features are hard to see and grab</b> in the side view. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/303">#303</a></li>
-  <li><b>A catalogue glass</b> (N-BK7, say) cannot fill a gap as a medium. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/200">#200</a></li>
-  <li><b>Some lens types are missing</b> from the catalogues, and Thorlabs lenses are probably given too large a clear
-      aperture. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/144">#144</a>, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/145">#145</a></li>
-  <li><b>Edmund aspheres&rsquo; coatings</b> have no wavelength range or reflectance. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/162">#162</a></li>
+  <li>
+    <b>The context bar is untested on Windows and Linux.</b>
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/73">#73</a>
+  </li>
+
+  <li>
+    <b>Small features are hard to see and grab</b> in the side view.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/303">#303</a>
+  </li>
+
+  <li>
+    <b>A catalogue glass</b> (N-BK7, say) cannot fill a gap as a medium.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/200">#200</a>
+  </li>
+
+  <li>
+    <b>Some lens types are missing</b> from the catalogues, and Thorlabs lenses are probably given
+    too large a clear aperture.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/144">#144</a>,
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/145">#145</a>
+  </li>
+
+  <li>
+    <b>Edmund aspheres&rsquo; coatings</b> have no wavelength range or reflectance.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/162">#162</a>
+  </li>
 </ul>
 
 <h2 id="accuracy">Analysis</h2>
+
 <ul class="problems">
-  <li><b>The Seidel coefficients take the stop</b> to be the filled stop or the first lens, and are not given for a design with a plain ideal lens.
-      <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/232">#232</a></li>
-  <li><b>The evaluation plane is flat:</b> it cannot follow a curved intermediate image. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/250">#250</a></li>
-  <li><b>Tolerancing has not been compared with Zemax</b>, and the default tolerances are not based on measured parts.
-      <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/257">#257</a>, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/259">#259</a></li>
-  <li><b>An agent cannot read a saved tolerance report</b>, only the last one run in this session. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/296">#296</a></li>
+  <li>
+    <b>The Seidel coefficients take the stop</b> to be the filled stop or the first lens, and are
+    not given for a design with a plain ideal lens.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/232">#232</a>
+  </li>
+
+  <li>
+    <b>The evaluation plane is flat:</b> it cannot follow a curved intermediate image.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/250">#250</a>
+  </li>
+
+  <li>
+    <b>Tolerancing has not been compared with Zemax</b>, and the default tolerances are not based on
+    measured parts.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/257">#257</a>,
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/259">#259</a>
+  </li>
+
+  <li>
+    <b>An agent cannot read a saved tolerance report</b>, only the last one run in this session.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/296">#296</a>
+  </li>
 </ul>
 
 <h2>Speed</h2>
+
 <ul class="problems">
-  <li><b>Redraws slow down</b> when many rays miss a strongly aspheric surface, or when spots are cut by apertures.
-      <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/161">#161</a>, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/293">#293</a></li>
+  <li>
+    <b>Redraws slow down</b> when many rays miss a strongly aspheric surface, or when spots are cut
+    by apertures.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/161">#161</a>,
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/293">#293</a>
+  </li>
 </ul>
 
 <h2>Tutorials</h2>
+
 <ul class="problems">
-  <li><b>The buttons between a tutorial and the window</b> are untested on Windows; on Linux they cannot return to the
-      browser tab. <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/113">#113</a></li>
+  <li>
+    <b>The buttons between a tutorial and the window</b> are untested on Windows; on Linux they
+    cannot return to the browser tab.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/113">#113</a>
+  </li>
 </ul>
 
 <h2>Reporting a problem</h2>
-<p>Please <a href="https://github.com/raycrafter-optical-design/raycrafter/issues">open an issue</a> with what you did,
-what you expected, and what happened. A saved project file helps; an imported design&rsquo;s project
-<a href="files.html#import">contains the original ZMX file</a>.</p>
+
+<p>
+  Please <a href="https://github.com/raycrafter-optical-design/raycrafter/issues">open an issue</a>
+  with what you did, what you expected, and what happened. A saved project file helps; an imported
+  design&rsquo;s project <a href="files.html#import">contains the original ZMX file</a>.
+</p>
 </main>
 </div>
-<footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
 </body>
 </html>

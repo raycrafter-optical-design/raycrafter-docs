@@ -144,3 +144,18 @@ footer svg { display: block; width: 22px; height: 22px; fill: currentColor; }
 main details { margin: 10px 0 16px; border: 1px solid var(--border); border-radius: 6px; padding: 0 12px; }
 main details > summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--accent-dark); }
 main details[open] > summary { border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+
+/* Python examples, with their copy button (copy.js) */
+pre.python code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.code { position: relative; }
+.code pre { padding-right: 46px; }
+.code button { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; padding: 6px; cursor: pointer;
+  background: var(--paper); border: 1px solid var(--border); border-radius: 6px; color: var(--accent-dark); }
+.code button svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+/* A row of small window pictures, one for each case of an example */
+.shots { display: flex; justify-content: center; align-items: flex-start; gap: 8px; margin: 16px 0 4px; }
+.shots figure { flex: 1 1 0; min-width: 0; max-width: 260px; margin: 0; }
+.shots figure img { padding: 2px; }
+.shots figcaption { font-size: 13px; line-height: 1.35; text-align: center; margin-top: 4px; }
+.shots-note { font-size: 13px; color: var(--text-secondary); text-align: center; margin: 4px 0 12px; }

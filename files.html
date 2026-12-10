@@ -12,6 +12,7 @@
   <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
   <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
 </header>
+
 <div class="wrap">
 <nav>
   <a href="index.html">What is RayCrafter?</a>
@@ -34,7 +35,7 @@
   </details>
   <a href="analyses.html">Analysis plots</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
-  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
+  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html" class="here">Files and reports</a>
   <a href="python-api.html">Python API</a>
@@ -49,75 +50,148 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">Files and reports</h2>
-<p class="lead">Save your work as a RayCrafter project. Use Zemax files to check a design in Zemax or bring one in.</p>
+
+<p class="lead">
+  Save your work as a RayCrafter project. Use Zemax files to check a design in Zemax or bring one
+  in.
+</p>
 
 <h2 id="projects">Project files</h2>
-<p><b>File &rarr; Save</b> writes a project file ending in <code>.raycrafter</code>. It keeps the whole design: every
-lens with its full prescription (so a later catalogue change does not change it), every other element, the fields,
-assemblies, locked gaps, media, the planes, the detector, the stop and back aperture, the tolerance settings, your
-<a href="tour.html#designs">named designs</a> and, for an imported design, the original Zemax file. Older project files
-still open; files saved by a newer RayCrafter may not open in an older one.</p>
+
+<p>
+  <b>File &rarr; Save</b> writes a project file ending in <code>.raycrafter</code>. It keeps the
+  whole design: every lens with its full prescription (so a later catalogue change does not change
+  it), every other element, the fields, assemblies, locked gaps, media, the planes, the detector,
+  the stop and back aperture, the tolerance settings, your <a href="tour.html#designs">named
+  designs</a> and, for an imported design, the original Zemax file. Older project files still open;
+  files saved by a newer RayCrafter may not open in an older one.
+</p>
 
 <h2 id="import">Importing Zemax files</h2>
-<p><b>File &rarr; Import ZMX</b> replaces the design with the system in a <code>.zmx</code> file. RayCrafter works with
-whole lenses, so the import is not exact: a window lists whatever was changed. Read it. Lenses are matched to the
-catalogue where possible; fold mirrors, aspheres, apertures in air, the stop, a finite object, a Gaussian beam and model
-glasses come in. See <a href="lens-model.html">how lenses work compared with Zemax</a> for what changes.</p>
+
+<p>
+  <b>File &rarr; Import ZMX</b> replaces the design with the system in a <code>.zmx</code> file.
+  RayCrafter works with whole lenses, so the import is not exact: a window lists whatever was
+  changed. Read it. Lenses are matched to the catalogue where possible; fold mirrors, aspheres,
+  apertures in air, the stop, a finite object, a Gaussian beam and model glasses come in. See
+  <a href="lens-model.html">how lenses work compared with Zemax</a> for what changes.
+</p>
+
 <ul class="problems">
-  <li><b>The original file is kept</b> in the project, with the import notes. <b>File &rarr; Re-import Original
-      ZMX</b> reads it again, for example after RayCrafter&rsquo;s importer improves.</li>
-  <li><b>Before you share a project</b>, remember the original file is inside it. <b>File &rarr; Save Without Original
-      ZMX</b> leaves it out.</li>
+  <li>
+    <b>The original file is kept</b> in the project, with the import notes. <b>File &rarr; Re-import
+    Original ZMX</b> reads it again, for example after RayCrafter&rsquo;s importer improves.
+  </li>
+
+  <li>
+    <b>Before you share a project</b>, remember the original file is inside it. <b>File &rarr; Save
+    Without Original ZMX</b> leaves it out.
+  </li>
 </ul>
 
 <h2 id="export">Exporting to Zemax</h2>
-<p><b>File &rarr; Export ZMX</b> writes a <code>.zmx</code> file for checking the design in Zemax. It is not a way to
-save the design: a ZMX file has one beam width, a list of field angles and wavelengths, and surfaces. Before writing,
-RayCrafter lists what the file will leave out of your design, for example assemblies, the detector, the evaluation
-plane, named designs, the fields&rsquo; offsets and colours, the scan mirror, and the aberrations of a
-<a href="seidel-lens.html">lens with Seidel aberrations</a>. A black box cannot be exported.</p>
+
+<p>
+  <b>File &rarr; Export ZMX</b> writes a <code>.zmx</code> file for checking the design in Zemax. It
+  is not a way to save the design: a ZMX file has one beam width, a list of field angles and
+  wavelengths, and surfaces. Before writing, RayCrafter lists what the file will leave out of your
+  design, for example assemblies, the detector, the evaluation plane, named designs, the
+  fields&rsquo; offsets and colours, the scan mirror, and the aberrations of a
+  <a href="seidel-lens.html">lens with Seidel aberrations</a>. A black box cannot be exported.
+</p>
 
 <h2 id="step">Exporting to CAD (STEP)</h2>
-<p><b>File &rarr; Export STEP</b> writes the lenses, and rays if you want them, for CAD programs, where you can design the
-mounts. It needs an <a href="install.html#cad">optional library</a>; without it, RayCrafter offers to install it.</p>
+
+<p>
+  <b>File &rarr; Export STEP</b> writes the lenses, and rays if you want them, for CAD programs,
+  where you can design the mounts. It needs an <a href="install.html#cad">optional library</a>;
+  without it, RayCrafter offers to install it.
+</p>
+
 <ul class="problems">
-  <li><b>Lenses.</b> One solid for each glass element, with its two surfaces exact. A cemented or air-spaced lens is a
-      sub-assembly of its elements.</li>
-  <li><b>Rays.</b> Choose how many for each field, or none. Each ray is a thin rod in its field&rsquo;s colour, ending
-      where it is blocked.</li>
-  <li><b>Coordinates</b> are the bench&rsquo;s, in mm: z along the optical axis, y up in the side view.</li>
+  <li>
+    <b>Lenses.</b> One solid for each glass element, with its two surfaces exact. A cemented or
+    air-spaced lens is a sub-assembly of its elements.
+  </li>
+
+  <li>
+    <b>Rays.</b> Choose how many for each field, or none. Each ray is a thin rod in its
+    field&rsquo;s colour, ending where it is blocked.
+  </li>
+
+  <li>
+    <b>Coordinates</b> are the bench&rsquo;s, in mm: z along the optical axis, y up in the side
+    view.
+  </li>
+
   <li><b>Fold mirrors</b> are thin plates, and the rays bend on them.</li>
-  <li><b>Not included:</b> paraxial lenses, black boxes, apertures and the detector. Lenses run to their clear
-      diameter, with no edge flats or chamfers.</li>
+
+  <li>
+    <b>Not included:</b> paraxial lenses, black boxes, apertures and the detector. Lenses run to
+    their clear diameter, with no edge flats or chamfers.
+  </li>
 </ul>
 
 <h2 id="parts">User parts</h2>
-<p>A <a href="tour.html#user-parts">user part</a> is a small <code>.raycrafter-part</code> file in your own data folder,
-available in every design:</p>
-<div class="table"><table>
-<tr><td>macOS</td><td><code>~/Library/Application Support/RayCrafter/parts</code></td></tr>
-<tr><td>Windows</td><td><code>%APPDATA%\RayCrafter\parts</code></td></tr>
-<tr><td>Linux</td><td><code>~/.local/share/raycrafter/parts</code></td></tr>
-</table></div>
+
+<p>
+  A <a href="tour.html#user-parts">user part</a> is a small <code>.raycrafter-part</code> file in
+  your own data folder, available in every design:
+</p>
+
+<div class="table">
+  <table>
+    <tr>
+      <td>macOS</td>
+      <td><code>~/Library/Application Support/RayCrafter/parts</code></td>
+    </tr>
+    <tr>
+      <td>Windows</td>
+      <td><code>%APPDATA%\RayCrafter\parts</code></td>
+    </tr>
+    <tr>
+      <td>Linux</td>
+      <td><code>~/.local/share/raycrafter/parts</code></td>
+    </tr>
+  </table>
+</div>
+
 <p>To share a part, copy its file into someone else&rsquo;s folder.</p>
 
 <h2 id="report">Web report</h2>
-<p><b>Analyse &rarr; Web report</b> opens a page about the current design in your web browser: key numbers with
-indicators that say whether each is good enough, the ray diagram, an interactive 3D view, the
-<a href="analyses.html">analysis plots</a> as interactive charts, and the cards that apply only sometimes (colour,
-glass and dispersion, the detector, light delivered, where scanned beams cross, the
-<a href="analyses.html#report-only">aberration cards</a>). Click the <b>?</b> on a card for what it shows. The
-<b>Tutorial</b> switch adds the <a href="tour.html#teaching">teaching overlays</a>.</p>
+
+<p>
+  <b>Analyse &rarr; Web report</b> opens a page about the current design in your web browser: key
+  numbers with indicators that say whether each is good enough, the ray diagram, an interactive 3D
+  view, the <a href="analyses.html">analysis plots</a> as interactive charts, and the cards that
+  apply only sometimes (colour, glass and dispersion, the detector, light delivered, where scanned
+  beams cross, the <a href="analyses.html#report-only">aberration cards</a>). Click the <b>?</b> on
+  a card for what it shows. The <b>Tutorial</b> switch adds the
+  <a href="tour.html#teaching">teaching overlays</a>.
+</p>
+
 <ul class="problems">
-  <li><b>It stays up to date.</b> The page reloads itself after you change the design. It is served to your own
-      computer only, and stops updating when RayCrafter closes.</li>
-  <li><b>To keep or share it,</b> click <b>Save a copy to share</b> on the page: a single file that opens without
-      RayCrafter or an internet connection.</li>
+  <li>
+    <b>It stays up to date.</b> The page reloads itself after you change the design. It is served to
+    your own computer only, and stops updating when RayCrafter closes.
+  </li>
+
+  <li>
+    <b>To keep or share it,</b> click <b>Save a copy to share</b> on the page: a single file that
+    opens without RayCrafter or an internet connection.
+  </li>
 </ul>
-<p><a href="analyses.html#tolerancing">Tolerance reports</a> are saved beside the design file. From Python,
-<a href="python-api.html#files"><code>write_report</code></a> writes a report to a file.</p>
+
+<p>
+  <a href="analyses.html#tolerancing">Tolerance reports</a> are saved beside the design file. From
+  Python, <a href="python-api.html#files"><code>write_report</code></a> writes a report to a file.
+</p>
 </main>
 </div>
-<footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
 </body>
 </html>

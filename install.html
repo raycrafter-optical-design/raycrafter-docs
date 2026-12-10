@@ -12,6 +12,7 @@
   <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
   <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
 </header>
+
 <div class="wrap">
 <nav>
   <a href="index.html">What is RayCrafter?</a>
@@ -34,7 +35,7 @@
   </details>
   <a href="analyses.html">Analysis plots</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
-  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
+  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
@@ -49,73 +50,155 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">Install and start</h2>
-<p class="lead">You do not need to know Python. You install one small tool, called <b>uv</b>, and then use it
-to run or install RayCrafter.</p>
+
+<p class="lead">
+  You do not need to know Python. You install one small tool, called <b>uv</b>, and then use it to
+  run or install RayCrafter.
+</p>
 
 <h2 id="mac">On a Mac</h2>
+
 <ol class="steps">
-  <li>Open <b>Terminal</b>. Press <b>Cmd + Space</b>, type <code>Terminal</code> and press <b>Return</b>.</li>
-  <li>Copy the line below, paste it into the Terminal window and press <b>Return</b>:
-<pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre>
-  It takes a few seconds and prints a message saying uv was installed.</li>
-  <li><b>Close the Terminal window and open a new one.</b> This is needed so the Mac finds the new tool.</li>
-  <li>Check it worked by typing <code>uv --version</code> and pressing Return. You should see a version number.</li>
+  <li>
+    Open <b>Terminal</b>. Press <b>Cmd + Space</b>, type <code>Terminal</code> and press
+    <b>Return</b>.
+  </li>
+
+  <li>
+    Copy the line below, paste it into the Terminal window and press <b>Return</b>:
+    <pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre>
+    It takes a few seconds and prints a message saying uv was installed.
+  </li>
+
+  <li>
+    <b>Close the Terminal window and open a new one.</b> This is needed so the Mac finds the new
+    tool.
+  </li>
+
+  <li>
+    Check it worked by typing <code>uv --version</code> and pressing Return. You should see a
+    version number.
+  </li>
 </ol>
 
 <h2 id="windows">On Windows</h2>
+
 <ol class="steps">
-  <li>Open <b>PowerShell</b>. Click the Start button, type <code>PowerShell</code> and press <b>Enter</b>.
-      (Administrator rights are not needed.)</li>
-  <li>Copy the line below, paste it into the window (right-click pastes in PowerShell) and press <b>Enter</b>:
-<pre><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code></pre>
+  <li>
+    Open <b>PowerShell</b>. Click the Start button, type <code>PowerShell</code> and press
+    <b>Enter</b>. (Administrator rights are not needed.)
   </li>
+
+  <li>
+    Copy the line below, paste it into the window (right-click pastes in PowerShell) and press
+    <b>Enter</b>:
+    <pre><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code></pre>
+  </li>
+
   <li><b>Close PowerShell and open a new one.</b> This is needed so Windows finds the new tool.</li>
-  <li>Check it worked by typing <code>uv --version</code> and pressing Enter. You should see a version number.</li>
+
+  <li>
+    Check it worked by typing <code>uv --version</code> and pressing Enter. You should see a version
+    number.
+  </li>
 </ol>
-<p>If your organisation blocks this, uv can also be installed with <code>winget install --id=astral-sh.uv -e</code>,
-or ask your IT support. More options are in the <a href="https://docs.astral.sh/uv/getting-started/installation/">uv installation guide</a>.</p>
+
+<p>
+  If your organisation blocks this, uv can also be installed with <code>winget install
+  --id=astral-sh.uv -e</code>, or ask your IT support. More options are in the
+  <a href="https://docs.astral.sh/uv/getting-started/installation/">uv installation guide</a>.
+</p>
 
 <h2 id="try">Try without installing</h2>
-<p>Once you have uv, type this in a Terminal (Mac) or PowerShell (Windows) window and press Return:</p>
+
+<p>
+  Once you have uv, type this in a Terminal (Mac) or PowerShell (Windows) window and press Return:
+</p>
+
 <pre><code>uvx raycrafter</code></pre>
-<p>uv downloads RayCrafter and everything it needs, including a suitable version of Python. That can take a minute
-or two. Messages appear in the window while RayCrafter loads, and then the RayCrafter window opens.</p>
+
+<p>
+  uv downloads RayCrafter and everything it needs, including a suitable version of Python. That can
+  take a minute or two. Messages appear in the window while RayCrafter loads, and then the
+  RayCrafter window opens.
+</p>
 
 <h2 id="start">Installing</h2>
-<p>To install RayCrafter, type:</p>
-<pre><code>uv tool install raycrafter</code></pre>
-<p>Then start it by typing <code>raycrafter</code>. To get a newer release later, use
-<code>uv tool upgrade raycrafter</code>.</p>
-<p>On Windows, choose <b>Help &rarr; Create desktop and Start menu shortcuts</b> to put a RayCrafter icon on the
-desktop and in the Start menu. To let Claude use RayCrafter, see
-<a href="agents.html#install">Connect RayCrafter to Claude</a>.</p>
 
-<div class="note"><p><b>The first run can be slow.</b> The first time rays are traced, RayCrafter may spend several minutes
-compiling its maths code. It tells you when this is happening. The result is saved, so later starts are quick.</p></div>
+<p>To install RayCrafter, type:</p>
+
+<pre><code>uv tool install raycrafter</code></pre>
+
+<p>
+  Then start it by typing <code>raycrafter</code>. To get a newer release later, use <code>uv tool
+  upgrade raycrafter</code>.
+</p>
+
+<p>
+  On Windows, choose <b>Help &rarr; Create desktop and Start menu shortcuts</b> to put a RayCrafter
+  icon on the desktop and in the Start menu. To let Claude use RayCrafter, see
+  <a href="agents.html#install">Connect RayCrafter to Claude</a>.
+</p>
+
+<div class="note">
+  <p>
+    <b>The first run can be slow.</b> The first time RayCrafter is started can be particularly slow,
+    but later starts are faster and the software is snappy once running.
+  </p>
+</div>
 
 <h2 id="cad">Optional: STEP export</h2>
-<p><a href="files.html#step">Exporting STEP files</a> for CAD needs an extra library, about a 60&nbsp;MB download.
-You can install it from within RayCrafter: choose <b>File &rarr; Export STEP</b> and, if the library is missing,
-RayCrafter offers to install it and restart. This needs RayCrafter to be <a href="#start">installed</a>.</p>
+
+<p>
+  <a href="files.html#step">Exporting STEP files</a> for CAD needs an extra library, about a
+  60&nbsp;MB download. You can install it from within RayCrafter: choose <b>File &rarr; Export
+  STEP</b> and, if the library is missing, RayCrafter offers to install it and restart. This needs
+  RayCrafter to be <a href="#start">installed</a>.
+</p>
 
 <h2 id="dev">Try the development version (from GitHub)</h2>
-<p>The version on PyPI is the released one. The <code>dev</code> branch on GitHub has newer features that are not
-released yet, such as the <a href="seidel-lens.html">lens with Seidel aberrations</a>. To run it, type this in a
-Terminal (Mac) or PowerShell (Windows) window and press Return:</p>
+
+<p>
+  The version on PyPI is the released one. The <code>dev</code> branch on GitHub has newer features
+  that are not released yet, such as the <a href="seidel-lens.html">lens with Seidel
+  aberrations</a>. To run it, type this in a Terminal (Mac) or PowerShell (Windows) window and press
+  Return:
+</p>
+
 <pre><code>uvx --from git+https://github.com/raycrafter-optical-design/raycrafter@dev raycrafter</code></pre>
-<p>uv downloads the current code from GitHub and starts it, just as above. It may have new bugs, and files it saves may
-not open in the released version. This needs <b>git</b> on your computer. On a Mac, if git is missing, a window may
-offer to install the Command Line Tools; accept, then try again.</p>
+
+<p>
+  uv downloads the current code from GitHub and starts it, just as above. It may have new bugs, and
+  files it saves may not open in the released version. This needs <b>git</b> on your computer. On a
+  Mac, if git is missing, a window may offer to install the Command Line Tools; accept, then try
+  again.
+</p>
 
 <h2>If something goes wrong</h2>
+
 <ul>
-  <li><b>"uv" or "uvx" is not recognised / command not found.</b> You probably did not open a <i>new</i> window after installing. Close it and open another.</li>
-  <li><b>"raycrafter" is not recognised / command not found.</b> Run <code>uv tool update-shell</code>, then open a new window.</li>
-  <li><b>Something else.</b> Please <a href="https://github.com/raycrafter-optical-design/raycrafter/issues">open an issue</a>
-      and include the text printed in the window.</li>
+  <li>
+    <b>"uv" or "uvx" is not recognised / command not found.</b> You probably did not open a
+    <i>new</i> window after installing. Close it and open another.
+  </li>
+
+  <li>
+    <b>"raycrafter" is not recognised / command not found.</b> Run <code>uv tool
+    update-shell</code>, then open a new window.
+  </li>
+
+  <li>
+    <b>Something else.</b> Please
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues">open an issue</a> and
+    include the text printed in the window.
+  </li>
 </ul>
 </main>
 </div>
-<footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
 </body>
 </html>

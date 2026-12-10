@@ -12,6 +12,7 @@
   <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
   <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
 </header>
+
 <div class="wrap">
 <nav>
   <a href="index.html">What is RayCrafter?</a>
@@ -34,7 +35,7 @@
   </details>
   <a href="analyses.html">Analysis plots</a>
   <a href="tissue-phantom.html" class="here">Scattering tissue phantom</a>
-  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
+  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
@@ -49,91 +50,224 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">Scattering tissue phantom</h2>
-<p class="lead">In deep two-photon imaging most of the fluorescence that reaches the detector has been scattered on its
-way out of the tissue, so it leaves the objective spread in position and angle. A collection path that delivers all
-the unscattered light can still lose much of the scattered light. A design can carry a <b>tissue phantom</b>: a block
-of scattering tissue under the objective with a fluorescent emitter inside it. RayCrafter then follows the emitter&rsquo;s
-light out of the tissue and through the design, to show where it is lost.</p>
-<div class="note"><p>The phantom has no controls in the window yet: scripts and <a href="agents.html">AI agents</a> set it
-and run its analyses. No other analysis uses it.</p></div>
+
+<p class="lead">
+  In deep two-photon imaging most of the fluorescence that reaches the detector has been scattered
+  on its way out of the tissue, so it leaves the objective spread in position and angle. A
+  collection path that delivers all the unscattered light can still lose much of the scattered
+  light. A design can carry a <b>tissue phantom</b>: a block of scattering tissue under the
+  objective with a fluorescent emitter inside it. RayCrafter then follows the emitter&rsquo;s light
+  out of the tissue and through the design, to show where it is lost.
+</p>
+
+<div class="note">
+  <p>
+    The phantom has no controls in the window yet: scripts and <a href="agents.html">AI agents</a>
+    set it and run its analyses. No other analysis uses it.
+  </p>
+</div>
 
 <h2 id="model">What it models</h2>
-<p>The model is that of Zinter &amp; Levene (2011). Photons start at random points in the emitter, travel in random
-directions, and scatter after random free paths, with directions drawn from the Henyey-Greenstein phase function. Those
-that leave through the top of the tissue are then traced through the coverslip, the immersion, the objective and
-everything behind it.</p>
-<p>The result is a table of places along the axis: the objective&rsquo;s front aperture (OFA) and back aperture (OBA),
-each element behind the objective, the image plane and the detector. Each place has the share of the light
-that reaches it, as a fraction of all the light emitted and as a fraction of the light leaving the objective, with a
-standard error from independent runs.</p>
+
+<p>
+  The model is that of Zinter &amp; Levene (2011). Photons start at random points in the emitter,
+  travel in random directions, and scatter after random free paths, with directions drawn from the
+  Henyey-Greenstein phase function. Those that leave through the top of the tissue are then traced
+  through the coverslip, the immersion, the objective and everything behind it.
+</p>
+
+<p>
+  The result is a table of places along the axis: the objective&rsquo;s front aperture (OFA) and
+  back aperture (OBA), each element behind the objective, the image plane and the detector. Each
+  place has the share of the light that reaches it, as a fraction of all the light emitted and as a
+  fraction of the light leaving the objective, with a standard error from independent runs.
+</p>
 
 <h2 id="presets">Presets</h2>
-<p>Three presets are mouse-brain phantoms from Zinter &amp; Levene (2011), and one is clear tissue:</p>
-<div class="table"><table>
-<tr><th>Preset</th><th>Scattering length l<sub>s</sub></th><th>Anisotropy g</th><th>Index n</th></tr>
-<tr><td><code>ZINTER_2011_LS50</code></td><td>48.95&nbsp;&micro;m</td><td>0.9254</td><td>1.335</td></tr>
-<tr><td><code>ZINTER_2011_LS75</code></td><td>73.43&nbsp;&micro;m</td><td>0.9254</td><td>1.335</td></tr>
-<tr><td><code>ZINTER_2011_LS100</code></td><td>97.90&nbsp;&micro;m</td><td>0.9254</td><td>1.335</td></tr>
-<tr><td><code>NON_SCATTERING</code></td><td>none</td><td>0</td><td>1.335</td></tr>
-</table></div>
-<p>All four have no absorption, a 10&nbsp;mm cube of tissue, Fresnel reflection above the tissue, and a wavelength of
-520&nbsp;nm. That suits green emitters such as GFP (peak about 510&nbsp;nm). For another wavelength, give the tissue&rsquo;s
-values at that wavelength: changing only the wavelength does not change the scattering.</p>
+
+<p>
+  Three presets are mouse-brain phantoms from Zinter &amp; Levene (2011), and one is clear tissue:
+</p>
+
+<div class="table">
+  <table>
+    <tr>
+      <th>Preset</th>
+      <th>Scattering length l<sub>s</sub></th>
+      <th>Anisotropy g</th>
+      <th>Index n</th>
+    </tr>
+    <tr>
+      <td><code>ZINTER_2011_LS50</code></td>
+      <td>48.95&nbsp;&micro;m</td>
+      <td>0.9254</td>
+      <td>1.335</td>
+    </tr>
+    <tr>
+      <td><code>ZINTER_2011_LS75</code></td>
+      <td>73.43&nbsp;&micro;m</td>
+      <td>0.9254</td>
+      <td>1.335</td>
+    </tr>
+    <tr>
+      <td><code>ZINTER_2011_LS100</code></td>
+      <td>97.90&nbsp;&micro;m</td>
+      <td>0.9254</td>
+      <td>1.335</td>
+    </tr>
+    <tr>
+      <td><code>NON_SCATTERING</code></td>
+      <td>none</td>
+      <td>0</td>
+      <td>1.335</td>
+    </tr>
+  </table>
+</div>
+
+<p>
+  All four have no absorption, a 10&nbsp;mm cube of tissue, Fresnel reflection above the tissue, and
+  a wavelength of 520&nbsp;nm. That suits green emitters such as GFP (peak about 510&nbsp;nm). For
+  another wavelength, give the tissue&rsquo;s values at that wavelength: changing only the
+  wavelength does not change the scattering.
+</p>
 
 <h2 id="parameters">Parameters</h2>
-<div class="table"><table>
-<tr><td><code>scattering_length_um</code></td><td>Mean free path between scattering events, l<sub>s</sub></td></tr>
-<tr><td><code>anisotropy_g</code></td><td>Henyey-Greenstein g, between &minus;1 and 1; near 1 scatters mostly forwards</td></tr>
-<tr><td><code>refractive_index</code></td><td>Index of the tissue</td></tr>
-<tr><td><code>absorption_length_um</code></td><td>Mean free path to absorption (none by default)</td></tr>
-<tr><td><code>wavelength_nm</code></td><td>Recorded with the tissue values. The scattering does not use it; the light is traced
-through the optics at this wavelength, whatever the fields&rsquo; wavelengths</td></tr>
-<tr><td><code>fresnel</code></td><td>Off: the faces above the tissue reflect only by total internal reflection</td></tr>
-</table></div>
-<p>Changing a preset&rsquo;s value renames it &ldquo;Custom phantom&rdquo; unless you give a name.</p>
+
+<div class="table">
+  <table>
+    <tr>
+      <td><code>scattering_length_um</code></td>
+      <td>Mean free path between scattering events, l<sub>s</sub></td>
+    </tr>
+    <tr>
+      <td><code>anisotropy_g</code></td>
+      <td>Henyey-Greenstein g, between &minus;1 and 1; near 1 scatters mostly forwards</td>
+    </tr>
+    <tr>
+      <td><code>refractive_index</code></td>
+      <td>Index of the tissue</td>
+    </tr>
+    <tr>
+      <td><code>absorption_length_um</code></td>
+      <td>Mean free path to absorption (none by default)</td>
+    </tr>
+    <tr>
+      <td><code>wavelength_nm</code></td>
+      <td>
+        Recorded with the tissue values. The scattering does not use it; the light is traced through
+        the optics at this wavelength, whatever the fields&rsquo; wavelengths
+      </td>
+    </tr>
+    <tr>
+      <td><code>fresnel</code></td>
+      <td>Off: the faces above the tissue reflect only by total internal reflection</td>
+    </tr>
+  </table>
+</div>
+
+<p>
+  Changing a preset&rsquo;s value renames it &ldquo;Custom phantom&rdquo; unless you give a name.
+</p>
 
 <h2 id="emitter">The emitter</h2>
-<p>The emitter is a fluorescent layer centred on the axis that emits equally in all directions: a disc or a
-rectangle (<code>"box"</code>), with a thickness, and its top face at a depth below the tissue top. Until you set one, it is a disc as wide
-as the object field, 1&nbsp;&micro;m thick, at depth 0, and it follows the fields as they change. Two-photon
-fluorescence comes from the excitation focus, so the depth is the depth you focus at.</p>
+
+<p>
+  The emitter is a fluorescent layer centred on the axis that emits equally in all directions: a
+  disc or a rectangle (<code>"box"</code>), with a thickness, and its top face at a depth below the
+  tissue top. Until you set one, it is a disc as wide as the object field, 1&nbsp;&micro;m thick, at
+  depth 0, and it follows the fields as they change. Two-photon fluorescence comes from the
+  excitation focus, so the depth is the depth you focus at.
+</p>
 
 <h2 id="coverslip">Where the tissue is: the coverslip</h2>
-<p>The design needs <a href="tour.html#finite-object">object points</a>: the tissue&rsquo;s top is the
-<a href="tour.html#source">source plane</a>, where they are. There are two ways to set this up:</p>
+
+<p>
+  The design needs <a href="tour.html#finite-object">object points</a>: the tissue&rsquo;s top is
+  the <a href="tour.html#source">source plane</a>, where they are. There are two ways to set this
+  up:
+</p>
+
 <ul class="problems">
-  <li><b>With a coverslip.</b> Put a <a href="tour.html#windows">window</a> with its front within 0.01&nbsp;mm of
-      the source plane. It is the coverslip, and the tissue lies against its front face. Setting the phantom fills the
-      source gap with the tissue&rsquo;s medium; clearing it puts the old medium back. A window farther away (a filter,
-      an objective&rsquo;s flat front) is not a coverslip.</li>
-  <li><b>Without a coverslip.</b> The tissue&rsquo;s top is the source plane, and the source gap is what is above it:
-      water for a dipping objective, air for a dry one. The analyses refuse a source gap that holds the tissue itself
-      with no coverslip, because then nothing says what is above the tissue.</li>
+  <li>
+    <b>With a coverslip.</b> Put a <a href="tour.html#windows">window</a> with its front within
+    0.01&nbsp;mm of the source plane. It is the coverslip, and the tissue lies against its front
+    face. Setting the phantom fills the source gap with the tissue&rsquo;s medium; clearing it puts
+    the old medium back. A window farther away (a filter, an objective&rsquo;s flat front) is not a
+    coverslip.
+  </li>
+
+  <li>
+    <b>Without a coverslip.</b> The tissue&rsquo;s top is the source plane, and the source gap is
+    what is above it: water for a dipping objective, air for a dry one. The analyses refuse a source
+    gap that holds the tissue itself with no coverslip, because then nothing says what is above the
+    tissue.
+  </li>
 </ul>
-<p>The reflections at every flat face between the tissue and the objective are part of the scattering model: light
-reflected back goes into the tissue again and may escape later.</p>
+
+<p>
+  The reflections at every flat face between the tissue and the objective are part of the scattering
+  model: light reflected back goes into the tissue again and may escape later.
+</p>
 
 <h2 id="using">Using it</h2>
-<p>While a design has a phantom, the status bar shows <b>Tissue phantom: &lt;name&gt;</b> beside the
-<a href="analyses.html#light-delivered">light delivered</a>. Hover over it for the phantom&rsquo;s values, the emitter
-and any warnings. The phantom and emitter are saved in the project file. An agent uses these tools:</p>
-<div class="table"><table>
-<tr><td><code>set_tissue_phantom</code></td><td>Put a phantom under the design (a preset, or your own values), or change the
-one there. Returns warnings: no coverslip or immersion above the tissue, fields at other wavelengths, or a design the
-light cannot be followed through</td></tr>
-<tr><td><code>set_emitter</code></td><td>Shape, size, thickness and depth of the emitter</td></tr>
-<tr><td><code>clear_tissue_phantom</code></td><td>Take the phantom and emitter off the design</td></tr>
-<tr><td><code>get_scattered_collection</code></td><td>The share of the light at each place, at one or more depths, with where
-it is lost. Takes seconds per depth</td></tr>
-<tr><td><code>get_scattered_rays_at</code></td><td>On a plane behind the objective: the share through centred apertures of
-given diameters, and how the light spreads in angle and radius (as in the paper&rsquo;s Fig. 5b)</td></tr>
-<tr><td><code>export_scattered_rays</code></td><td>Write the rays leaving the tissue, or leaving the objective, as npz, csv
-or an OpticStudio source file</td></tr>
-</table></div>
-<p>For example: &ldquo;Put the l<sub>s</sub> 100&nbsp;&micro;m phantom under this objective and tell me how much light
-reaches the detector from 0 to 1000&nbsp;&micro;m deep.&rdquo;</p>
-<details><summary>Python</summary>
-<pre><code>from raycrafter import Bench
+
+<p>
+  While a design has a phantom, the status bar shows <b>Tissue phantom: &lt;name&gt;</b> beside the
+  <a href="analyses.html#light-delivered">light delivered</a>. Hover over it for the phantom&rsquo;s
+  values, the emitter and any warnings. The phantom and emitter are saved in the project file. An
+  agent uses these tools:
+</p>
+
+<div class="table">
+  <table>
+    <tr>
+      <td><code>set_tissue_phantom</code></td>
+      <td>
+        Put a phantom under the design (a preset, or your own values), or change the one there.
+        Returns warnings: no coverslip or immersion above the tissue, fields at other wavelengths,
+        or a design the light cannot be followed through
+      </td>
+    </tr>
+    <tr>
+      <td><code>set_emitter</code></td>
+      <td>Shape, size, thickness and depth of the emitter</td>
+    </tr>
+    <tr>
+      <td><code>clear_tissue_phantom</code></td>
+      <td>Take the phantom and emitter off the design</td>
+    </tr>
+    <tr>
+      <td><code>get_scattered_collection</code></td>
+      <td>
+        The share of the light at each place, at one or more depths, with where it is lost. Takes
+        seconds per depth
+      </td>
+    </tr>
+    <tr>
+      <td><code>get_scattered_rays_at</code></td>
+      <td>
+        On a plane behind the objective: the share through centred apertures of given diameters, and
+        how the light spreads in angle and radius (as in the paper&rsquo;s Fig. 5b)
+      </td>
+    </tr>
+    <tr>
+      <td><code>export_scattered_rays</code></td>
+      <td>
+        Write the rays leaving the tissue, or leaving the objective, as npz, csv or an OpticStudio
+        source file
+      </td>
+    </tr>
+  </table>
+</div>
+
+<p>
+  For example: &ldquo;Put the l<sub>s</sub> 100&nbsp;&micro;m phantom under this objective and tell
+  me how much light reaches the detector from 0 to 1000&nbsp;&micro;m deep.&rdquo;
+</p>
+
+<details>
+  <summary>Python</summary>
+  <pre><code>from raycrafter import Bench
 
 bench = Bench.from_project("my_collection_path.raycrafter")
 bench.set_tissue_phantom("ZINTER_2011_LS100")
@@ -141,50 +275,89 @@ bench.set_emitter(shape="box", size_x_um=100, size_y_um=100)
 result = bench.scattered_collection(depths_um=[0, 500, 1000])
 for depth in result.depths:
     print(depth.depth_um, [(p.place, round(p.fraction_of_oba, 3)) for p in depth.places])</code></pre>
-<p><code>bench.scattered_rays_at</code> and <code>bench.export_scattered_rays</code> do what the agent tools of the
-same names do.</p>
+  <p>
+    <code>bench.scattered_rays_at</code> and <code>bench.export_scattered_rays</code> do what the
+    agent tools of the same names do.
+  </p>
 </details>
 
 <h2 id="limits">Assumptions and limits</h2>
+
 <ul class="problems">
-  <li><b>Shares are geometric.</b> No loss in the glass or coatings, and no Fresnel loss at the lens surfaces: only
-      the flat faces above the tissue reflect.</li>
-  <li><b>The tissue is uniform</b>, a 10&nbsp;mm cube with flat top, and light that leaves by its sides or bottom is
-      lost. There are no blood vessels or layers.</li>
-  <li><b>One wavelength.</b> Fluorescence is broadband, but the light is traced at the phantom&rsquo;s wavelength
-      only.</li>
-  <li><b>Statistics.</b> The default is 131&nbsp;072 photons per depth in 4 runs; their spread is the standard
-      error. The runs are seeded, so the same design gives the same numbers.</li>
+  <li>
+    <b>Shares are geometric.</b> No loss in the glass or coatings, and no Fresnel loss at the lens
+    surfaces: only the flat faces above the tissue reflect.
+  </li>
+
+  <li>
+    <b>The tissue is uniform</b>, a 10&nbsp;mm cube with flat top, and light that leaves by its
+    sides or bottom is lost. There are no blood vessels or layers.
+  </li>
+
+  <li>
+    <b>One wavelength.</b> Fluorescence is broadband, but the light is traced at the phantom&rsquo;s
+    wavelength only.
+  </li>
+
+  <li>
+    <b>Statistics.</b> The default is 131&nbsp;072 photons per depth in 4 runs; their spread is the
+    standard error. The runs are seeded, so the same design gives the same numbers.
+  </li>
 </ul>
-<details><summary>More detail</summary>
-<ul>
-  <li>Reflections at the faces above the tissue add incoherently (no thin-film interference).</li>
-  <li>The flat windows above the tissue are taken as infinitely wide for the reflections. A window&rsquo;s rim
-      still stops light on the way to the objective, and that loss is reported.</li>
-  <li>The objective is everything up to the marked back aperture. With none marked, it is the first element that
-      is not a window, and a note says so.</li>
-  <li>With a black box in the objective, light outside the range it was fitted to is counted as not collected, and
-      a note gives how much.</li>
-  <li>Exported rays have their directions in the tissue (not refracted). For OpticStudio, set the source&rsquo;s
-      power to the value the export returns, its wavelength to the phantom&rsquo;s, and run with ray splitting and
-      polarization off: the reflections above the tissue are already applied.</li>
-</ul>
+
+<details>
+  <summary>More detail</summary>
+  <ul>
+    <li>Reflections at the faces above the tissue add incoherently (no thin-film interference).</li>
+
+    <li>
+      The flat windows above the tissue are taken as infinitely wide for the reflections. A
+      window&rsquo;s rim still stops light on the way to the objective, and that loss is reported.
+    </li>
+
+    <li>
+      The objective is everything up to the marked back aperture. With none marked, it is the first
+      element that is not a window, and a note says so.
+    </li>
+
+    <li>
+      With a black box in the objective, light outside the range it was fitted to is counted as not
+      collected, and a note gives how much.
+    </li>
+
+    <li>
+      Exported rays have their directions in the tissue (not refracted). For OpticStudio, set the
+      source&rsquo;s power to the value the export returns, its wavelength to the phantom&rsquo;s,
+      and run with ray splitting and polarization off: the reflections above the tissue are already
+      applied.
+    </li>
+  </ul>
 </details>
 
 <h2 id="validation">Validation</h2>
-<p>The model has been checked against Zemax OpticStudio&rsquo;s non-sequential Henyey-Greenstein scattering, and all
-three checks pass: the light leaving the tissue (Z1), the same rays traced through collection paths (Z2), and the
-paper&rsquo;s whole set-up from sample to detector (Z3). Against the values digitised from the paper&rsquo;s figures
-the agreement is looser. The
-<a href="https://raycrafter-optical-design.github.io/2p_tissue_phantom/">tissue phantom project site</a> has every
-comparison, the tolerances and the assumptions.</p>
+
+<p>
+  The model has been checked against Zemax OpticStudio&rsquo;s non-sequential Henyey-Greenstein
+  scattering, and all three checks pass: the light leaving the tissue (Z1), the same rays traced
+  through collection paths (Z2), and the paper&rsquo;s whole set-up from sample to detector (Z3).
+  Against the values digitised from the paper&rsquo;s figures the agreement is looser. The
+  <a href="https://raycrafter-optical-design.github.io/2p_tissue_phantom/">tissue phantom project
+  site</a> has every comparison, the tolerances and the assumptions.
+</p>
 
 <h2 id="reference">Reference</h2>
-<p>J. P. Zinter and M. J. Levene, &ldquo;Maximizing fluorescence collection efficiency in multiphoton
-microscopy,&rdquo; <i>Optics Express</i> 19(16), 15348&ndash;15362 (2011).
-<a href="https://doi.org/10.1364/OE.19.015348">doi:10.1364/OE.19.015348</a></p>
+
+<p>
+  J. P. Zinter and M. J. Levene, &ldquo;Maximizing fluorescence collection efficiency in multiphoton
+  microscopy,&rdquo; <i>Optics Express</i> 19(16), 15348&ndash;15362 (2011).
+  <a href="https://doi.org/10.1364/OE.19.015348">doi:10.1364/OE.19.015348</a>
+</p>
 </main>
 </div>
-<footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
 </body>
 </html>

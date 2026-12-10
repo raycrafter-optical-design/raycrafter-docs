@@ -12,6 +12,7 @@
   <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
   <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
 </header>
+
 <div class="wrap">
 <nav>
   <a href="index.html">What is RayCrafter?</a>
@@ -34,7 +35,7 @@
   </details>
   <a href="analyses.html">Analysis plots</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
-  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
+  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
@@ -49,75 +50,170 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">AI agents</h2>
-<p class="lead">RayCrafter includes an <a href="https://modelcontextprotocol.io">MCP</a> server, so an AI agent such as
-Claude can search for lenses, build and edit a design, and read back the optics.</p>
+
+<p class="lead">
+  RayCrafter includes an <a href="https://modelcontextprotocol.io">MCP</a> server, so an AI agent
+  such as Claude can search for lenses, build and edit a design, and read back the optics.
+</p>
 
 <h2 id="how">How it works</h2>
+
 <ul>
-  <li><b>With a RayCrafter window open</b>, the agent controls that window. You watch its changes happen, you can move
-      lenses yourself and ask the agent about the result, and you can undo its edits (but not its starting or opening of
-      another design). The status bar shows <i>AI agent link on</i> and names each action.</li>
+  <li>
+    <b>With a RayCrafter window open</b>, the agent controls that window. You watch its changes
+    happen, you can move lenses yourself and ask the agent about the result, and you can undo its
+    edits (but not its starting or opening of another design). The status bar shows <i>AI agent link
+    on</i> and names each action.
+  </li>
+
   <li><b>With no window open</b>, the agent works on a design of its own, with no picture.</li>
+
   <li>Every result says which of the two it came from.</li>
 </ul>
 
 <h2 id="install">1. Connect RayCrafter to Claude</h2>
-<p>The MCP server comes with <a href="install.html">RayCrafter</a>; there is nothing more to install. In RayCrafter,
-choose <b>Help → Connect to Claude…</b>. A page opens with the exact lines for your install: click
-<b>Connect to Claude desktop</b> or <b>Connect to Claude Code</b>, copy the lines and paste them where it says. If you
-later move or reinstall RayCrafter and Claude stops finding it, open the page again: it shows the new lines and says
-if the old ones point at nothing.</p>
-<p>For other MCP clients, the server is the command <code>raycrafter-mcp</code> (give its full path, which
-<code>where raycrafter-mcp</code> on Windows or <code>which raycrafter-mcp</code> elsewhere shows). If you installed
-nothing and use <code>uvx</code>, run <code>uvx --from raycrafter raycrafter-mcp</code>.</p>
+
+<p>
+  The MCP server comes with <a href="install.html">RayCrafter</a>; there is nothing more to install.
+  In RayCrafter, choose <b>Help → Connect to Claude…</b>. A page opens with the exact lines for your
+  install: click <b>Connect to Claude desktop</b> or <b>Connect to Claude Code</b>, copy the lines
+  and paste them where it says. If you later move or reinstall RayCrafter and Claude stops finding
+  it, open the page again: it shows the new lines and says if the old ones point at nothing.
+</p>
+
+<p>
+  For other MCP clients, the server is the command <code>raycrafter-mcp</code> (give its full path,
+  which <code>where raycrafter-mcp</code> on Windows or <code>which raycrafter-mcp</code> elsewhere
+  shows). If you installed nothing and use <code>uvx</code>, run <code>uvx --from raycrafter
+  raycrafter-mcp</code>.
+</p>
 
 <h2 id="use">2. Ask for something</h2>
+
 <p>Start RayCrafter, then ask in plain words, for example:</p>
+
 <ul>
-  <li>&ldquo;Build a 2:1 beam reducer from 1 inch achromats and tell me how good the output is.&rdquo;</li>
+  <li>
+    &ldquo;Build a 2:1 beam reducer from 1 inch achromats and tell me how good the output is.&rdquo;
+  </li>
+
   <li>&ldquo;Which way round should this plano-convex lens go?&rdquo;</li>
+
   <li>&ldquo;I have moved the second lens. What happened to the spot size?&rdquo;</li>
+
   <li>&ldquo;Replace these paraxial lenses with real ones and tell me what got worse.&rdquo;</li>
+
   <li>&ldquo;How much of the light lands on a 3&nbsp;mm detector?&rdquo;</li>
-  <li>&ldquo;Keep this as one design, try a better scan lens as another, and compare them.&rdquo;</li>
+
+  <li>
+    &ldquo;Keep this as one design, try a better scan lens as another, and compare them.&rdquo;
+  </li>
+
   <li>&ldquo;How long will a 100&nbsp;fs pulse at 920&nbsp;nm be after these lenses?&rdquo;</li>
-  <li>&ldquo;Give this ideal lens one wave of coma and tell me what happens to the spot at 5&deg;.&rdquo;</li>
+
+  <li>
+    &ldquo;Give this ideal lens one wave of coma and tell me what happens to the spot at
+    5&deg;.&rdquo;
+  </li>
 </ul>
-<div class="note warn"><p><b>Check what it tells you.</b> Agents make mistakes, and RayCrafter is pre-alpha. Save your
-work first.</p></div>
+
+<div class="note warn">
+  <p>
+    <b>Check what it tells you.</b> Agents make mistakes, and RayCrafter is pre-alpha. Save your
+    work first.
+  </p>
+</div>
 
 <h2 id="tools">What an agent can do</h2>
-<div class="table"><table>
-<tr><td>Look</td><td>Read the design, search the catalogue, and read any of the <a href="analyses.html">analyses</a>:
-spot sizes, focal lengths, collimation, glass and dispersion, light delivered, wavefront, PSF, Seidel coefficients,
-colour, vignetting, field of view, footprints and image simulation; find focal points and foci; see any plot as a
-picture</td></tr>
-<tr><td>Elements</td><td>Add, insert, move, flip, name, delete and replace lenses (black boxes too), windows, fold mirrors
-and apertures; give a paraxial lens <a href="seidel-lens.html">Seidel aberrations</a>; put an element exactly on a
-focal point or focus</td></tr>
-<tr><td>Gaps</td><td>Set and lock gaps and the source plane; fill a gap with a medium; optimise a gap to collimate or
-focus</td></tr>
-<tr><td>Assemblies</td><td>Make, split, flip and name assemblies and Plossl pairs; save, rename, delete and insert user
-parts</td></tr>
-<tr><td>Light and focus</td><td>Add, change and remove fields; beams or object points; beam profile and scan mirror;
-colours and rays per field; autofocus; move or curve the image plane; set the evaluation plane</td></tr>
-<tr><td>Stop and detector</td><td>Choose the aperture stop and fill it; mark a back aperture; add, size and remove the
-detector</td></tr>
-<tr><td>Tolerancing</td><td>Set tolerances, run a tolerance analysis in the background and write its report</td></tr>
-<tr><td>Named designs</td><td>Keep, choose, rename, remove and compare variants of a design</td></tr>
-<tr><td>Files</td><td>New design (also from an example), save and open projects, import, re-import and export Zemax
-files, export STEP files</td></tr>
-</table></div>
-<p>Agents cannot open the web report. Agents cannot undo. They can read and write design files anywhere your user account can. Starting, opening or
-importing a design is refused while there are unsaved changes, unless the agent says to discard them.</p>
+
+<div class="table">
+  <table>
+    <tr>
+      <td>Look</td>
+      <td>
+        Read the design, search the catalogue, and read any of the
+        <a href="analyses.html">analyses</a>: spot sizes, focal lengths, collimation, glass and
+        dispersion, light delivered, wavefront, PSF, Seidel coefficients, colour, vignetting, field
+        of view, footprints and image simulation; find focal points and foci; see any plot as a
+        picture
+      </td>
+    </tr>
+    <tr>
+      <td>Elements</td>
+      <td>
+        Add, insert, move, flip, name, delete and replace lenses (black boxes too), windows, fold
+        mirrors and apertures; give a paraxial lens <a href="seidel-lens.html">Seidel
+        aberrations</a>; put an element exactly on a focal point or focus
+      </td>
+    </tr>
+    <tr>
+      <td>Gaps</td>
+      <td>
+        Set and lock gaps and the source plane; fill a gap with a medium; optimise a gap to
+        collimate or focus
+      </td>
+    </tr>
+    <tr>
+      <td>Assemblies</td>
+      <td>
+        Make, split, flip and name assemblies and Plossl pairs; save, rename, delete and insert user
+        parts
+      </td>
+    </tr>
+    <tr>
+      <td>Light and focus</td>
+      <td>
+        Add, change and remove fields; beams or object points; beam profile and scan mirror; colours
+        and rays per field; autofocus; move or curve the image plane; set the evaluation plane
+      </td>
+    </tr>
+    <tr>
+      <td>Stop and detector</td>
+      <td>
+        Choose the aperture stop and fill it; mark a back aperture; add, size and remove the
+        detector
+      </td>
+    </tr>
+    <tr>
+      <td>Tolerancing</td>
+      <td>Set tolerances, run a tolerance analysis in the background and write its report</td>
+    </tr>
+    <tr>
+      <td>Named designs</td>
+      <td>Keep, choose, rename, remove and compare variants of a design</td>
+    </tr>
+    <tr>
+      <td>Files</td>
+      <td>
+        New design (also from an example), save and open projects, import, re-import and export
+        Zemax files, export STEP files
+      </td>
+    </tr>
+  </table>
+</div>
+
+<p>
+  Agents cannot open the web report. Agents cannot undo. They can read and write design files
+  anywhere your user account can. Starting, opening or importing a design is refused while there are
+  unsaved changes, unless the agent says to discard them.
+</p>
 
 <h2 id="privacy">The link to the window</h2>
-<p>The window listens only on your own computer. So that the server can find it, it writes a file in
-<code>~/.raycrafter</code>, readable only by you, holding the port and a random token. The
-<a href="python-api.html#window">Python API</a> uses the same link. To turn it off, start RayCrafter with:</p>
+
+<p>
+  The window listens only on your own computer. So that the server can find it, it writes a file in
+  <code>~/.raycrafter</code>, readable only by you, holding the port and a random token. The
+  <a href="python-api.html#window">Python API</a> uses the same link. To turn it off, start
+  RayCrafter with:
+</p>
+
 <pre><code>raycrafter --no-agent-link</code></pre>
 </main>
 </div>
-<footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
 </body>
 </html>

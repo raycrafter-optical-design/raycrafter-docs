@@ -2,13 +2,13 @@
 
 Two pages are built this way (``PAGES``): python-api.html, from ``api_page_source.html``, and
 seidel-lens.html, from ``seidel_lens_source.html``. Each ``<ipython>`` block in the source is
-run, in order, in one session, and replaced by a transcript of what IPython printed. Figures,
-and screenshots of the window, are saved to ``img/``. Edit the source, never the page.
+run, in order, each from an empty namespace, and replaced by its code (without what it prints)
+and its pictures. Figures, and screenshots of the window, are saved to ``img/``. Edit the source, never the page.
 
 Directives, each on its own line inside a block:
 
-    #figure NAME [ALT] save the matplotlib figure that the previous command returned, with
-                       ALT as its alternative text if given
+    #figure NAME [ALT] show the matplotlib figure that the previous command saved with
+                       .savefig(), with ALT as its alternative text if given
     #save NAME         save that figure to img/NAME.png but leave it out of the transcript (the
                        page shows it elsewhere, with its own <figure>)
     #screenshot NAME   save pictures of the window (NAME.png) and its Bench list, if open
@@ -47,6 +47,7 @@ PAGES = {
     "seidel-lens": ("seidel_lens_source.html", "seidel-ex-"),
 }
 WINDOW_TIMEOUT_S = 120
+SAVEFIG = Figure.savefig
 # A fixed, tidy working folder, because some outputs show full paths.
 DEMO_DIR = Path("/tmp/raycrafter-demo")
 
@@ -114,8 +115,14 @@ class Session:
         config.InteractiveShell.colors = "nocolor"
         config.InteractiveShell.xmode = "Minimal"
         self.shell = InteractiveShell.instance(config=config)
-        self.last_result = None
+        self.saved_figure = None
         self.window_process = None
+
+        def note_figure(figure, *args, **kwargs) -> None:
+            self.saved_figure = figure
+            SAVEFIG(figure, *args, **kwargs)  # RayCrafter's reports save figures too
+
+        Figure.savefig = note_figure  # so that "#figure" knows which figure was saved
 
     def window_request(self, file_name: str) -> None:
         """Ask the window process for something and wait until it has done it."""
@@ -139,34 +146,28 @@ class Session:
         self.wait_until(link_file.exists)
 
     def run_block(self, block: str) -> str:
-        """Run one <ipython> block and return the HTML that replaces it."""
-        pieces, transcript = [], []
+        """Run one <ipython> block and return the HTML that replaces it: its code, which a
+        reader can copy, then any figures and screenshots it made.
 
-        def flush() -> None:
-            if transcript:
-                text = html.escape("\n\n".join(transcript))
-                text = re.sub(
-                    r"^(In \[\d+\]:)", r'<span class="in">\1</span>', text, flags=re.M
-                )
-                text = re.sub(
-                    r"^(Out\[\d+\]:)", r'<span class="out">\1</span>', text, flags=re.M
-                )
-                pieces.append(f'<pre class="ipython"><code>{text}</code></pre>')
-                transcript.clear()
+        Each block starts from an empty namespace, so that it runs by itself when copied.
+        """
+        code, figures = [], []
 
         def picture(name: str, alt: str, small: bool = False) -> None:
-            flush()
             css = ' class="small"' if small else ""
-            pieces.append(
+            figures.append(
                 f'<figure{css}><a href="img/{name}.png" title="Open full size">'
                 f'<img src="img/{name}.png" alt="{alt}" loading="lazy"></a></figure>'
             )
 
+        self.shell.reset(new_session=False)
         for cell in split_cells(block):
             if cell.startswith(("#figure ", "#save ")):
                 directive, name, *alt = cell.split(maxsplit=2)
-                assert isinstance(self.last_result, Figure), f"{name}: no figure to save"
-                self.last_result.savefig(DOCS / "img" / f"{name}.png", dpi=130, bbox_inches="tight")
+                assert self.saved_figure is not None, f"{name}: no figure to save"
+                SAVEFIG(self.saved_figure, DOCS / "img" / f"{name}.png", dpi=130,
+                        bbox_inches="tight")
+                self.saved_figure = None
                 if directive == "#figure":
                     picture(name, alt[0] if alt else name.split("-", 1)[1].replace("-", " "))
             elif cell.startswith("#screenshot "):
@@ -178,32 +179,19 @@ class Session:
             elif cell == "#bench-viewer":
                 self.window_request("open.viewer")
             else:
-                transcript.append(self.run_cell(cell))
-        flush()
-        return "\n".join(pieces)
+                self.run_cell(cell)
+                code.append(cell.strip("\n"))
+        text = html.escape("\n\n".join(code), quote=False)
+        return "\n".join([f'<pre class="python"><code>{text}</code></pre>', *figures])
 
-    def run_cell(self, code: str) -> str:
-        """Run one command and return it as it looks in an IPython terminal."""
+    def run_cell(self, code: str) -> None:
+        """Run one command, and stop the build if it fails."""
         if "Bench.connect()" in code and self.window_process is None:
             self.start_window()
-        number = self.shell.execution_count
         with capture_output() as captured:
             result = self.shell.run_cell(code, store_history=True)
-        self.last_result = result.result
-        expected_to_fail = "# raises" in code
-        if result.success == expected_to_fail:
-            raise RuntimeError(f"Unexpected result from:\n{code}\n{captured.stdout}")
-
-        prompt = f"In [{number}]: "
-        lines = code.split("\n")
-        shown = prompt + lines[0]
-        for line in lines[1:]:
-            shown += "\n" + "...: ".rjust(len(prompt)) + line
-        output = (captured.stdout + captured.stderr).rstrip()
-        # A terminal shows only "<Figure ...>"; the page shows the picture instead.
-        if isinstance(result.result, Figure):
-            output = ""
-        return shown + ("\n" + output if output else "")
+        if not result.success:
+            raise RuntimeError(f"This failed:\n{code}\n{captured.stdout}")
 
     def close(self) -> None:
         if self.window_process is not None:

@@ -12,6 +12,7 @@
   <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
   <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
 </header>
+
 <div class="wrap">
 <nav>
   <a href="index.html">What is RayCrafter?</a>
@@ -34,7 +35,7 @@
   </details>
   <a href="analyses.html">Analysis plots</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
-  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
+  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
@@ -49,66 +50,118 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">How lenses work, compared with Zemax</h2>
-<p class="lead">RayCrafter is built around <b>physical lenses with a size</b>, where Zemax is built around a list of
-<b>surfaces with optional apertures</b>. This is a design choice that runs through the whole program, not just file
-loading. It makes sense for the kind of design RayCrafter is for (off-the-shelf lenses on a bench), and we may change it
-later. This page explains it, because it is the main reason a design can give different results here and in Zemax.</p>
+
+<p class="lead">
+  RayCrafter is built around <b>physical lenses with a size</b>, where Zemax is built around a list
+  of <b>surfaces with optional apertures</b>. This is a design choice that runs through the whole
+  program, not just file loading. It makes sense for the kind of design RayCrafter is for
+  (off-the-shelf lenses on a bench), and we may change it later. This page explains it, because it
+  is the main reason a design can give different results here and in Zemax.
+</p>
 
 <h2 id="model">The design choice</h2>
+
 <ul class="problems">
-  <li><b>Every lens has a rim, and the rim blocks rays.</b> Whatever you do in RayCrafter (pick a catalogue lens, drag it,
-      import a file), a ray that reaches a lens outside its clear diameter is lost. The side view draws each lens at that
-      size, so what you see is what is traced.</li>
-  <li><b>Zemax does not work this way.</b> It blocks rays only at surfaces that have an aperture (circular, floating or
-      rectangular). A surface's semi-diameter (<code>DIAM</code>) only sets the size it is <em>drawn</em>; rays outside it
-      still pass. A surface with no aperture blocks nothing, however far from the axis a ray is.</li>
-  <li><b>The consequence.</b> Take a beam wider than a lens whose Zemax surfaces have no aperture. Zemax passes the whole
-      beam. RayCrafter clips it at the lens rim, so spots, MTF and throughput can differ. The reverse does not happen: a
-      lens with an aperture is clipped the same way in both.</li>
-  <li><b>Why.</b> Real lenses have edges, and clipping by the real edge is usually what a bench builder needs to know.
-      A lens's drawn size is often its real size (for example the back aperture of a microscope objective), so silently
-      widening it to match Zemax would hide real clipping.</li>
+  <li>
+    <b>Every lens has a rim, and the rim blocks rays.</b> Whatever you do in RayCrafter (pick a
+    catalogue lens, drag it, import a file), a ray that reaches a lens outside its clear diameter is
+    lost. The side view draws each lens at that size, so what you see is what is traced.
+  </li>
+
+  <li>
+    <b>Zemax does not work this way.</b> It blocks rays only at surfaces that have an aperture
+    (circular, floating or rectangular). A surface's semi-diameter (<code>DIAM</code>) only sets the
+    size it is <em>drawn</em>; rays outside it still pass. A surface with no aperture blocks
+    nothing, however far from the axis a ray is.
+  </li>
+
+  <li>
+    <b>The consequence.</b> Take a beam wider than a lens whose Zemax surfaces have no aperture.
+    Zemax passes the whole beam. RayCrafter clips it at the lens rim, so spots, MTF and throughput
+    can differ. The reverse does not happen: a lens with an aperture is clipped the same way in
+    both.
+  </li>
+
+  <li>
+    <b>Why.</b> Real lenses have edges, and clipping by the real edge is usually what a bench
+    builder needs to know. A lens's drawn size is often its real size (for example the back aperture
+    of a microscope objective), so silently widening it to match Zemax would hide real clipping.
+  </li>
 </ul>
 
 <h2 id="size">Where a lens's size comes from</h2>
-<p>A catalogue lens has its catalogue size. For a lens imported from a file, the size is, in order: the aperture in the
-file, the catalogue size if the lens is recognised, or the drawn semi-diameter (<code>DIAM</code>). RayCrafter does not
-widen a lens to match Zemax; after importing, it adds a note for each lens that now blocks rays Zemax lets through.</p>
+
+<p>
+  A catalogue lens has its catalogue size. For a lens imported from a file, the size is, in order:
+  the aperture in the file, the catalogue size if the lens is recognised, or the drawn semi-diameter
+  (<code>DIAM</code>). RayCrafter does not widen a lens to match Zemax; after importing, it adds a
+  note for each lens that now blocks rays Zemax lets through.
+</p>
 
 <h2 id="loading">What this means when importing a Zemax file</h2>
+
 <p>The import is not exact, and a window lists every change it makes. In short:</p>
+
 <ul class="problems">
-  <li><b>Lenses are grouped from surfaces.</b> A lens is a run of surfaces with glass between them. Each is looked up in
-      the catalogue, so a vendor lens comes back with its part number. A lens that is not found keeps its prescription
-      and is named &ldquo;Imported lens N&rdquo;. A paraxial surface becomes a paraxial lens.</li>
-  <li><b>Apertures.</b> Round apertures on surfaces in air become RayCrafter <a href="tour.html#apertures">apertures</a>.
-      A rectangular aperture becomes the circle that fits inside it. Obscurations and off-centre apertures are left
-      out.</li>
-  <li><b>Fold mirrors</b> come in as RayCrafter mirrors, and the side view straightens the path.</li>
-  <li><b>Glasses and media.</b> Catalogue glasses, model glasses and liquids between lenses (such as water) come in;
-      a medium becomes an <a href="tour.html#media">immersion medium</a> in its gap.</li>
+  <li>
+    <b>Lenses are grouped from surfaces.</b> A lens is a run of surfaces with glass between them.
+    Each is looked up in the catalogue, so a vendor lens comes back with its part number. A lens
+    that is not found keeps its prescription and is named &ldquo;Imported lens N&rdquo;. A paraxial
+    surface becomes a paraxial lens.
+  </li>
+
+  <li>
+    <b>Apertures.</b> Round apertures on surfaces in air become RayCrafter
+    <a href="tour.html#apertures">apertures</a>. A rectangular aperture becomes the circle that fits
+    inside it. Obscurations and off-centre apertures are left out.
+  </li>
+
+  <li>
+    <b>Fold mirrors</b> come in as RayCrafter mirrors, and the side view straightens the path.
+  </li>
+
+  <li>
+    <b>Glasses and media.</b> Catalogue glasses, model glasses and liquids between lenses (such as
+    water) come in; a medium becomes an <a href="tour.html#media">immersion medium</a> in its gap.
+  </li>
 </ul>
 
 <h2 id="fields">Fields and the stop</h2>
-<p>Zemax pairs every field angle with every wavelength. RayCrafter makes one field for each field angle at the primary
-wavelength, and one on-axis field for each other wavelength. Zemax&rsquo;s vignetting factors are applied to the
-beams.</p>
-<p>The file&rsquo;s stop becomes the <a href="tour.html#stop">aperture stop</a>: the lens holding it, or an aperture in
-air. With real ray aiming in the file, the fields <a href="tour.html#stop">fill the stop</a>. A stop in air in front of
-the first lens (a scan mirror, for example) becomes the <a href="tour.html#source">source plane</a>, so each
-beam&rsquo;s chief ray passes through its centre. A finite object comes in as
-<a href="tour.html#finite-object">object points</a>.</p>
+
+<p>
+  Zemax pairs every field angle with every wavelength. RayCrafter makes one field for each field
+  angle at the primary wavelength, and one on-axis field for each other wavelength. Zemax&rsquo;s
+  vignetting factors are applied to the beams.
+</p>
+
+<p>
+  The file&rsquo;s stop becomes the <a href="tour.html#stop">aperture stop</a>: the lens holding it,
+  or an aperture in air. With real ray aiming in the file, the fields <a href="tour.html#stop">fill
+  the stop</a>. A stop in air in front of the first lens (a scan mirror, for example) becomes the
+  <a href="tour.html#source">source plane</a>, so each beam&rsquo;s chief ray passes through its
+  centre. A finite object comes in as <a href="tour.html#finite-object">object points</a>.
+</p>
 
 <h2 id="unsupported">Not supported</h2>
-<p>A file does not import if it has surfaces other than spheres, conics and even aspheres, or tilts and decentres other
-than fold mirrors and a flat plate tilted and tilted back. See also the <a href="known-problems.html">known
-problems</a>.</p>
+
+<p>
+  A file does not import if it has surfaces other than spheres, conics and even aspheres, or tilts
+  and decentres other than fold mirrors and a flat plate tilted and tilted back. See also the
+  <a href="known-problems.html">known problems</a>.
+</p>
 
 <h2 id="saving">Keeping and exporting</h2>
-<p>An imported design is saved as a RayCrafter <a href="files.html#projects">project</a>, which keeps the original ZMX file.
-Exporting back to Zemax is <a href="files.html#export">lossy</a>.</p>
+
+<p>
+  An imported design is saved as a RayCrafter <a href="files.html#projects">project</a>, which keeps
+  the original ZMX file. Exporting back to Zemax is <a href="files.html#export">lossy</a>.
+</p>
 </main>
 </div>
-<footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
 </body>
 </html>

@@ -12,6 +12,7 @@
   <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
   <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
 </header>
+
 <div class="wrap">
 <nav>
   <a href="index.html" class="here">What is RayCrafter?</a>
@@ -34,7 +35,7 @@
   </details>
   <a href="analyses.html">Analysis plots</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
-  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
+  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
@@ -49,65 +50,135 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">What is RayCrafter?</h2>
-<p class="lead">RayCrafter is not another lens design package.
-It is design software for optical systems built with off-the-shelf parts.
-You pick lenses from a catalogue, drop them on an optical axis, drag them around, and watch the
-result update as you move them.</p>
-<figure><a href="img/main-window.png" title="Open full size"><img src="img/main-window.png" alt="The RayCrafter window: a tool palette, a side view of two lenses with rays, and spot, MTF and field curvature plots below"></a><figcaption>The RayCrafter window. Left: the tools. Top: the lenses and rays. Bottom: the spot diagram, MTF and field curvature.</figcaption></figure>
+
+<p class="lead">
+  RayCrafter is not another lens design package. It is design software for optical systems built
+  with off-the-shelf parts. You pick lenses from a catalogue, drop them on an optical axis, drag
+  them around, and watch the result update as you move them.
+</p>
+
+<figure>
+  <a href="img/main-window.png" title="Open full size"><img src="img/main-window.png" alt="The RayCrafter window: a tool palette, a side view of two lenses with rays, and spot, MTF and field curvature plots below"></a>
+  <figcaption>
+    The RayCrafter window. Left: the tools. Top: the lenses and rays. Bottom: the spot diagram, MTF
+    and field curvature.
+  </figcaption>
+</figure>
 
 <p>
-  Custom microscopes and other instruments are often built from off-the-shelf lenses. Their light paths need to be
-  ray traced and analysed, but no new lenses need to be designed. RayCrafter works at the level of lenses rather than
-  surfaces, as Zemax does, and offers a smaller set of features that is easier to use. It is also a teaching tool:
-  students can arrange ideal lenses, then replace them with real ones and see the consequences.
+  Custom microscopes and other instruments are often built from off-the-shelf lenses. Their light
+  paths need to be ray traced and analysed, but no new lenses need to be designed. RayCrafter works
+  at the level of lenses rather than surfaces, as Zemax does, and offers a smaller set of features
+  that is easier to use. It is also a teaching tool: students can arrange ideal lenses, then replace
+  them with real ones and see the consequences.
 </p>
 
 <h2 id="zemax">Checked against Zemax</h2>
-<p>RayCrafter is checked against Zemax OpticStudio on dozens of test designs: some made in Zemax and others in RayCrafter. Over 1000 results are compared (focal lengths, spot sizes, ray and wavefront errors, Strehl ratios, MTF, distortion, field curvature, and more) with excellent overall agreement. <a href="https://raycrafter-optical-design.github.io/evaluation/">See every design and result</a>.
+
+<p>
+  RayCrafter is checked against Zemax OpticStudio on dozens of test designs: some made in Zemax and
+  others in RayCrafter. Over 1000 results are compared (focal lengths, spot sizes, ray and wavefront
+  errors, Strehl ratios, MTF, distortion, field curvature, and more) with excellent overall
+  agreement. <a href="https://raycrafter-optical-design.github.io/evaluation/">See every design and
+  result</a>.
 </p>
 
-<div class="note warn"><p><b>Pre-alpha.</b> RayCrafter has bugs, features are missing, and anything may change,
-including file formats. See <a href="known-problems.html">known problems</a>.</p></div>
+<div class="note warn">
+  <p>
+    <b>Pre-alpha.</b> RayCrafter has bugs, features are missing, and anything may change, including
+    file formats. See <a href="known-problems.html">known problems</a>.
+  </p>
+</div>
 
 <h2>Key features</h2>
+
 <ul>
-  <li><b>Built-in lens catalogues.</b> Most Thorlabs and Edmund Optics lenses, and ideal (paraxial)
-      lenses.</li>
-  <li><b>Black boxes.</b> RayCrafter can host surrogates of Zemax <a href="tour.html#black-boxes">black boxes</a>. These should be used with caution, but they are being <a href="https://raycrafter-optical-design.github.io/evaluation/designs/blackbox/index.html">validated against Zemax</a>.</li>
-  <li><b>Exact spacing.</b> <a href="tour.html#gaps">Type the gaps</a>, lock them, or have a gap
-      <a href="tour.html#optimise-gap">found for you</a>. Elements <a href="tour.html#focal-points">snap to focal
-      points</a>.</li>
-  <li><b>More than lenses.</b> <a href="tour.html#mirrors">Fold mirrors</a>, <a href="tour.html#windows">windows</a>,
-      <a href="tour.html#media">immersion media</a>, <a href="tour.html#apertures">apertures</a> and an aperture stop
-      the light can fill, a <a href="tour.html#detector">detector</a> and a curved image surface.</li>
-  <li><b>Light.</b> Any number of <a href="tour.html#fields">beams</a>, uniform or Gaussian, each with its own width,
-      angle, vergence, offset and wavelength; <a href="tour.html#finite-object">points of a finite object</a>; a scan
-      mirror. RayCrafter also includes fibre outputs and even a <a href="tissue-phantom.html">tissue phantom model</a>.</li>
-  <li><b>Analysis.</b> <a href="analyses.html">Spot, through-focus, MTF, ray fan, field curvature, distortion, PSF and
-      Strehl ratio, vignetting, colour, Seidel coefficients</a> and more, at the image plane or at any
-      <a href="tour.html#evaluation-plane">evaluation plane</a>; <a href="analyses.html#tolerancing">tolerance
-      analysis</a>; a <a href="tour.html#view-3d">3D view</a>.</li>
-  <li><b>Lasers and scanning.</b> <a href="analyses.html#collimated">Collimated output</a>, the beams on a
-      <a href="analyses.html#back-aperture">back aperture</a>, <a href="analyses.html#glass">glass losses and pulse
-      dispersion</a>, and the <a href="analyses.html#light-delivered">light delivered</a> to a detector.</li>
-  <li><b>Compare designs.</b> Keep <a href="tour.html#designs">named variants</a> in one project and view them side by
-      side.</li>
-  <li><b>Files and reports.</b> <a href="files.html">Project files</a>, Zemax <code>.zmx</code> import and export,
-      <a href="files.html#step">STEP files</a> for CAD, and a <a href="files.html#report">web report</a> that updates
-      as you work.</li>
-  <li><b>Scripts and AI agents.</b> A <a href="python-api.html">Python API</a>, an
-      <a href="tour.html#ipython">iPython console</a> in the window, and an <a href="agents.html">MCP server</a> so that
-      AI agents can build, critique and optimise designs.</li>
-  <li><b>Teaching.</b> <a href="tour.html#teaching">Teaching overlays</a>, <a href="lessons/index.html">optics
-      tutorials</a> and a <a href="seidel-lens.html">lens with Seidel aberrations</a> on sliders.</li>
+  <li>
+    <b>Built-in lens catalogues.</b> Most Thorlabs and Edmund Optics lenses, and ideal (paraxial)
+    lenses.
+  </li>
+
+  <li>
+    <b>Black boxes.</b> RayCrafter can host surrogates of Zemax
+    <a href="tour.html#black-boxes">black boxes</a>. These should be used with caution, but they are
+    being
+    <a href="https://raycrafter-optical-design.github.io/evaluation/designs/blackbox/index.html">validated
+    against Zemax</a>.
+  </li>
+
+  <li>
+    <b>Exact spacing.</b> <a href="tour.html#gaps">Type the gaps</a>, lock them, or have a gap
+    <a href="tour.html#optimise-gap">found for you</a>. Elements
+    <a href="tour.html#focal-points">snap to focal points</a>.
+  </li>
+
+  <li>
+    <b>More than lenses.</b> <a href="tour.html#mirrors">Fold mirrors</a>,
+    <a href="tour.html#windows">windows</a>, <a href="tour.html#media">immersion media</a>,
+    <a href="tour.html#apertures">apertures</a> and an aperture stop the light can fill, a
+    <a href="tour.html#detector">detector</a> and a curved image surface.
+  </li>
+
+  <li>
+    <b>Light.</b> Any number of <a href="tour.html#fields">beams</a>, uniform or Gaussian, each with
+    its own width, angle, vergence, offset and wavelength; <a href="tour.html#finite-object">points
+    of a finite object</a>; a scan mirror. RayCrafter also includes fibre outputs and even a
+    <a href="tissue-phantom.html">tissue phantom model</a>.
+  </li>
+
+  <li>
+    <b>Analysis.</b> <a href="analyses.html">Spot, through-focus, MTF, ray fan, field curvature,
+    distortion, PSF and Strehl ratio, vignetting, colour, Seidel coefficients</a> and more, at the
+    image plane or at any <a href="tour.html#evaluation-plane">evaluation plane</a>;
+    <a href="analyses.html#tolerancing">tolerance analysis</a>; a <a href="tour.html#view-3d">3D
+    view</a>.
+  </li>
+
+  <li>
+    <b>Lasers and scanning.</b> <a href="analyses.html#collimated">Collimated output</a>, the beams
+    on a <a href="analyses.html#back-aperture">back aperture</a>,
+    <a href="analyses.html#glass">glass losses and pulse dispersion</a>, and the
+    <a href="analyses.html#light-delivered">light delivered</a> to a detector.
+  </li>
+
+  <li>
+    <b>Compare designs.</b> Keep <a href="tour.html#designs">named variants</a> in one project and
+    view them side by side.
+  </li>
+
+  <li>
+    <b>Files and reports.</b> <a href="files.html">Project files</a>, Zemax <code>.zmx</code> import
+    and export, <a href="files.html#step">STEP files</a> for CAD, and a
+    <a href="files.html#report">web report</a> that updates as you work.
+  </li>
+
+  <li>
+    <b>Scripts and AI agents.</b> A <a href="python-api.html">Python API</a>, an
+    <a href="tour.html#ipython">iPython console</a> in the window, and an <a href="agents.html">MCP
+    server</a> so that AI agents can build, critique and optimise designs.
+  </li>
+
+  <li>
+    <b>Teaching.</b> <a href="tour.html#teaching">Teaching overlays</a>,
+    <a href="lessons/index.html">optics tutorials</a> and a <a href="seidel-lens.html">lens with
+    Seidel aberrations</a> on sliders.
+  </li>
+
   <li><b>Cross platform.</b> Windows, macOS and Linux.</li>
 </ul>
 
 <h2>Built on Optiland</h2>
-<p>The ray tracing is done by <a href="https://github.com/HarrisonKramer/optiland">Optiland</a>, an open-source Python
-optical design library.</p>
+
+<p>
+  The ray tracing is done by <a href="https://github.com/HarrisonKramer/optiland">Optiland</a>, an
+  open-source Python optical design library.
+</p>
 </main>
 </div>
-<footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
 </body>
 </html>

@@ -12,6 +12,7 @@
   <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
   <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
 </header>
+
 <div class="wrap">
 <nav>
   <a href="index.html">What is RayCrafter?</a>
@@ -34,7 +35,7 @@
   </details>
   <a href="analyses.html">Analysis plots</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
-  <a href="seidel-lens.html">Lens with Seidel aberrations</a>
+  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
@@ -49,58 +50,172 @@
 </nav>
 <main>
 <h2 style="margin-top:10px">Shortcuts</h2>
-<p class="lead">Keys and mouse actions in the RayCrafter window. On a Mac, Ctrl is Cmd and Alt is Option.</p>
+
+<p class="lead">
+  Keys and mouse actions in the RayCrafter window. On a Mac, Ctrl is Cmd and Alt is Option.
+</p>
 
 <h2 id="tools">Tools</h2>
-<div class="table"><table>
-<tr><td><kbd>V</kbd></td><td>Move</td></tr>
-<tr><td><kbd>P</kbd></td><td>Paraxial lens</td></tr>
-<tr><td><kbd>L</kbd>, <kbd>W</kbd>, <kbd>I</kbd></td><td>Catalogue lens, window, immersion medium</td></tr>
-<tr><td><kbd>U</kbd></td><td>My parts (user parts)</td></tr>
-<tr><td><kbd>A</kbd>, <kbd>M</kbd>, <kbd>D</kbd></td><td>Aperture, fold mirror, detector</td></tr>
-<tr><td><kbd>R</kbd></td><td>Fields</td></tr>
-<tr><td><kbd>Esc</kbd> or right-click</td><td>Cancel placing, and go back to Move</td></tr>
-</table></div>
+
+<div class="table">
+  <table>
+    <tr>
+      <td><kbd>V</kbd></td>
+      <td>Move</td>
+    </tr>
+    <tr>
+      <td><kbd>P</kbd></td>
+      <td>Paraxial lens</td>
+    </tr>
+    <tr>
+      <td><kbd>L</kbd>, <kbd>W</kbd>, <kbd>I</kbd></td>
+      <td>Catalogue lens, window, immersion medium</td>
+    </tr>
+    <tr>
+      <td><kbd>U</kbd></td>
+      <td>My parts (user parts)</td>
+    </tr>
+    <tr>
+      <td><kbd>A</kbd>, <kbd>M</kbd>, <kbd>D</kbd></td>
+      <td>Aperture, fold mirror, detector</td>
+    </tr>
+    <tr>
+      <td><kbd>R</kbd></td>
+      <td>Fields</td>
+    </tr>
+    <tr>
+      <td><kbd>Esc</kbd> or right-click</td>
+      <td>Cancel placing, and go back to Move</td>
+    </tr>
+  </table>
+</div>
 
 <h2 id="side-view">On the side view</h2>
-<div class="table"><table>
-<tr><td><kbd>F</kbd></td><td>Flip the lens, assembly or black box under the pointer</td></tr>
-<tr><td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td><td>Delete what is under the pointer (or empty a selected filled gap)</td></tr>
-<tr><td><kbd>Alt</kbd> while dragging</td><td>Do not snap</td></tr>
-<tr><td><kbd>Alt</kbd> held over a lens</td><td>Show its supplier, diameter and focal length</td></tr>
-<tr><td>Drag</td><td>Move a lens, aperture, mirror, or the source, image or evaluation plane</td></tr>
-<tr><td>Click</td><td>Select an element (its settings appear in the context bar), the image line, or a filled gap</td></tr>
-<tr><td>Right-click</td><td>An element&rsquo;s menu (flip, name, stop, back aperture, replace, move to, assemblies, user parts), or a gap&rsquo;s (lock, medium, collimate, focus)</td></tr>
-<tr><td>Click a gap label</td><td>Type the gap; <kbd>Return</kbd> sets it, <kbd>Esc</kbd> cancels</td></tr>
-</table></div>
+
+<div class="table">
+  <table>
+    <tr>
+      <td><kbd>F</kbd></td>
+      <td>Flip the lens, assembly or black box under the pointer</td>
+    </tr>
+    <tr>
+      <td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td>
+      <td>Delete what is under the pointer (or empty a selected filled gap)</td>
+    </tr>
+    <tr>
+      <td><kbd>Alt</kbd> while dragging</td>
+      <td>Do not snap</td>
+    </tr>
+    <tr>
+      <td><kbd>Alt</kbd> held over a lens</td>
+      <td>Show its supplier, diameter and focal length</td>
+    </tr>
+    <tr>
+      <td>Drag</td>
+      <td>Move a lens, aperture, mirror, or the source, image or evaluation plane</td>
+    </tr>
+    <tr>
+      <td>Click</td>
+      <td>
+        Select an element (its settings appear in the context bar), the image line, or a filled gap
+      </td>
+    </tr>
+    <tr>
+      <td>Right-click</td>
+      <td>
+        An element&rsquo;s menu (flip, name, stop, back aperture, replace, move to, assemblies, user
+        parts), or a gap&rsquo;s (lock, medium, collimate, focus)
+      </td>
+    </tr>
+    <tr>
+      <td>Click a gap label</td>
+      <td>Type the gap; <kbd>Return</kbd> sets it, <kbd>Esc</kbd> cancels</td>
+    </tr>
+  </table>
+</div>
 
 <h2 id="palette">On the tool palette</h2>
-<div class="table"><table>
-<tr><td>Right-click <b>Lens</b></td><td>Choose catalogue lens, window or immersion</td></tr>
-<tr><td>Right-click <b>Focus</b></td><td>Choose smallest spot or smallest wavefront error</td></tr>
-</table></div>
+
+<div class="table">
+  <table>
+    <tr>
+      <td>Right-click <b>Lens</b></td>
+      <td>Choose catalogue lens, window or immersion</td>
+    </tr>
+    <tr>
+      <td>Right-click <b>Focus</b></td>
+      <td>Choose smallest spot or smallest wavefront error</td>
+    </tr>
+  </table>
+</div>
 
 <h2 id="menus">Menus and designs</h2>
-<div class="table"><table>
-<tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>O</kbd>, <kbd>S</kbd></td><td>New, open, save</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Redo (also <kbd>Ctrl</kbd>+<kbd>Y</kbd> on Windows)</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>View bench</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Image simulation</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td><td>iPython console</td></tr>
-<tr><td><kbd>Alt</kbd>+<kbd>&larr;</kbd>, <kbd>&rarr;</kbd></td><td>Previous, next named design</td></tr>
-</table></div>
+
+<div class="table">
+  <table>
+    <tr>
+      <td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>O</kbd>, <kbd>S</kbd></td>
+      <td>New, open, save</td>
+    </tr>
+    <tr>
+      <td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td>
+      <td>Undo</td>
+    </tr>
+    <tr>
+      <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td>
+      <td>Redo (also <kbd>Ctrl</kbd>+<kbd>Y</kbd> on Windows)</td>
+    </tr>
+    <tr>
+      <td><kbd>Ctrl</kbd>+<kbd>B</kbd></td>
+      <td>View bench</td>
+    </tr>
+    <tr>
+      <td><kbd>Ctrl</kbd>+<kbd>I</kbd></td>
+      <td>Image simulation</td>
+    </tr>
+    <tr>
+      <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td>
+      <td>iPython console</td>
+    </tr>
+    <tr>
+      <td><kbd>Alt</kbd>+<kbd>&larr;</kbd>, <kbd>&rarr;</kbd></td>
+      <td>Previous, next named design</td>
+    </tr>
+  </table>
+</div>
 
 <h2 id="elsewhere">Elsewhere</h2>
-<div class="table"><table>
-<tr><td>Scroll, drag</td><td>Zoom and pan the Focus rays plot and the image simulation</td></tr>
-<tr><td>Drag</td><td>Turn the 3D view</td></tr>
-<tr><td>Double-click a name</td><td>Rename an element in the Bench list</td></tr>
-<tr><td><kbd>Delete</kbd></td><td>Delete the selected rows of the Bench list</td></tr>
-<tr><td>Arrow keys</td><td>Step through the designs on a comparison page</td></tr>
-</table></div>
+
+<div class="table">
+  <table>
+    <tr>
+      <td>Scroll, drag</td>
+      <td>Zoom and pan the Focus rays plot and the image simulation</td>
+    </tr>
+    <tr>
+      <td>Drag</td>
+      <td>Turn the 3D view</td>
+    </tr>
+    <tr>
+      <td>Double-click a name</td>
+      <td>Rename an element in the Bench list</td>
+    </tr>
+    <tr>
+      <td><kbd>Delete</kbd></td>
+      <td>Delete the selected rows of the Bench list</td>
+    </tr>
+    <tr>
+      <td>Arrow keys</td>
+      <td>Step through the designs on a comparison page</td>
+    </tr>
+  </table>
+</div>
 </main>
 </div>
-<footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
 </body>
 </html>
