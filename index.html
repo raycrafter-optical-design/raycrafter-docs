@@ -63,20 +63,17 @@ result update as you move them.</p>
 </p>
 
 <h2 id="zemax">Checked against Zemax</h2>
-<p>RayCrafter is checked against Zemax OpticStudio on 62 test designs: some made in Zemax (patents, scan systems), some
-made in RayCrafter, and vendors&rsquo; black boxes. Of 1137 compared results (focal lengths and f-numbers, focus
-positions, spot sizes, ray and wavefront errors, Strehl ratios, MTF, distortion, field curvature, vignetting and more),
-1082 match, 54 come close (a difference smaller than the one that matters, such as 10% of an RMS spot) and 1 fails.
-<a href="https://raycrafter-optical-design.github.io/evaluation/">See every design and result</a>. Tolerancing and the
-<a href="seidel-lens.html">lens with Seidel aberrations</a> have not been compared.</p>
+<p>RayCrafter is checked against Zemax OpticStudio on dozens of test designs: some made in Zemax and others in RayCrafter. Over 1000 results are compared (focal lengths, spot sizes, ray and wavefront errors, Strehl ratios, MTF, distortion, field curvature, and more) with excellent overall agreement. <a href="https://raycrafter-optical-design.github.io/evaluation/">See every design and result</a>.
+</p>
+
 <div class="note warn"><p><b>Pre-alpha.</b> RayCrafter has bugs, features are missing, and anything may change,
 including file formats. See <a href="known-problems.html">known problems</a>.</p></div>
 
 <h2>Key features</h2>
 <ul>
-  <li><b>Built-in lens catalogues.</b> Most Thorlabs and Edmund Optics lenses, aspheres included, ideal (paraxial)
-      lenses, and vendors&rsquo; <a href="tour.html#black-boxes">black boxes</a> such as scan lenses and an
-      objective.</li>
+  <li><b>Built-in lens catalogues.</b> Most Thorlabs and Edmund Optics lenses, and ideal (paraxial)
+      lenses.</li>
+  <li><b>Black boxes.</b> RayCrafter can host surrogates of Zemax <a href="tour.html#black-boxes">black boxes</a>. These should be used with caution, but they are being <a href="https://raycrafter-optical-design.github.io/evaluation/designs/blackbox/index.html">validated against Zemax</a>.</li>
   <li><b>Exact spacing.</b> <a href="tour.html#gaps">Type the gaps</a>, lock them, or have a gap
       <a href="tour.html#optimise-gap">found for you</a>. Elements <a href="tour.html#focal-points">snap to focal
       points</a>.</li>
@@ -85,7 +82,7 @@ including file formats. See <a href="known-problems.html">known problems</a>.</p
       the light can fill, a <a href="tour.html#detector">detector</a> and a curved image surface.</li>
   <li><b>Light.</b> Any number of <a href="tour.html#fields">beams</a>, uniform or Gaussian, each with its own width,
       angle, vergence, offset and wavelength; <a href="tour.html#finite-object">points of a finite object</a>; a scan
-      mirror.</li>
+      mirror. RayCrafter also includes fibre outputs and even a <a href="tissue-phantom.html">tissue phantom model</a>.</li>
   <li><b>Analysis.</b> <a href="analyses.html">Spot, through-focus, MTF, ray fan, field curvature, distortion, PSF and
       Strehl ratio, vignetting, colour, Seidel coefficients</a> and more, at the image plane or at any
       <a href="tour.html#evaluation-plane">evaluation plane</a>; <a href="analyses.html#tolerancing">tolerance
@@ -108,8 +105,7 @@ including file formats. See <a href="known-problems.html">known problems</a>.</p
 
 <h2>Built on Optiland</h2>
 <p>The ray tracing is done by <a href="https://github.com/HarrisonKramer/optiland">Optiland</a>, an open-source Python
-optical design library. RayCrafter is a front end for it, for people who want to build and understand a lens system
-rather than design one from scratch.</p>
+optical design library.</p>
 </main>
 </div>
 <footer>RayCrafter is open source (MIT). <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
