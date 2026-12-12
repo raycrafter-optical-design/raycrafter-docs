@@ -10,5 +10,9 @@ served with GitHub Pages. Plain HTML and one shared `style.css`: no build step.
 - `lessons/` is generated from the software: run `uv run python scripts/make_lesson_pages.py
   path/to/raycrafter-docs` in the RayCrafter repository
 
-To preview locally: `python3 -m http.server` in this folder.
+- `teaching/`: interactive teaching pages (plain ES modules and SVG); see `TEACHING.md`. Its
+  tests run with `node --test`
+
+To preview locally: `python3 -m http.server` in this folder (the teaching pages need it: modules do
+not load from `file://`).
 
