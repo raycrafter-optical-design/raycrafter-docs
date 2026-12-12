@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spherical aberration, one shortcut at a time · RayCrafter docs</title>
+<meta name="description" content="An interactive page: a real plano-convex lens taken apart, one approximation at a time, until it is a perfect paraxial lens.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="teaching.css">
+</head>
+<body class="teaching">
+<header>
+  <div class="brand"><b>RayCrafter</b><span>teaching</span></div>
+  <p><a href="../index.html">← RayCrafter documentation</a></p>
+</header>
+
+<div class="teaching-page">
+<h1>Spherical aberration, one shortcut at a time</h1>
+<p class="lead">
+  A paraxial lens brings every ray to one focus. A real lens of the same focal length does not. The
+  paraxial picture makes four shortcuts; here we take them out of a real lens one at a time, until it
+  is a paraxial lens again. Step through with the buttons or the <kbd>←</kbd> <kbd>→</kbd> keys.
+</p>
+
+<div id="stages"></div>
+<p class="stage-caption" id="stage-caption" aria-live="polite"></p>
+
+<div class="workspace">
+  <section class="bench-panel" aria-label="Bench">
+    <div class="toolbar">
+      <button type="button" id="fit" title="Show the whole bench (key 0 on the bench)">Fit</button>
+      <button type="button" id="zoom-focus" title="Zoom in on the focus">Zoom to focus</button>
+      <span class="sep"></span>
+      <span class="toolbar-label">Image plane:</span>
+      <button type="button" id="paraxial-focus">Paraxial focus</button>
+      <button type="button" id="best-focus" title="The plane with the smallest RMS spot">Best focus</button>
+      <span class="sep"></span>
+      <label class="aperture">Aperture <input type="range" id="aperture" min="3" max="10" step="0.1" value="4">
+        <output id="aperture-value">F/4.0</output></label>
+      <label class="overlay" id="overlay-label" title="Draw the previous stage in grey">
+        <input type="checkbox" id="overlay"> Show previous stage</label>
+    </div>
+    <div class="bench-box" id="bench"></div>
+    <p class="readouts" id="readouts" aria-live="polite"></p>
+    <p class="hint">Drag to pan, wheel or pinch to zoom. Drag the green image plane along the axis.</p>
+  </section>
+  <section class="plots-panel" aria-label="Plots">
+    <div id="plot-spot"></div>
+    <div id="plot-fan"></div>
+    <div id="plot-lsa"></div>
+    <div id="plot-terms"></div>
+  </section>
+</div>
+
+<main class="stage-text">
+
+<!-- Stage 1 -->
+<section data-stage="1">
+  <h2>1 · A paraxial thin lens</h2>
+  <p>
+    This is the ideal lens of the textbooks: light from a distant point on the axis arrives as
+    parallel rays, and every ray meets at one point, the <b>focus</b>, 100&nbsp;mm behind the lens.
+    The spot diagram is a single dot, the ray fan a flat line and the longitudinal plot a vertical
+    line at zero.
+  </p>
+  <h3>The rays on the bench</h3>
+  <p>
+    The <b>stop</b> is the opening that limits the beam; here it sits at the lens, 25&nbsp;mm across
+    (F/4: focal length ÷ diameter = 4). Two rays are named in optics:
+  </p>
+  <ul>
+    <li>the <b class="c-chief">chief ray</b> passes through the centre of the stop. For a point on
+      the axis it runs along the axis, so you see it as the axis itself;</li>
+    <li>the <b class="c-marginal">marginal rays</b> pass through the edge of the stop. They are the
+      outermost rays, and they show an aberration first.</li>
+  </ul>
+  <h3>Why every ray meets at the same point</h3>
+  <p>
+    A thin lens of focal length <var>f</var> tilts a ray at height <var>h</var> so that it slopes
+    down by <var>u</var>&nbsp;=&nbsp;<var>h</var>/<var>f</var>. Over a distance <var>d</var> it drops
+    <var>u</var>·<var>d</var>, so it reaches the axis after <var>h</var>&nbsp;÷&nbsp;(<var>h</var>/<var>f</var>)&nbsp;=&nbsp;<var>f</var>.
+    The <var>h</var> cancels: twice as high, twice the slope, the same crossing.
+  </p>
+  <figure class="diagram-box">
+    <div id="d-thin"></div>
+    <figcaption>Drag the ray's height. The faint ray, at half the height, gets half the slope and
+      meets it at F.</figcaption>
+  </figure>
+  <h3>Reading the plots</h3>
+  <ul>
+    <li><b>Spot diagram</b>: where rays from all over the stop land on the image plane, seen face on.</li>
+    <li><b>Ray fan</b>: each ray's height on the image plane against its height in the stop
+      (−1 to 1, the edge). A perfect lens at focus gives a flat line.</li>
+    <li><b>Longitudinal aberration</b>: where each ray crosses the axis, measured from the paraxial
+      focus, against its height in the stop. Unlike the other two, it does not depend on the image plane.</li>
+    <li><b>Contributions</b>: the four shortcuts' shares of the edge ray's error. It fills in from stage 2.</li>
+  </ul>
+  <div class="try"><b>Try:</b> drag the image plane off the focus. The spot grows into a disc and the
+    fan tilts into a straight line: out of focus, the miss is in proportion to the height in the stop.</div>
+</section>
+
+<!-- Stage 2 -->
+<section data-stage="2">
+  <h2>2 · A real plano-convex lens</h2>
+  <p>
+    The same focal length, made of glass: n&nbsp;=&nbsp;1.5168 (N-BK7), one face curved with
+    R&nbsp;=&nbsp;51.68&nbsp;mm, the other flat, 5&nbsp;mm thick, curved side to the light. Thin rays near
+    the axis still focus 100&nbsp;mm behind the lens. The marginal rays cross the axis
+    <b>1.73&nbsp;mm early</b>. This is <b>spherical aberration</b>: the further out the ray, the
+    sooner it crosses.
+  </p>
+  <p>
+    In the plots: the fan bends into an S (a cubic), the longitudinal curve into a parabola, and the
+    spot spreads into a bright core with a halo. The smallest spot is not at the paraxial focus but
+    about 1.25&nbsp;mm in front of it (<b>Best focus</b>).
+  </p>
+  <h3>Why it grows so fast: third order</h3>
+  <p>
+    A ray's error grows with the cube of its height. Halve the height and the miss on the image
+    plane (the fan) drops about 8 times; where it crosses the axis (the longitudinal error) drops
+    about 4 times. The plot shows the real lens's two curves, scaled to 1 at the edge, on top of
+    <var>ρ</var>³ and <var>ρ</var>².
+  </p>
+  <figure class="diagram-box">
+    <div id="d-cubic"></div>
+    <p class="figure-readout" id="d-cubic-readout"></p>
+    <figcaption>Drag the marker along the height in the stop, <var>ρ</var> (1 is the edge). The dots
+      mark <var>ρ</var> and <var>ρ</var>/2.</figcaption>
+  </figure>
+  <p>
+    The cube comes from the shortcuts. Each replaces a curve by its straight start, and each curve's
+    first departure from that line grows as the cube of the angle:
+  </p>
+  <table class="series">
+    <tr><th>Shortcut</th><th>Exact</th><th>Paraxial</th><th>First difference</th></tr>
+    <tr><td>Snell's sine</td><td>sin <var>i</var></td><td><var>i</var></td><td>−<var>i</var>³/6</td></tr>
+    <tr><td>Surface depth (sag)</td><td><var>R</var> − √(<var>R</var>² − <var>h</var>²)</td><td>0</td><td>+<var>h</var>²/2<var>R</var></td></tr>
+    <tr><td>Surface tilt</td><td>arcsin(<var>h</var>/<var>R</var>)</td><td><var>h</var>/<var>R</var></td><td>+(<var>h</var>/<var>R</var>)³/6</td></tr>
+    <tr><td>Slope (tan)</td><td>tan <var>u</var></td><td><var>u</var></td><td>+<var>u</var>³/3</td></tr>
+  </table>
+  <p>
+    The angles grow in step with <var>h</var>, so each leaves the ray a little off course by an
+    amount in <var>h</var>³: that is the fan. A ray off by <var>δ</var> and sloping at
+    <var>u</var>&nbsp;∝&nbsp;<var>h</var> crosses the axis <var>δ</var>/<var>u</var> early,
+    ∝&nbsp;<var>h</var>³/<var>h</var>&nbsp;=&nbsp;<var>h</var>²: that is the longitudinal error. The
+    sag is a length, not an angle, and moves the crossing by about <var>h</var>²/2<var>nR</var>
+    directly: the same order. The next four stages remove the shortcuts' errors in turn, largest
+    first.
+  </p>
+  <div class="try"><b>Try:</b> press <b>Best focus</b>, then <b>Zoom to focus</b> to see the rays
+    cross: the outer ones first. Then set the aperture to F/8: half the height, a quarter of the error.</div>
+</section>
+
+<!-- Stage 3 -->
+<section data-stage="3">
+  <h2>3 · Snell's sine removed</h2>
+  <p>
+    At each surface the ray now bends by Snell's law with the sines taken out:
+    <var>n</var>&nbsp;<var>i</var>&nbsp;=&nbsp;<var>n</var>′&nbsp;<var>i</var>′ instead of
+    <var>n</var>&nbsp;sin&nbsp;<var>i</var>&nbsp;=&nbsp;<var>n</var>′&nbsp;sin&nbsp;<var>i</var>′.
+    Everything else, the curved face, where the ray meets it, how it travels, is still exact.
+    The edge ray's error drops from −1.73 to <b>−0.50&nbsp;mm</b>.
+    For this lens the sine is the largest of the four terms.
+  </p>
+  <h3>The sine falls behind the angle</h3>
+  <p>
+    For small angles sin&nbsp;<var>i</var> and <var>i</var> (in radians) are the same. As the angle
+    grows the sine falls behind: sin&nbsp;<var>i</var>&nbsp;≈&nbsp;<var>i</var>&nbsp;−&nbsp;<var>i</var>³/6.
+  </p>
+  <figure class="diagram-box">
+    <div id="d-sine-curve"></div>
+    <figcaption>The angle (straight) and its sine (curved), both in radians. Drag the marker; the
+      refraction diagram below follows it. The dot marks the edge ray at the curved face, at the
+      chosen aperture.</figcaption>
+  </figure>
+  <h3>What that does to the bend</h3>
+  <p>
+    Snell's law fixes the sines: sin&nbsp;<var>i</var>′&nbsp;=&nbsp;sin&nbsp;<var>i</var>&nbsp;/&nbsp;<var>n</var>′.
+    Because the sine lags more at the larger angle <var>i</var> than at the smaller <var>i</var>′, the
+    exact <var>i</var>′ comes out smaller than <var>i</var>/<var>n</var>′: the real ray bends a little
+    more than the paraxial law says, and more so the steeper it hits. Steeper means further out, so
+    the outer rays are bent too much and cross early.
+  </p>
+  <figure class="diagram-box">
+    <div id="d-snell"></div>
+    <figcaption>A ray entering glass. Solid: Snell's law. Dashed: the paraxial law
+      <var>i</var>′&nbsp;=&nbsp;<var>i</var>/<var>n</var>′. Drag the incoming ray round.</figcaption>
+  </figure>
+  <p>
+    The flat back face refracts too, on the way out of the glass, and its sine is removed as well.
+  </p>
+  <div class="try"><b>Try:</b> step back to 2 and forward to 3 and watch the fan flatten. Open the
+    aperture to F/3: the sine's share grows faster than the rest.</div>
+</section>
+
+<!-- Stage 4 -->
+<section data-stage="4">
+  <h2>4 · The depth of the surface (sag) removed</h2>
+  <p>
+    Now the rays bend on the flat plane through the lens's vertex (dashed on the bench) instead of
+    on the curved face. They still use the curved face's tilt at that height. The error <b>grows</b>,
+    from −0.50 to <b>−1.51&nbsp;mm</b>.
+  </p>
+  <p>
+    That is the lesson of this stage: <b>the terms partly cancel</b>. The sag is the one term that
+    pushes the outer rays' focus <em>out</em>, against the other three. Removing it takes away a
+    correction that the real lens had for free.
+  </p>
+  <h3>How deep is the face?</h3>
+  <p>
+    The curved face falls back from its vertex as you go out. From the sphere's centre, the point
+    at height <var>h</var> makes a right triangle with hypotenuse <var>R</var>, height
+    <var>h</var> and base √(<var>R</var>²&nbsp;−&nbsp;<var>h</var>²). The depth is what is left:
+    <var>s</var>&nbsp;=&nbsp;<var>R</var>&nbsp;−&nbsp;√(<var>R</var>²&nbsp;−&nbsp;<var>h</var>²)&nbsp;≈&nbsp;<var>h</var>²/2<var>R</var>.
+    At the edge of an F/4 beam, <var>s</var>&nbsp;=&nbsp;1.53&nbsp;mm.
+  </p>
+  <figure class="diagram-box">
+    <div id="d-sag"></div>
+    <figcaption>Drag the point along the face. Solid ray: it meets the curved face. Dashed: it meets
+      the flat plane. Inside the glass they run side by side, <var>s</var> apart.</figcaption>
+  </figure>
+  <h3>Why the focus moves by <var>s</var>/<var>n</var></h3>
+  <p>
+    The incoming ray is parallel to the axis, so meeting the glass later does not change its height:
+    the whole path inside the glass shifts <var>s</var> along. The ray then leaves through the flat
+    back face, which makes the glass look 1/<var>n</var> as deep as it is (the same reason a pool
+    looks shallow). So the crossing moves about <var>s</var>/<var>n</var>&nbsp;=&nbsp;1.53/1.52&nbsp;≈&nbsp;1.0&nbsp;mm,
+    which is the change between stages 3 and 4.
+  </p>
+  <details>
+    <summary>The algebra</summary>
+    <p>
+      Inside the glass the ray slopes at <var>u</var><sub>g</sub>; the flat face multiplies its slope
+      by <var>n</var>. Entering at depth <var>s</var>, the ray reaches the back face (at <var>t</var>)
+      at height <var>h</var>&nbsp;−&nbsp;<var>u</var><sub>g</sub>(<var>t</var>&nbsp;−&nbsp;<var>s</var>), and
+      then crosses the axis after a further <var>h</var>/(<var>n</var><var>u</var><sub>g</sub>)&nbsp;−&nbsp;(<var>t</var>&nbsp;−&nbsp;<var>s</var>)/<var>n</var>.
+      The crossing moves by 1/<var>n</var> for each mm of <var>s</var>.
+    </p>
+  </details>
+  <div class="try"><b>Try:</b> tick <b>Show previous stage</b> to see stage 3 in grey: the fan
+    swings back out. Zoom in on the lens to see the rays bend on the dashed plane.</div>
+</section>
+
+<!-- Stage 5 -->
+<section data-stage="5">
+  <h2>5 · The tilt made proportional to height</h2>
+  <p>
+    A lens focuses because its face tilts more the further out you go, like a stack of prisms. For
+    all rays to meet, the tilt must grow in step with the height: twice as high, twice the tilt.
+    A sphere does not do that. Its tilt at height <var>h</var> is arcsin(<var>h</var>/<var>R</var>),
+    not <var>h</var>/<var>R</var>. This stage uses <var>h</var>/<var>R</var>, and the error drops
+    from −1.51 to <b>−0.51&nbsp;mm</b>.
+  </p>
+  <h3>Two angles from the centre</h3>
+  <p>
+    The normal to a sphere runs to its centre. At the point P of height <var>h</var>, the right
+    triangle from the centre has hypotenuse <var>R</var> and height <var>h</var>, so the normal leans
+    by <var>φ</var> with sin&nbsp;<var>φ</var>&nbsp;=&nbsp;<var>h</var>/<var>R</var>. The shortcut's
+    angle <var>h</var>/<var>R</var> is a different one: the angle that sweeps an <em>arc</em> of
+    length <var>h</var>, which ends at Q, lower down. To rise a full <var>h</var>, the sphere must lean
+    further than that.
+  </p>
+  <figure class="diagram-box">
+    <div id="d-tilt"></div>
+    <figcaption>Drag P along the face. The thick arc from the vertex V to Q has length <var>h</var>.
+      Solid normal: the sphere's, at P. Dashed: the shortcut's.</figcaption>
+  </figure>
+  <figure class="diagram-box">
+    <div id="d-tilt-curve"></div>
+    <figcaption>The lean against <var>h</var>/<var>R</var>: arcsin grows faster than the line,
+      by about (<var>h</var>/<var>R</var>)³/6. The dot is the edge ray at the chosen aperture. At the
+      edge (<var>h</var>&nbsp;=&nbsp;<var>R</var>) the sphere is vertical, 90°, against 57° for the shortcut.</figcaption>
+  </figure>
+  <p>
+    Too much tilt means too much bend, so with the true tilt the outer rays cross early. This is
+    nothing to do with the law of refraction: Snell's law says how much a ray bends for a given tilt,
+    this is about the tilt itself. An <b>asphere</b> changes its tilt with height freely, and is made
+    to cancel the sum of all four terms, not this one alone.
+  </p>
+  <div class="try"><b>Try:</b> with <b>Show previous stage</b> ticked, compare the longitudinal curve
+    with stage 4's. Drag P near the top of the sphere and watch the gap open up.</div>
+</section>
+
+<!-- Stage 6 -->
+<section data-stage="6">
+  <h2>6 · Slope taken as the angle (tan removed)</h2>
+  <p>
+    The last shortcut is not in the glass at all. A ray at angle <var>u</var> to the axis climbs
+    tan&nbsp;<var>u</var> for each mm it travels along it. The paraxial picture takes the slope to be
+    <var>u</var> itself. With that, the error is <b>zero</b> at every height: all rays meet at the
+    paraxial focus, as in stage 1.
+  </p>
+  <h3>The right triangle</h3>
+  <p>
+    A ray leaving the lens at height <var>h</var>, sloping down at angle <var>u</var>, makes a right
+    triangle with the axis: height <var>h</var>, base <var>d</var>, and tan&nbsp;<var>u</var>&nbsp;=&nbsp;<var>h</var>/<var>d</var>.
+    So it crosses at <var>d</var>&nbsp;=&nbsp;<var>h</var>/tan&nbsp;<var>u</var>. Even if a lens bent
+    every ray perfectly in step (<var>u</var>&nbsp;=&nbsp;<var>h</var>/<var>F</var>), tan&nbsp;<var>u</var>
+    grows faster than <var>u</var> (by about <var>u</var>³/3), so the outer rays cross early. A
+    straight line does that on its own: no glass is needed.
+  </p>
+  <figure class="diagram-box">
+    <div id="d-tan"></div>
+    <figcaption>Drag the ray's height. The slope angle grows in step with the height, but the
+      crossing comes earlier and earlier. Dashed: the shortcut's path, which always ends at <var>F</var>.</figcaption>
+  </figure>
+  <figure class="diagram-box">
+    <div id="d-tan-curve"></div>
+    <figcaption>tan <var>u</var> and <var>u</var>. The dot is the edge ray leaving the lens, at the
+      chosen aperture.</figcaption>
+  </figure>
+  <h3>Why this is the lens of stage 1</h3>
+  <p>
+    With all four shortcuts gone, every step of the trace is "multiply by a number and add": the
+    bend is a number times the height, the travel adds slope × distance. Double the starting height
+    and every height and slope along the way doubles. So every ray's crossing, height ÷ slope, is the
+    same.
+  </p>
+  <p>
+    Carry each incoming ray on, and each outgoing ray back, and they meet. For the paraxial lens these
+    meeting points all lie on one plane, the <b>principal plane</b>, 1.70&nbsp;mm inside the lens.
+    The lens acts as a thin lens placed there, and that is where stage 1's lens sits. Its focus is
+    100&nbsp;mm further on. For the real lens the points drift off the plane as the height grows.
+  </p>
+  <figure class="diagram-box">
+    <div id="d-bending"></div>
+    <div class="figure-buttons" role="group" aria-label="Which trace">
+      <button type="button" data-bending="real">Real lens (stage 2)</button>
+      <button type="button" data-bending="paraxial" class="on">Paraxial (stage 6)</button>
+    </div>
+    <figcaption>Dashed: each ray carried on and back to where it would bend if it bent once. Dots:
+      the bending points.</figcaption>
+  </figure>
+</section>
+
+<section class="always">
+  <h2>What the four terms add up to</h2>
+  <p>
+    At F/4 the edge ray's error comes apart as: sine −1.23, sag +1.01, tilt −1.00, tan −0.51; total
+    −1.73&nbsp;mm. The <b>Contributions</b> chart shows these live for the chosen aperture: each row
+    starts where the one above ends, and the running total after each row is the error of one
+    stage.
+  </p>
+  <p>
+    The sizes depend on the order they are taken out in. Removed alone from the real lens, the four
+    change the error by +1.23, −1.01, +1.01 and +0.53&nbsp;mm; removed as sine, tan, tilt, sag, the
+    steps are +1.23, +0.52, +0.99, −1.01. They also depend on the lens shape and which way round it
+    is: turn this lens over, flat face to the light, and the aberration is about four times larger.
+  </p>
+  <p>
+    For spherical aberration in general, both ways round, and the asphere that fixes it, see
+    <a href="https://optics.mouse.vision/topics/ray-optics/what-is-an-aberration/">What is an aberration?</a>
+    in the SWC optics course. To add aberrations of a chosen size to a perfect lens in RayCrafter,
+    see <a href="../seidel-lens.html">Paraxial lenses with aberrations</a>.
+  </p>
+  <details>
+    <summary>How the page computes</summary>
+    <p>
+      Each stage traces rays exactly, in the plane of the axis, with chosen shortcuts switched on
+      (<code>teaching/lib/optics.js</code>). The real lens agrees with Optiland to 10<sup>−12</sup>&nbsp;mm.
+      "Error" is where a ray crosses the axis minus the paraxial focus of the same lens. The plots
+      keep one scale for all stages; they rescale only when the aperture changes.
+    </p>
+  </details>
+</section>
+
+</main>
+</div>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+
+<script type="module" src="spherical-aberration.js"></script>
+</body>
+</html>
