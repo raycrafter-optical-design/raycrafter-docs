@@ -58,9 +58,27 @@ export function planoConvex({ f, n, thickness, flatFirst = false }) {
   return { surfaces };
 }
 
-/** An ideal thin lens of focal length f at z = 0: every approximation leaves it unchanged on axis. */
-export function thinLens(f) {
-  return { surfaces: [{ z: 0, f, n: 1 }] };
+/** An ideal thin lens of focal length f at z: every approximation leaves it unchanged on axis. */
+export function thinLens(f, z = 0) {
+  return { surfaces: [{ z, f, n: 1 }] };
+}
+
+/** The depth of a face of curvature c at height y below the plane of its vertex (signed, along z). */
+export function surfaceSag(c, y) {
+  return c === 0 ? 0 : (c * y * y) / (1 + Math.sqrt(1 - c * c * y * y));
+}
+
+/**
+ * The outline of a singlet for drawing: [{z, y}] round the glass, for faces cut off at height
+ * semiDiameter. Only for a lens of two refracting surfaces.
+ */
+export function lensOutline(lens, semiDiameter, steps = 40) {
+  const [front, back] = lens.surfaces;
+  const face = (s, from, to) => Array.from({ length: steps + 1 }, (_, k) => {
+    const y = from + ((to - from) * k) / steps;
+    return { z: s.z + surfaceSag(s.c, y), y };
+  });
+  return [...face(front, -semiDiameter, semiDiameter), ...face(back, semiDiameter, -semiDiameter)];
 }
 
 /** The semi-aperture (radius of the stop, mm) that gives F-number N for focal length f. */
@@ -165,6 +183,15 @@ export function traceRay(h, lens, approximations = EXACT, { angle = 0 } = {}) {
 /** The height at which a traced ray (from `traceRay`) crosses the plane at zPlane. */
 export function heightAt(ray, zPlane) {
   return ray.y + ray.slope * (zPlane - ray.z);
+}
+
+/**
+ * Where a ray that entered parallel to the axis at height h, once traced, would have bent if all
+ * its bending happened at one place: the z where its incoming line (y = h) meets its outgoing
+ * line. For a paraxial trace this is the same plane (the principal plane) at every height.
+ */
+export function bendingPoint(h, ray) {
+  return ray.z + (h - ray.y) / ray.slope;
 }
 
 /** Where a traced ray crosses the axis (Infinity if it leaves parallel to it). */

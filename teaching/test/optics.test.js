@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {
   EXACT, PARAXIAL, planoConvex, thinLens, semiApertureForFNumber, traceRay, heightAt, axisCrossing,
   paraxialFocus, effectiveFocalLength, longitudinalError, longitudinalCurve, rayFan, spotDiagram,
-  rmsRadius, bestFocus,
+  rmsRadius, bestFocus, surfaceSag, lensOutline, bendingPoint,
 } from "../lib/optics.js";
 
 // The spherical-aberration page's lens: f = 100 mm, n = 1.5168 (so R = 51.68 mm), 5 mm thick,
@@ -119,4 +119,20 @@ test("plot helpers: curve, fan, spot and best focus", () => {
   const rms = (z) => rmsRadius(spotDiagram(lens, EXACT, edge, z));
   assert.ok(rms(zBest) < rms(zBest - 0.01) && rms(zBest) < rms(zBest + 0.01));
   close(bestFocus(lens, PARAXIAL, edge), zFocus, 1e-9, "paraxial best focus");
+});
+
+test("drawing helpers: sag, outline, thin lens position and the principal plane", () => {
+  const c = lens.surfaces[0].c;
+  close(surfaceSag(c, 12.5), 51.68 - Math.sqrt(51.68 ** 2 - 12.5 ** 2), 1e-12, "sag");
+  assert.equal(surfaceSag(0, 5), 0);
+  const outline = lensOutline(lens, 18, 10);
+  assert.equal(outline.length, 22);
+  close(outline[0].z, surfaceSag(c, 18), 1e-12, "outline starts on the curved face");
+  close(outline.at(-1).z, 5, 0, "and ends on the flat back");
+  close(paraxialFocus(thinLens(100, 1.7)), 101.7, 1e-12, "a thin lens away from z = 0");
+  // Paraxially every ray bends on one plane, t (1 - 1/n) inside this lens; the real edge ray does not.
+  for (const h of [1, 6, 12.5]) {
+    close(bendingPoint(h, traceRay(h, lens, PARAXIAL)), 5 * (1 - 1 / 1.5168), 1e-9, `principal plane, h = ${h}`);
+  }
+  assert.ok(bendingPoint(edge, traceRay(edge, lens)) > 2.5);
 });
