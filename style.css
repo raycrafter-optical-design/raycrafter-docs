@@ -12,6 +12,11 @@
   --serif: "EB Garamond", Baskerville, "Palatino Linotype", Palatino, Georgia, serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --shadow: 0 1px 2px rgba(59, 47, 34, 0.10), 0 6px 18px rgba(59, 47, 34, 0.08);
+  /* The bench and plot colours, used by the teaching pages (teaching/teaching.css). */
+  --text-muted: #8c7961; --faint: #d6c39c; --zero-line: #e0d0ac;
+  --ray: #c98a1b; --lens: #47718f; --chief-ray: #a83a5e; --marginal-ray: #2c6388; --image: #4f7d35;
+  --key-plane: #b8521c; --stop: #753a6e; --axis-line: #b09c7c; --side-grid: #efe3c8; --cardinal: #58478c;
+  --tangential: #3f6f96; --evaluation-plane: #3c3f9a;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--window); }
