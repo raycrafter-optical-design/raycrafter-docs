@@ -34,6 +34,7 @@
     </div>
   </details>
   <a href="analyses.html">Analysis plots</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
   <a href="lessons/index.html">Optics tutorials</a>
@@ -1480,6 +1481,12 @@ except ValueError as error:
     </tr>
     <tr>
       <td>
+        <code>set_light_guide([enabled, diameter_mm, numerical_aperture])</code>, <code>light_guide</code>
+      </td>
+      <td>The end of a <a href="light-guide.html">light guide</a> as the light</td>
+    </tr>
+    <tr>
+      <td>
         <code>set_stop([element_index])</code>, <code>set_fields_fill_stop([fill])</code>,
         <code>set_stop_fill_fraction(fraction)</code>
       </td>
@@ -1580,7 +1587,7 @@ except ValueError as error:
     </tr>
     <tr>
       <td><code>light_delivered()</code></td>
-      <td>Share of the collected light that reaches the detector</td>
+      <td>Share of the collected light that reaches the detector (with a light guide, of all its light)</td>
     </tr>
     <tr>
       <td>

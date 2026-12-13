@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light guide (fibre end) · RayCrafter docs</title>
+<meta name="description" content="The end of a fibre, a fibre bundle or a liquid light guide as the light of a RayCrafter design: an extended source that lenses image as a disc.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
+  <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
+</header>
+
+<div class="wrap">
+<nav>
+  <a href="index.html">What is RayCrafter?</a>
+  <a href="install.html">Install and start</a>
+  <details>
+    <summary>Using RayCrafter</summary>
+    <div class="sub">
+      <a href="tour.html#window">The window</a>
+      <a href="tour.html#tools">Tools and focus</a>
+      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#gaps">Gaps and locks</a>
+      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#apertures">Apertures, stop and detector</a>
+      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#evaluation-plane">Evaluation plane</a>
+      <a href="tour.html#beginner">Teaching</a>
+      <a href="tour.html#views">Designs and views</a>
+    </div>
+  </details>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="light-guide.html" class="here">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
+  <a href="lessons/index.html">Optics tutorials</a>
+  <a href="files.html">Files and reports</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="lens-model.html">How lenses work (vs Zemax)</a>
+  <a href="known-problems.html">Known problems</a>
+  <b>Links</b>
+  <a href="https://raycrafter-optical-design.github.io/evaluation/">Comparison with Zemax</a>
+  <a href="https://github.com/raycrafter-optical-design/raycrafter">Source on GitHub</a>
+  <a href="https://pypi.org/project/raycrafter/">PyPI</a>
+</nav>
+<main>
+<h2 style="margin-top:10px">Light guide (fibre end)</h2>
+
+<p class="lead">
+  Light often comes from the end of an optical fibre, a fibre bundle or a liquid light guide. A
+  light guide is not a point: it is a disc of light, the <b>core</b>, and every point of the core
+  sends light out in a cone set by the guide&rsquo;s numerical aperture (NA). Give a design a
+  <b>light guide</b> and lenses image the core as a disc, so you can choose lenses and a detector
+  that take the light of the whole core.
+</p>
+
+<figure>
+  <a href="img/light-guide.png" title="Open full size"><img src="img/light-guide.png" alt="The Relay imaging an optical fibre example: two lenses imaging a fibre end, the image of its core in the spot diagram and the light guide controls at the bottom right"></a>
+  <figcaption>
+    The Relay imaging an optical fibre example: a 0.2&nbsp;mm core with NA 0.22 imaged 1:1 by two
+    lenses. The spot diagram shows the image of the core. Bottom right: the light guide&rsquo;s
+    controls.
+  </figcaption>
+</figure>
+
+<p>
+  A guide is a light of its own, like <a href="tour.html#fields">beams or object points</a>. It is
+  not a diverging beam: a beam comes from a single point, and would be imaged as a point.
+</p>
+
+<h2 id="window">In the window</h2>
+
+<p>
+  Choose <b>Fields</b> to show the field panel, and set <b>Light</b> to <b>Light guide (fibre
+  end)</b>. The panel then shows the guide instead of a list of fields:
+</p>
+
+<ul>
+  <li>
+    <b>Core diameter</b> and <b>NA</b>. A new guide has a 0.2&nbsp;mm core and an NA of 0.22. The
+    sliders go to 10&nbsp;mm and 0.8; type a value for a core from 0.001 to 50&nbsp;mm or an NA up
+    to 0.95. The NA must be less than the refractive index of the medium at the source plane (the
+    cone is then NA / n in that medium). A drawing of the fibre&rsquo;s end shows the cone&rsquo;s
+    half-angle.
+  </li>
+
+  <li>
+    <b>Wavelengths</b>, in a list in the place of the fields. <b>λ</b> sets them, as it does for
+    fields: one or several.
+  </li>
+
+  <li>
+    <b>Profile</b>: <i>Gaussian</i> (the default) or <i>Uniform</i>. A Gaussian cone is brightest
+    along the axis and falls off towards the edge of the cone, where the <b>fill</b> factor puts
+    the 1/e<sup>2</sup> radius: 1 is the cone&rsquo;s edge, as for a
+    <a href="tour.html#fields">Gaussian beam</a>. A uniform one is as bright at the edge as on the
+    axis.
+  </li>
+</ul>
+
+<p>
+  Choosing a guide puts the source plane (now labelled <b>light guide</b>) in front of the first
+  lens, switches the scan mirror and <b>Fields fill the stop</b> off, and makes the profile Gaussian.
+  The guide is round and centred on the axis. Its cone is about the axis, as a fibre&rsquo;s face
+  sends it.
+</p>
+
+<p>
+  Choose <b>Beams</b> or <b>Object points</b> again to switch the guide off. The light you had
+  before comes back as it was: its fields, profile, scan mirror and source plane. Choosing the
+  guide again brings back its core and NA.
+</p>
+
+<h2 id="analyses">What the analyses show</h2>
+
+<p>
+  The <b>spot diagram</b> is the <b>image of the whole core</b>: rays from points spread over it, in
+  their places on the image plane. The status bar says <b>core image RMS</b> for its RMS radius,
+  and has no image height or Airy radius, which belong to a single point. While you drag
+  something the spot diagram shows only the core&rsquo;s centre and rim; it fills in when you let
+  go. The <b>Detector</b> tab (see <a href="analyses.html">the analysis plots</a>) shows where the core&rsquo;s light lands
+  and how much of it the detector takes. The side view draws the cone of the core&rsquo;s centre
+  and of its rim above and below the axis.
+</p>
+
+<p>
+  The analyses of <b>one field</b> (MTF, PSF, ray fans, aberrations, field curvature, vignetting
+  and the others that follow a single point) do not apply to an extended source. Their tabs are
+  greyed out and say why, and the <a href="files.html#report">web report</a> leaves them out and
+  says so.
+</p>
+
+<h2 id="delivered">Light delivered</h2>
+
+<p>
+  <a href="analyses.html#light-delivered">Light delivered</a> samples the core evenly by area and
+  the cone of each point by its profile, so it counts the whole guide. The first lens (or
+  everything up to a marked <a href="tour.html#back-aperture">back aperture</a>) is the
+  objective, and two numbers follow:
+</p>
+
+<ul>
+  <li>
+    <b>Light delivered</b>, in the status bar and the report&rsquo;s tile: of the light the
+    objective collects from the guide, the share that reaches the detector (or the image plane, if
+    there is no detector), after glass and coating losses where they are known. Hover over it for
+    where the rest is lost, for example <i>beside the detector</i>.
+  </li>
+
+  <li>
+    <b>Collected</b> (<code>collected_of_all</code> in scripts): of <i>all</i> the light the guide
+    emits, the share the objective collects. A lens too small or too far away for the guide&rsquo;s
+    NA leaves some of the cone uncollected. The status bar does not show it.
+  </li>
+</ul>
+
+<p>
+  The share of all the guide&rsquo;s light that reaches the detector is their product. To choose
+  lenses and a detector, look at the two in turn: Collected tells you whether the first lens takes
+  the whole cone (a lens with a larger diameter or a shorter focal length, or one nearer the
+  fibre, takes more); Light delivered tells you what the rest of the design does with it. When
+  the lenses make an image of the core with magnification M, the image is M times the core across
+  and its cone is M times narrower, so a detector smaller than the image loses the light that falls
+  beside it.
+</p>
+
+<h2 id="scripts">Scripts and agents</h2>
+
+<p>
+  <code>set_light_guide(diameter_mm=&hellip;, numerical_aperture=&hellip;)</code> puts a guide on
+  the bench or changes the one there; what you leave out keeps its value (a new guide is 0.2&nbsp;mm
+  with NA 0.22). <code>set_light_guide(enabled=False)</code> switches it off and puts back the light it
+  replaced. <code>light_guide</code> gives its settings, or <code>None</code>. The fields are then the
+  guide&rsquo;s own points, at the core&rsquo;s centre and rim at each wavelength: you cannot set
+  their heights or NA, or add or remove them (<code>set_field_wavelengths</code> adds wavelengths).
+  <code>set_beam_profile</code> sets the profile as for beams. A diameter outside 0.001 to 50&nbsp;mm,
+  or an NA that is not less than the index at the source plane, raises a
+  <code>ValueError</code> and changes nothing.
+</p>
+
+<p>
+  An example: a 5&nbsp;mm core with NA 0.59 imaged 1:1 on a 4&nbsp;mm detector by two Thorlabs
+  ACL5040U aspheric condensers, the first turned round so that its flat side faces the fibre.
+  <code>put_source_on_focus()</code> places the fibre end at the first lens&rsquo;s front focal point,
+  so that the light between the lenses is collimated.
+</p>
+
+<pre class="python"><code>from raycrafter import Bench
+
+bench = Bench(empty=True)
+bench.add_lens("ACL5040U")
+bench.add_lens("ACL5040U")
+bench.flip_lens(0)
+bench.set_light_guide(diameter_mm=5.0, numerical_aperture=0.59)
+bench.put_source_on_focus()
+bench.set_detector(shape="round", diameter_mm=4.0)
+bench.autofocus("spot")
+
+result = bench.light_delivered()
+print(f"Collected {result.collected_of_all:.3f}")
+print(f"Light delivered {result.delivered:.3f} (without glass losses {result.geometric:.3f})")
+
+bench.set_beam_profile("uniform")
+print(f"Uniform: {bench.light_delivered().delivered:.3f}")</code></pre>
+
+<pre><code>Collected 1.000
+Light delivered 0.583 (without glass losses 0.637)
+Uniform: 0.585</code></pre>
+
+<p>
+  Both lenses take the whole cone, so Collected is 1. The image of the core is 5&nbsp;mm across,
+  so the 4&nbsp;mm detector takes (4/5)<sup>2</sup> = 0.64 of the light, as the 0.637 says; the
+  rest of the shortfall of Light delivered is the lenses&rsquo; glass. The sampling&rsquo;s standard
+  error is about 0.003. (The numbers are those of RayCrafter&rsquo;s development version, which has
+  the light guide.)
+</p>
+
+<p>
+  <a href="agents.html">AI agents</a> use the <code>set_light_guide</code> tool, with the same
+  arguments and <code>enabled</code> false to switch it off. The design it returns has a
+  <code>light_guide</code> entry with the core diameter and NA. <code>get_light_delivered</code> gives
+  the numbers above. Project files keep the light guide.
+</p>
+
+<h2 id="simplifications">What it simplifies</h2>
+
+<ul>
+  <li>
+    The drawn rays and the image analyses (the spot diagram, the detector&rsquo;s light) spread each
+    point&rsquo;s light evenly across the plane of the first lens&rsquo;s pupil, as they do for any
+    object point. Light delivered instead takes the light as even in radiance within the NA. The two
+    differ by a factor cos<sup>4</sup>&theta;, which is 2% at the cone&rsquo;s edge for NA 0.22 and
+    15% for NA 0.39, and more for a wide liquid light guide.
+  </li>
+
+  <li>The guide is round, and centred on the axis.</li>
+</ul>
+
+<h2 id="checked">Checking it</h2>
+
+<p>
+  RayCrafter&rsquo;s throughput for a light guide is being checked against Zemax OpticStudio on the
+  <a href="https://raycrafter-optical-design.github.io/evaluation/">comparison with Zemax</a>
+  site. It has not been checked yet: until that is done, treat the numbers as unverified.
+</p>
+<!-- TODO: link the Light guide throughput section once Zemax has run -->
+
+<p>
+  The light guide is in the development version of RayCrafter and not yet in a release.
+</p>
+</main>
+</div>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>
