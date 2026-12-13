@@ -241,6 +241,20 @@ def scan_system_pictures(app: QApplication, output_dir: Path) -> None:
     save(window, output_dir, "scan-system")
 
 
+def light_guide_pictures(app: QApplication, output_dir: Path) -> None:
+    """The "Relay imaging an optical fibre" example, with its field panel and the image of the
+    core in the spot diagram."""
+    window = new_window(app)
+    window.model.new_design_from_example("Relay imaging an optical fibre")
+    window.tools.choose_tool(Tool.ADD_FIELD)
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "light-guide")
+    save(window.field_editor, output_dir, "light-guide-panel")
+    window.tools.choose_tool(Tool.MOVE)
+
+
 def teaching_pictures(app: QApplication, output_dir: Path) -> None:
     """The teaching overlays on two paraxial lenses with a stop between them."""
     window = new_window(app)
@@ -407,6 +421,7 @@ PICTURES = {
     "microscope": microscope_pictures,
     "analysis-tabs": analysis_tab_pictures,
     "scan-system": scan_system_pictures,
+    "light-guide": light_guide_pictures,
     "teaching": teaching_pictures,
     "vignetting": vignetting_pictures,
     "focus-notice": focus_notice_pictures,
