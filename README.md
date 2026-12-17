@@ -1,6 +1,6 @@
 # RayCrafter docs
 
-[Documentation site](https://raycrafter-optical-design.github.io/raycrafter-docs/) for [RayCrafter](https://github.com/raycrafter-optical-design/raycrafter),
+[Documentation site](https://raycrafter.org/) for [RayCrafter](https://github.com/raycrafter-optical-design/raycrafter),
 served with GitHub Pages at raycrafter.org. Plain HTML: no build step.
 
 - `index.html`: the home page. The other pages fall in five sections, each with a tile on the home
