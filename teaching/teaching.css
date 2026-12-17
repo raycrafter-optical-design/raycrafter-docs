@@ -1,0 +1,247 @@
+/* Layout and drawing styles for the interactive teaching pages. Loaded after ../style.css, whose
+   palette variables (from raycrafter/palette.py) colour everything here. */
+
+/* ---- Page layout: wider than the docs pages, with no contents list. ---- */
+body.teaching header { max-width: 1440px; }
+body.teaching header p a { color: var(--text-secondary); }
+.teaching-page { max-width: 1440px; margin: 0 auto; padding: 0 16px; }
+.teaching-page h1 { font-size: 32px; font-weight: 600; line-height: 1.2; margin: 4px 0 6px; }
+
+/* ---- Stage bar: numbered medallions joined by a rule, as on the docs' step lists. ---- */
+.stage-bar { display: flex; align-items: center; gap: 8px; background: var(--bar); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 8px; position: sticky; top: 0; z-index: 5; }
+.stage-bar ol { display: flex; flex: 1; gap: 4px; list-style: none; margin: 0; padding: 0; overflow-x: auto;
+  scrollbar-width: thin; }
+.stage-bar li { flex: 1 1 0; min-width: max-content; }
+.stage-bar button { font: inherit; color: var(--text); cursor: pointer; background: none; border: 1px solid transparent;
+  border-radius: 8px; padding: 4px 8px; display: flex; align-items: center; gap: 7px; width: 100%; font-size: 16px; }
+.stage-bar button:hover:not(:disabled) { background: var(--panel); }
+.stage-bar button.here { background: var(--panel); border-color: var(--border); font-weight: 600; }
+.stage-bar .num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--medallion); border: 1px solid var(--medallion-ring); font-size: 14px; font-weight: 600;
+  box-shadow: inset 0 0 0 2px var(--medallion), inset 0 0 0 3px rgba(154, 127, 85, 0.43); }
+.stage-bar .here .num { background: var(--medallion-chosen); }
+.stage-bar .done .num { color: var(--text-secondary); }
+.stage-bar .step { flex: none; width: 34px; height: 34px; justify-content: center; padding: 0; font-size: 22px;
+  border-color: var(--border); background: var(--paper); }
+.stage-bar .step:disabled { opacity: 0.4; cursor: default; }
+.stage-caption { margin: 8px 2px 10px; min-height: 1.6em; }
+
+/* ---- Workspace: bench on the left, plots on the right; stacked on narrow screens. ---- */
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 14px; align-items: start; }
+.bench-panel, .plots-panel { background: var(--paper); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: var(--shadow); padding: 8px; }
+.plots-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.plots-panel > div { min-width: 0; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 15.5px; }
+.toolbar button, .figure-buttons button { font: inherit; font-size: 15px; cursor: pointer; color: var(--accent-dark);
+  background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; }
+.toolbar button:hover, .figure-buttons button:hover { background: var(--accent-tint); }
+.figure-buttons button.on { background: var(--medallion-chosen); color: var(--text); }
+.toolbar .sep { width: 1px; align-self: stretch; background: var(--border); margin: 0 4px; }
+.toolbar-label { color: var(--text-secondary); }
+.toolbar label[hidden] { display: none; }
+.toolbar label { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); }
+.toolbar input[type=range] { width: 120px; accent-color: var(--accent); }
+.toolbar output { font-variant-numeric: tabular-nums; color: var(--text); min-width: 3.2em; }
+.toolbar .by-height { color: var(--text); }
+.toolbar input[type=checkbox] { accent-color: var(--accent); }
+.bench-box { height: clamp(280px, 44vh, 440px); border: 1px solid var(--canvas-border); border-radius: 6px;
+  background: var(--paper); overflow: hidden; touch-action: none; }
+.readouts { margin: 6px 2px 0; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+@media (max-width: 1100px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .plots-panel { grid-template-columns: 1fr; }
+  .stage-bar .text { display: none; }
+  .stage-bar .here .text { display: inline; }
+  .teaching-page h1 { font-size: 26px; }
+}
+
+/* ---- The text below. ---- */
+.stage-notes { max-width: 980px; margin: 14px auto 0; }
+.stage-notes h3:first-child { margin-top: 0; }
+main.stage-text { max-width: 980px; margin: 22px auto 0; }
+main.stage-text section > h2:first-child { margin-top: 10px; }
+.try { background: var(--accent-tint); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 10px 14px; margin: 18px 0; }
+.try ul { margin: 2px 0 0; }
+.diagram-box { margin: 18px 0 22px; background: var(--paper); border: 1px solid var(--canvas-border); border-radius: 8px;
+  padding: 8px 10px 10px; box-shadow: var(--shadow); }
+.diagram-box svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.diagram-box.large svg { max-width: 100%; }
+/* A figure floated to the right, with the text that follows wrapping beside it (no vertical gap). */
+.diagram-box.beside { float: right; width: 352px; max-width: 100%; margin: 4px 0 12px 24px; }
+@media (max-width: 760px) { .diagram-box.beside { float: none; width: auto; margin: 18px 0 22px; } }
+.figure-readout { font-size: 15.5px; margin: 4px 0 0; text-align: center; font-variant-numeric: tabular-nums; }
+.figure-buttons { display: flex; gap: 6px; justify-content: center; margin: 6px 0 0; }
+table.series { width: auto; margin: 10px 0 16px; }
+var { font-style: italic; }
+.c-chief { color: var(--chief-ray); }
+.c-marginal { color: var(--marginal-ray); }
+section[hidden] { display: none; }
+
+/* ---- Drawing: shared by plots, diagrams and the bench. ---- */
+svg.figure, svg.bench { font-family: var(--serif); font-size: 13px; fill: var(--text); }
+svg.figure { display: block; width: 100%; height: auto; overflow: hidden; }
+svg.bench { display: block; width: 100%; height: 100%; cursor: grab; }
+svg.bench.panning { cursor: grabbing; }
+svg line, svg polyline, svg polygon, svg rect, svg circle { stroke-linejoin: round; stroke-linecap: round; }
+
+/* Plots */
+.plot .frame { fill: none; stroke: var(--canvas-border); }
+.plot .grid { stroke: var(--side-grid); }
+.plot .zero { stroke: var(--faint); }
+.plot .tick { font-size: 11.5px; fill: var(--text-secondary); }
+.plot .title { font-size: 14px; font-weight: 600; }
+.plot .label { font-size: 12.5px; fill: var(--text-secondary); }
+.plot .note { font-size: 12px; fill: var(--text-secondary); }
+.plot .readout { font-size: 12px; fill: var(--accent-dark); font-variant-numeric: tabular-nums; }
+.plot .hover-dot { fill: none; stroke: var(--accent-dark); stroke-width: 1.5; pointer-events: none; }
+.plot .ghost circle { fill: var(--text-muted); opacity: 0.5; }
+.plot polyline.ghost, .plot .ghost polyline { stroke: var(--text-muted) !important; opacity: 0.6; stroke-width: 2.5 !important; }
+.plot .spot circle { fill: var(--ray); }
+.plot .spot.edge circle { fill: var(--marginal-ray); }
+.plot .ghost.spot circle { fill: var(--text-muted); }
+.plot polyline.fan { stroke: var(--tangential); stroke-width: 2; fill: none; }
+.plot .fan.edge circle, .plot .mark.fan { fill: var(--marginal-ray); stroke: none; }
+.plot polyline.lsa { stroke: var(--evaluation-plane); stroke-width: 2; fill: none; }
+.plot .lsa.edge circle, .plot .mark.lsa { fill: var(--marginal-ray); stroke: none; }
+.plot .bar { stroke: none; }
+.plot .bar.negative { fill: var(--marginal-ray); }
+.plot .bar.positive { fill: var(--key-plane); }
+.plot .bar.off { opacity: 0.18; }
+/* Orders of an aberration, in a StackedBars. */
+.plot .bar.order-3 { fill: var(--marginal-ray); }
+.plot .bar.order-5 { fill: var(--key-plane); }
+.plot .bar.order-higher { fill: var(--image); }
+.plot .key-label { font-size: 12.5px; fill: var(--text-secondary); }
+.plot .row-label { font-size: 13px; }
+.plot .row-label.off, .plot .value.off { fill: var(--text-muted); text-decoration: line-through; }
+.plot .value { font-size: 12px; font-variant-numeric: tabular-nums; stroke: var(--paper); stroke-width: 3;
+  paint-order: stroke; }
+.plot polyline.curve { fill: none; stroke-width: 2; }
+.plot polyline.curve.exact { stroke: var(--text); }
+.plot polyline.curve.paraxial-law { stroke: var(--key-plane); stroke-dasharray: 6 4; }
+.plot polyline.curve.reference { stroke: var(--text-muted); stroke-dasharray: 3 3; stroke-width: 1.3; }
+.plot .curve-label { font-size: 13px; font-style: italic; }
+.plot .curve-label.paraxial-law { fill: var(--key-plane); }
+.plot .curve-label.fan { fill: var(--tangential); }
+.plot .curve-label.lsa { fill: var(--evaluation-plane); }
+.plot .curve-label.reference { fill: var(--text-muted); }
+.plot .gap { stroke: var(--chief-ray); stroke-width: 3; }
+.plot .gap-label { font-size: 12.5px; fill: var(--chief-ray); }
+.plot .marker { stroke: var(--accent); stroke-dasharray: 2 3; }
+.plot .mark { stroke: var(--paper); stroke-width: 1; fill: var(--text); }
+.plot .mark.edge { fill: var(--marginal-ray); }
+.plot .mark-label { font-size: 12px; fill: var(--marginal-ray); }
+
+/* Draggable handles */
+.handle, .image-plane .knob { fill: var(--medallion); stroke: var(--accent-dark); stroke-width: 2; cursor: grab; }
+.handle:hover, .handle.dragging, .image-plane .knob:hover { fill: var(--medallion-chosen); }
+.handle:focus-visible, .image-plane .knob:focus-visible { outline: none; stroke: var(--accent); stroke-width: 3.5; }
+
+/* Diagrams */
+.diagram .axis, svg.bench .axis line { stroke: var(--axis-line); stroke-dasharray: 8 3 1.5 3; }
+.diagram .glass, svg.bench .glass { fill: var(--lens); fill-opacity: 0.16; stroke: var(--lens); stroke-width: 1.6; }
+.diagram .surface { stroke: var(--lens); stroke-width: 2.2; fill: none; }
+.diagram line.ray, .diagram polyline.ray, svg.bench polyline.ray { stroke: var(--ray); stroke-width: 1.6; fill: none; }
+.diagram .ray.marginal, svg.bench polyline.ray.marginal { stroke: var(--marginal-ray); stroke-width: 2; }
+.diagram .ray.faint { opacity: 0.45; stroke-dasharray: 4 3; }
+.diagram .ray .head, .diagram .arrow .head { fill: var(--ray); stroke: none; }
+.diagram .arrow.ray line { stroke: var(--ray); }
+.diagram line.paraxial-law, .diagram polyline.paraxial-law { stroke: var(--key-plane); stroke-dasharray: 6 4; fill: none; }
+.diagram .angle.paraxial-law polyline { stroke: var(--key-plane); }
+.diagram .angle.exact polyline { stroke: var(--text); }
+.diagram text.paraxial-law, .diagram tspan.paraxial-law, .diagram .angle.paraxial-law text { fill: var(--key-plane);
+  stroke: none; }
+.diagram .normal { stroke: var(--text-muted); stroke-dasharray: 5 4; }
+.diagram .normal.exact { stroke: var(--text); stroke-dasharray: none; }
+.diagram .normal.paraxial-law { stroke: var(--key-plane); }
+.diagram .faint-line { stroke: var(--faint); stroke-dasharray: 3 3; }
+.diagram .thin-lens { stroke: var(--lens); stroke-width: 6; }
+.diagram .thin-lens-head { fill: var(--lens); }
+.diagram .vertex-plane, svg.bench .vertex-plane line { stroke: var(--lens); stroke-dasharray: 4 3; }
+.diagram .principal-plane { stroke: var(--cardinal); stroke-width: 1.5; stroke-dasharray: 6 3; }
+.diagram .triangle { fill: var(--accent-tint); fill-opacity: 0.7; stroke: var(--accent-dark); stroke-width: 1.2; }
+.diagram .dimension line, .diagram .dimension polyline { stroke: var(--text-secondary); stroke-width: 1; }
+.diagram .dimension text { font-style: italic; font-size: 14px; }
+.diagram .angle polyline { stroke: var(--text-secondary); stroke-width: 1.3; }
+.diagram .angle text { font-style: italic; font-size: 14px; }
+.diagram .right-angle { stroke: var(--text); stroke-width: 1.6; }
+.diagram .dimension.big-label text { font-size: 17px; }
+.diagram .centre, .diagram .focus { fill: var(--key-plane); }
+.diagram .crossing { fill: var(--marginal-ray); }
+.diagram .key { font-style: italic; font-size: 15px; }
+.diagram .small { font-size: 12.5px; fill: var(--text-secondary); }
+.diagram .notes { font-size: 13.5px; }
+.diagram .value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.diagram .arc-length { stroke: var(--key-plane); stroke-width: 4; opacity: 0.7; }
+.diagram .point.exact { fill: var(--text); }
+.diagram .point.paraxial-law { fill: var(--key-plane); stroke: none; }
+.diagram .extension { stroke: var(--text-muted); stroke-dasharray: 3 3; }
+.diagram .bend { fill: var(--cardinal); }
+.diagram .bend-curve { stroke: var(--cardinal); stroke-width: 1.2; fill: none; }
+.diagram .ray.dim { opacity: 0.55; stroke-width: 1.2; }
+.diagram .halo { stroke: var(--paper); stroke-width: 3; paint-order: stroke; }
+.diagram line.image-plane { stroke: var(--image); stroke-width: 2.5; }
+.diagram text.image-plane { fill: var(--image); }
+.diagram .panel { fill: none; stroke: var(--canvas-border); }
+.diagram .zero { stroke: var(--faint); }
+.diagram .grid { stroke: var(--side-grid); }
+.diagram .tick { font-size: 12px; fill: var(--text-secondary); }
+.diagram .title { font-size: 14px; font-weight: 600; }
+.diagram .guide { stroke: var(--faint); stroke-dasharray: 3 3; }
+.diagram .guide.chosen { stroke: var(--stop); stroke-dasharray: 5 3; stroke-width: 1.5; }
+.diagram polyline.ray.chosen { stroke: var(--stop); stroke-width: 2.4; }
+.diagram .spot-dot { fill: var(--ray); }
+.diagram .row-dot { fill: var(--tangential); }
+.diagram .chosen-dot { fill: var(--stop); stroke: var(--paper); stroke-width: 1; }
+.diagram .fan-line { stroke: var(--tangential); stroke-width: 2; }
+.diagram tspan.chosen { fill: var(--stop); }
+
+.diagram .crossing-dot { fill: var(--evaluation-plane); }
+.diagram .lsa-line { stroke: var(--evaluation-plane); stroke-width: 2; }
+.diagram .key-plane { stroke: var(--key-plane); stroke-width: 1.5; }
+.diagram text.key-plane { fill: var(--key-plane); stroke: none; }
+.diagram text.key-plane.halo { stroke: var(--paper); stroke-width: 3; }
+.diagram .step-mark circle { fill: var(--medallion); stroke: var(--medallion-ring); stroke-width: 1.3; }
+.diagram .step-mark text { font-size: 15px; font-weight: 600; }
+.diagram .magnifier { fill: none; stroke: var(--accent); stroke-width: 1.3; }
+.diagram .magnifier-line { stroke: var(--accent); stroke-dasharray: 3 3; }
+
+/* Bench */
+svg.bench .grid line { stroke: var(--side-grid); }
+svg.bench .thin-lens line { stroke: var(--lens); stroke-width: 3; }
+svg.bench .thin-lens polygon { fill: var(--lens); }
+svg.bench polyline.ray.chief { stroke: var(--chief-ray); stroke-width: 2.2; }
+svg.bench .rays.ghost .ray { stroke: var(--text-muted); opacity: 0.55; stroke-width: 1.4; }
+svg.bench .ray-labels text { font-size: 13px; font-style: italic; stroke: var(--paper); stroke-width: 3;
+  paint-order: stroke; }
+svg.bench .ray-labels .marginal { fill: var(--marginal-ray); }
+svg.bench .ray-labels .chief { fill: var(--chief-ray); }
+svg.bench .key-plane line { stroke: var(--key-plane); stroke-width: 2; }
+svg.bench .key-plane text { fill: var(--key-plane); font-size: 12.5px; }
+svg.bench .vertex-plane text { fill: var(--lens); font-size: 12.5px; }
+svg.bench .stop line { stroke: var(--stop); stroke-width: 3; }
+svg.bench .stop text { fill: var(--stop); font-size: 12.5px; }
+svg.bench .scale-bar polyline { stroke: var(--text-secondary); }
+svg.bench .scale-bar text { font-size: 12px; fill: var(--text-secondary); }
+svg.bench .image-plane line { stroke: var(--image); stroke-width: 2; }
+svg.bench .image-plane line.hit { stroke: transparent; stroke-width: 16; cursor: ew-resize; }
+svg.bench .image-plane .knob { stroke: var(--image); cursor: ew-resize; }
+svg.bench .image-plane text { fill: var(--image); font-size: 12.5px; }
+
+/* Rays and their points coloured by height in the stop, from the axis (0) to the edge (5). Chosen to
+   be as different as possible, also to colour-blind readers; not in raycrafter/palette.py. */
+.height-0 { --height: var(--text); }
+.height-1 { --height: #e0301e; }
+.height-2 { --height: #d99000; }
+.height-3 { --height: #0a8f5b; }
+.height-4 { --height: #2a7de1; }
+.height-5 { --height: #8a1fb0; }
+svg.bench polyline.ray.by-height { stroke: var(--height); stroke-width: 2; }
+svg.bench .ray-labels .by-height { fill: var(--height); }
+.plot .by-height circle { fill: var(--height); }
+.plot .spot.dim circle { fill: var(--text-muted); opacity: 0.4; }
