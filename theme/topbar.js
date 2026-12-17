@@ -12,7 +12,7 @@
   var SECTIONS = [
     ["about", "About", "about.html"],
     ["install", "Install", "install.html"],
-    ["guide", "User guide", "tour.html"],
+    ["guide", "User guide", "guide.html"],
     ["teaching", "Teaching", "teaching.html"],
     ["validation", "Validation", "validation.html"]
   ];
