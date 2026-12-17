@@ -14,8 +14,20 @@ Instructions for agents (and people) building pages in `teaching/`, such as
   that helps. Use the existing diagram helpers before writing new ones.
 - Plots keep one scale across a page's stages, so sizes can be compared. Rescale only when the
   user changes something that should change the scale (the aperture, say).
-- Prose: plain, short, British English. Each stage: a few short paragraphs, its diagrams, and a
-  "Try:" box with one or two things to do.
+- Standard optics terms: the ray through the edge of the stop is the **marginal ray**, never the "edge
+  ray".
+- Prose: plain, short, British English. Each stage: a few short paragraphs and its diagrams, and a
+  "Try:" box with a few things to do.
+- **A "Try:" box goes immediately after the thing it tells the reader to use**, with nothing in
+  between. If it uses the bench, its toolbar or the plots beside it, it is the first thing under the
+  workspace, above any explanation, however long that explanation is. If it uses a diagram further
+  down, it goes straight after that diagram. If it uses both, split it. When you add or move text,
+  check that no box has been pushed away from its graph.
+- **Avoid stacking things vertically.** Prefer a diagram and the text it explains to sit side by
+  side, so the reader sees both on one screen without scrolling. A compact plot can float right
+  (`.diagram-box.beside`), with the prose wrapping beside and below it. Never shrink a figure or
+  plot to make it fit: its text must stay as large and readable as before. A detailed labelled
+  diagram stays full width.
 - Preview with `python3 -m http.server` in the docs folder (ES modules do not load from
   `file://`), then open `http://localhost:8000/teaching/<page>.html`.
 
@@ -24,7 +36,9 @@ Instructions for agents (and people) building pages in `teaching/`, such as
 Copy `spherical-aberration.html` for the skeleton: header, `#stages` (the StageBar), a caption,
 the workspace (bench panel with its toolbar on the left, a 2 x 2 grid of plots on the right), then
 `<main class="stage-text">` with one `<section data-stage="N">` per stage (only the current one is
-shown) and a `<section class="always">` for what applies to all. The workspace stacks under
+shown) and a `<section class="always">` for what applies to all. Between the workspace and
+`<main>`, `.stage-notes` holds one `<div data-stage="N">` per stage: the
+"Try:" box for the bench and plots first, then how to read any new plot. A stage shows only the plots and text that apply to it. The workspace stacks under
 1100 px wide; the plots go to one column under 560 px.
 
 The page is not in the docs' contents list layout (it is too wide for it); add a link to it in
@@ -34,15 +48,15 @@ The page is not in the docs' contents list layout (it is too wide for it); add a
 
 | File | What |
 |---|---|
-| `optics.js` | Pure functions, no DOM. Meridional ray trace with switchable approximations, plus spot, fan, longitudinal and best-focus helpers. |
+| `optics.js` | Pure functions, no DOM. Meridional ray trace with switchable approximations, plus spot, fan, longitudinal (and its split by order) and best-focus helpers. |
 | `scale.js` | Pure: `LinearScale`, `niceCeil`, `niceTicks`, `formatTick`, `formatNumber` (real minus signs). |
 | `svg.js` | `svg(tag, attrs, parent)`, `clear`, `pointsAttr`, `eventToViewBox`, `onDrag`. |
 | `figure.js` | `Figure` (an SVG in data coordinates: line, polyline, polygon, curve, dot, rect, text, `handle`) and `Diagram` (equal aspect; arrow, dimension, angleArc, rightAngle). |
 | `plot.js` | `Plot extends Figure`: axes, ticks, title, ghost layer, hover readout. Subclass and implement `draw(data)`; call `update(data)`. |
-| `plots.js` | `SpotDiagram`, `RayFan`, `LongitudinalAberration` (each `setRange(...)` then `update(...)`), `Waterfall` (contributions adding to a total) and `FunctionPlot` (curves with a draggable marker, for "exact against shortcut" diagrams). |
+| `plots.js` | `SpotDiagram`, `RayFan`, `LongitudinalAberration` (each `setRange(...)` then `update(...)`), `ContributionBars` (signed bars from zero), `StackedBars` (bars made of coloured parts, with a key) and `FunctionPlot` (curves with a draggable marker, for "exact against shortcut" diagrams). |
 | `bench.js` | `Bench`: side view with lens, rays, stop, planes, draggable image plane; pan, wheel/pinch zoom, `fit()`, `zoomTo()`. |
 | `stages.js` | `StageBar`: numbered buttons, previous/next, arrow keys, `#stage=N` in the address. |
-| `diagrams.js` | Ready-made explanatory diagrams: `thinLensDiagram`, `refractionDiagram`, `sagDiagram`, `tiltDiagram`, `slopeDiagram`, `bendingDiagram`. Each returns `{ diagram, set(...) }` so two can be linked. |
+| `diagrams.js` | Ready-made explanatory diagrams: `thinLensDiagram`, `refractionDiagram`, `sagDiagram`, `tiltDiagram`, `slopeDiagram`, `bendingDiagram`, `rayFanDiagram` (how a spot diagram and a ray fan are made), `longitudinalDiagram` (how the longitudinal plot is made), `fourTermsDiagram` (where the sag, tilt, sine and tan terms arise along a ray). Each returns `{ diagram, set(...) }` so two can be linked. |
 
 ### optics.js in brief
 
@@ -63,6 +77,8 @@ The page is not in the docs' contents list layout (it is too wide for it); add a
   "the shortcut"), `exact` (ink), `glass`, `surface`, `normal`, `triangle`, `dimension`, `angle`,
   `key`, `small`, `value`. Reuse them so every page reads the same way: solid ink or blue is the
   exact thing, dashed orange is the paraxial shortcut.
+- `by-height height-0` to `height-5` colour a ray, or a group of dots, by its distance from the axis in
+  the stop. `SpotDiagram` and `RayFan` take such dots as `groups`.
 - `Figure.handle()` puts the handle in a layer that `clear()` leaves alone, so redraw freely
   while dragging. Handles also move with the arrow keys.
 - Text that should stand out of a line drawing (ray labels) uses `paint-order: stroke` with a

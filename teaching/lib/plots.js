@@ -11,9 +11,52 @@ import { svg } from "./svg.js";
 import { formatNumber } from "./scale.js";
 
 /**
+ * Rows of bars from zero, each made of parts laid end to end, with a key to the parts' colours
+ * along the top and one piece of text at each bar's end.
+ * update({ rows, key }): rows [{ label, parts: [{ value, cls }], note }], first row at the top;
+ * key [{ label, cls }]. The parts of a row should share a sign. Set the scale with x and y in the
+ * options: y is [-0.5, rows - 0.5].
+ */
+export class StackedBars extends Plot {
+  constructor(container, options = {}) {
+    super(container, { yLabel: "", yTicks: 0, margin: { top: 56, right: 14, bottom: 42, left: 54 }, ...options });
+    // The title goes a line higher than Plot puts it, to leave room for the key under it.
+    this.heading = this.title;
+    this.title = "";
+  }
+
+  draw({ rows, key = [] }) {
+    rows.forEach((row, k) => {
+      const y = rows.length - 1 - k;
+      let end = 0;
+      for (const part of row.parts) {
+        this.rect(end, y - 0.3, end + part.value, y + 0.3, `bar ${part.cls}`, this.plotArea);
+        end += part.value;
+      }
+      this.text(this.x.domain[0], y, row.label, { anchor: "end", dx: -6, baseline: "middle", cls: "row-label" });
+      if (row.note) {
+        this.text(end, y, row.note, { anchor: end < 0 ? "end" : "start", dx: end < 0 ? -5 : 5, baseline: "middle", cls: "value" });
+      }
+    });
+    // The key: a swatch and a label for each part, in a row under the title.
+    const g = this.group("key");
+    svg("text", { x: this.margin.left, y: this.margin.top - 36, class: "title", text: this.heading }, g);
+    let x = this.margin.left;
+    const yKey = this.margin.top - 16;
+    for (const item of key) {
+      svg("rect", { x, y: yKey - 6, width: 12, height: 12, class: `bar ${item.cls}` }, g);
+      svg("text", { x: x + 17, y: yKey, "dominant-baseline": "middle", class: "key-label", text: item.label }, g);
+      x += 17 + item.label.length * 7 + 18; // about the label's width, and a gap
+    }
+  }
+}
+
+/**
  * Spot diagram: where rays from across the pupil land on the image plane, seen face on.
  * update({ points, edge, ghost, note }): points [[x, y], ...]; edge, the rays from the rim of the
  * pupil (drawn in the marginal-ray colour); ghost, an earlier spot in grey; note, text under the title.
+ * With groups [{ points, cls }], those points are picked out, each group in its own class, and the
+ * rest are drawn faint.
  */
 export class SpotDiagram extends Plot {
   constructor(container, options = {}) {
@@ -27,10 +70,16 @@ export class SpotDiagram extends Plot {
     this.update();
   }
 
-  draw({ points, edge = [], ghost = null, note = "" }) {
+  draw({ points, edge = [], ghost = null, note = "", groups = null }) {
     if (ghost) this.dots(ghost, "spot", { ghost: true, r: 1.5 });
-    this.dots(points, "spot");
-    this.dots(edge, "spot edge", { r: 2.2 });
+    if (groups) {
+      this.dots([...points, ...edge], "spot dim", { r: 1.2 });
+      // The smallest group on top, so that where two rings coincide both show.
+      for (const g of [...groups].sort((p, q) => q.points.length - p.points.length)) this.dots(g.points, g.cls, { r: 2.4 });
+    } else {
+      this.dots(points, "spot");
+      this.dots(edge, "spot edge", { r: 2.2 });
+    }
     this.hoverable([...points, ...edge], (x, y) => `r = ${formatNumber(Math.hypot(x, y), 1)} µm`);
     if (note) this.text(this.x.domain[0], this.y.domain[1], note, { dx: 6, dy: 14, cls: "note", parent: this.plotArea });
   }
@@ -38,11 +87,12 @@ export class SpotDiagram extends Plot {
 
 /**
  * Ray fan: each ray's height on the image plane against its height in the pupil (-1 to 1).
- * update({ fan, ghost }): fan [[pupil, error], ...].
+ * update({ fan, ghost, groups }): fan [[pupil, error], ...]; groups [{ points, cls }], points to mark
+ * on the line, each group in its own class.
  */
 export class RayFan extends Plot {
   constructor(container, options = {}) {
-    super(container, { title: "Ray fan", xLabel: "height in the pupil", yLabel: "height on image plane (µm)",
+    super(container, { title: "Ray fan", xLabel: "height in the stop (±1: its edges)", yLabel: "height on image plane (µm)",
       ...options });
   }
 
@@ -52,12 +102,13 @@ export class RayFan extends Plot {
     this.update();
   }
 
-  draw({ fan, ghost = null }) {
+  draw({ fan, ghost = null, groups = [] }) {
     if (ghost) this.series(ghost, "fan", { ghost: true });
     this.series(fan, "fan");
     const ends = [fan[0], fan.at(-1)];
     this.dots(ends, "fan edge", { r: 3 });
-    this.hoverable(fan, (p, e) => `pupil ${formatNumber(p, 2)}: ${formatNumber(e, 1)} µm`);
+    for (const g of groups) this.dots(g.points, g.cls, { r: 4 });
+    this.hoverable(fan, (p, e) => `stop ${formatNumber(p, 2)}: lands at ${formatNumber(e, 1)} µm`);
   }
 }
 
@@ -69,7 +120,7 @@ export class RayFan extends Plot {
 export class LongitudinalAberration extends Plot {
   constructor(container, options = {}) {
     super(container, { title: "Longitudinal aberration", xLabel: "crossing − paraxial focus (mm)",
-      yLabel: "height in the pupil", ...options });
+      yLabel: "height in the stop", ...options });
   }
 
   /** Show focus shifts from x0 to x1 (mm). */
@@ -82,61 +133,37 @@ export class LongitudinalAberration extends Plot {
     if (ghost) this.series(ghost, "lsa", { ghost: true });
     this.series(curve, "lsa");
     this.dots([curve.at(-1)], "lsa edge", { r: 3 });
-    this.hoverable(curve, (dz, p) => `pupil ${formatNumber(p, 2)}: ${formatNumber(dz, 3)} mm`);
+    this.hoverable(curve, (dz, p) => `stop ${formatNumber(p, 2)}: ${formatNumber(dz, 3)} mm`);
   }
 }
 
 /**
- * A waterfall of contributions that add up to a total, one row per term, each bar running from
- * the sum so far to the sum after it. Rows that are "off" are drawn faint. A vertical line marks
- * `current`, with its label.
- * update({ rows: [{ label, value, on }], total: { label }, current: { value, label } })
+ * Signed contributions to a total, one row per term, each bar running from zero.
+ * Rows that are "off" are drawn faint.
+ * update({ rows: [{ label, value, on }] })
  */
-export class Waterfall extends Plot {
+export class ContributionBars extends Plot {
   constructor(container, options = {}) {
-    super(container, { title: "Contributions", xLabel: "edge-ray focus error (mm)", yLabel: "", yTicks: 0,
-      margin: { top: 30, right: 14, bottom: 42, left: 62 }, ...options });
+    super(container, { title: "Contributions", xLabel: "marginal ray's longitudinal error (mm)", yLabel: "", yTicks: 0,
+      margin: { top: 30, right: 14, bottom: 42, left: 44 }, ...options });
   }
 
   setRange(x0, x1, rowCount) {
-    this.rowCount = rowCount;
     this.setDomain([x0, x1], [-0.5, rowCount - 0.5]);
     this.update();
   }
 
-  draw({ rows, total, current }) {
-    const n = rows.length + 1;
-    const rowY = (k) => n - 1 - k; // first row at the top
-    let sum = 0;
+  draw({ rows }) {
     rows.forEach((row, k) => {
-      const y = rowY(k);
-      const end = sum + row.value;
-      const cls = `bar ${row.value < 0 ? "negative" : "positive"} ${row.on ? "" : "off"}`;
-      this.rect(sum, y - 0.32, end, y + 0.32, cls, this.plotArea);
-      if (k < rows.length) this.line(end, y - 0.32, end, y - 0.68, "connector", this.plotArea);
+      const y = rows.length - 1 - k; // first row at the top
+      const off = row.on ? "" : "off";
+      this.rect(0, y - 0.32, row.value, y + 0.32, `bar ${row.value < 0 ? "negative" : "positive"} ${off}`, this.plotArea);
       this.text(this.x.domain[0], y, row.label, { anchor: "end", dx: -6, baseline: "middle",
-        cls: `row-label ${row.on ? "" : "off"}`, parent: this.root });
-      const [x0, x1] = [Math.min(sum, end), Math.max(sum, end)];
-      const labelX = x1 + (this.x.domain[1] - this.x.domain[0]) * 0.02;
-      const fits = labelX < this.x.domain[1] - (this.x.domain[1] - this.x.domain[0]) * 0.15;
-      this.text(fits ? x1 : x0, y, `${row.value > 0 ? "+" : ""}${formatNumber(row.value, 2)}`,
-        { anchor: fits ? "start" : "end", dx: fits ? 4 : -4, baseline: "middle", cls: `value ${row.on ? "" : "off"}`,
-          parent: this.plotArea });
-      sum = end;
+        cls: `row-label ${off}`, parent: this.root });
+      this.text(row.value, y, `${row.value > 0 ? "+" : ""}${formatNumber(row.value, 2)}`,
+        { anchor: row.value < 0 ? "end" : "start", dx: row.value < 0 ? -4 : 4, baseline: "middle",
+          cls: `value ${off}`, parent: this.plotArea });
     });
-    const y = rowY(rows.length);
-    this.rect(0, y - 0.32, sum, y + 0.32, "bar total", this.plotArea);
-    this.text(this.x.domain[0], y, total.label, { anchor: "end", dx: -6, baseline: "middle", cls: "row-label total",
-      parent: this.root });
-    this.text(sum / 2, y, formatNumber(sum, 2), { anchor: "middle", baseline: "middle", cls: "value inside",
-      parent: this.plotArea });
-    if (current) {
-      this.line(current.value, this.y.domain[0], current.value, this.y.domain[1], "current", this.plotArea);
-      // Inside the top of the plot, on whichever side of the line has room.
-      const right = this.x.map(current.value) < (this.x.range[0] + this.x.range[1]) / 2;
-      svg("text", { x: this.x.map(current.value) + (right ? 5 : -5), y: this.y.range[1] + 12,
-        "text-anchor": right ? "start" : "end", class: "current-label", text: current.label }, this.plotArea);
-    }
   }
 }
 

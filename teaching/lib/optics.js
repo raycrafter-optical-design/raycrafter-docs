@@ -225,6 +225,23 @@ export function longitudinalError(h, lens, approximations = EXACT) {
   return axisCrossing(traceRay(h, lens, approximations)) - paraxialFocus(lens);
 }
 
+/**
+ * `longitudinalError` of the exact ray at height h, split by order: { third, fifth, higher, total }
+ * (mm). The error is a series in even powers of the height, a h^2 + b h^4 + ...: the h^2 term is
+ * third-order spherical aberration, the h^4 term fifth-order, and `higher` is the rest. a and b
+ * are found from two rays near the axis, where the terms after them are too small to matter.
+ */
+export function longitudinalOrders(h, lens) {
+  const f = effectiveFocalLength(1, lens, PARAXIAL);
+  const [h1, h2] = [f / 200, f / 100];
+  const [e1, e2] = [h1, h2].map((k) => longitudinalError(k, lens) / k ** 2); // each a + b k^2
+  const b = (e2 - e1) / (h2 ** 2 - h1 ** 2);
+  const a = e1 - b * h1 ** 2;
+  const total = longitudinalError(h, lens);
+  const [third, fifth] = [a * h ** 2, b * h ** 4];
+  return { third, fifth, higher: total - third - fifth, total };
+}
+
 /** Heights from 0 to the semi-aperture in `count` equal steps (count + 1 values). */
 function heights(semiAperture, count) {
   return Array.from({ length: count + 1 }, (_, k) => (semiAperture * k) / count);

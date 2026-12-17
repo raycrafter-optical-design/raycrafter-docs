@@ -3,12 +3,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   EXACT, PARAXIAL, planoConvex, thinLens, semiApertureForFNumber, traceRay, heightAt, axisCrossing,
-  paraxialFocus, effectiveFocalLength, longitudinalError, longitudinalCurve, rayFan, spotDiagram,
+  paraxialFocus, effectiveFocalLength, longitudinalError, longitudinalOrders, longitudinalCurve, rayFan, spotDiagram,
   rmsRadius, bestFocus, surfaceSag, lensOutline, bendingPoint,
 } from "../lib/optics.js";
 
 // The spherical-aberration page's lens: f = 100 mm, n = 1.5168 (so R = 51.68 mm), 5 mm thick,
-// convex side to the light, at F/4 (edge ray at 12.5 mm).
+// convex side to the light, at F/4 (marginal ray at 12.5 mm).
 const lens = planoConvex({ f: 100, n: 1.5168, thickness: 5 });
 const edge = semiApertureForFNumber(100, 4);
 
@@ -33,7 +33,7 @@ test("lens has R = 51.68 mm and a paraxial focus 100 mm behind its principal pla
   close(paraxialFocus(thinLens(100)), 100, 1e-12, "thin lens focus");
 });
 
-test("each stage's edge-ray error matches the page's table (to 0.01 mm)", () => {
+test("each stage's marginal-ray error matches the page's table (to 0.01 mm)", () => {
   for (const s of STAGES) close(longitudinalError(edge, s.lens, s.approx), s.error, 0.005, s.name);
 });
 
@@ -113,7 +113,7 @@ test("plot helpers: curve, fan, spot and best focus", () => {
   const outer = spot.at(-1);
   close(Math.hypot(outer.x, outer.y), Math.abs(fan[20].ey), 1e-12, "edge of spot = edge of fan");
 
-  // Best focus lies between the edge ray's crossing and the paraxial focus, and beats nearby planes.
+  // Best focus lies between the marginal ray's crossing and the paraxial focus, and beats nearby planes.
   const zBest = bestFocus(lens, EXACT, edge);
   assert.ok(zBest > zFocus + longitudinalError(edge, lens) && zBest < zFocus);
   const rms = (z) => rmsRadius(spotDiagram(lens, EXACT, edge, z));
@@ -130,9 +130,25 @@ test("drawing helpers: sag, outline, thin lens position and the principal plane"
   close(outline[0].z, surfaceSag(c, 18), 1e-12, "outline starts on the curved face");
   close(outline.at(-1).z, 5, 0, "and ends on the flat back");
   close(paraxialFocus(thinLens(100, 1.7)), 101.7, 1e-12, "a thin lens away from z = 0");
-  // Paraxially every ray bends on one plane, t (1 - 1/n) inside this lens; the real edge ray does not.
+  // Paraxially every ray bends on one plane, t (1 - 1/n) inside this lens; the real marginal ray does not.
   for (const h of [1, 6, 12.5]) {
     close(bendingPoint(h, traceRay(h, lens, PARAXIAL)), 5 * (1 - 1 / 1.5168), 1e-9, `principal plane, h = ${h}`);
   }
   assert.ok(bendingPoint(edge, traceRay(edge, lens)) > 2.5);
+});
+
+test("the longitudinal error split by order", () => {
+  // Values the page's text quotes (stage 2, Higher orders).
+  const at = (N) => longitudinalOrders(semiApertureForFNumber(100, N), lens);
+  const f4 = at(4);
+  close(f4.third, -1.699, 1e-3, "third order at F/4");
+  close(f4.fifth, -0.029, 1e-3, "fifth order at F/4");
+  close(f4.third + f4.fifth + f4.higher, longitudinalError(edge, lens), 1e-12, "the parts add up");
+  close(f4.third / f4.total, 0.98, 0.005, "third order is 98% at F/4");
+  const f23 = at(2.3);
+  close(f23.total, -5.44, 0.01, "total at F/2.3");
+  close(f23.fifth / f23.total, 0.05, 0.005, "fifth order is about 5% at F/2.3");
+  // Third order goes as h^2 and fifth as h^4.
+  close(at(8).third * 4, f4.third, 1e-9, "third order quarters at half the height");
+  close(at(8).fifth * 16, f4.fifth, 1e-9, "fifth order drops 16 times");
 });

@@ -11,10 +11,13 @@
 //   tiltDiagram           the lean of a sphere's normal, arcsin(h/R), against h/R
 //   slopeDiagram          a ray's crossing distance, h / tan u, against h / u
 //   bendingDiagram        where each ray of a lens "bends", and the principal plane
+//   rayFanDiagram         how a spot diagram and a ray fan are made from the rays of a side view
+//   longitudinalDiagram   how the longitudinal aberration plot is made from where rays cross the axis
+//   fourTermsDiagram      where along a ray the sag, tilt, sine and tan terms arise
 
-import { Diagram } from "./figure.js";
+import { Diagram, Figure } from "./figure.js";
 import { formatNumber } from "./scale.js";
-import { traceRay, bendingPoint, lensOutline, PARAXIAL } from "./optics.js";
+import { traceRay, axisCrossing, paraxialFocus, bendingPoint, lensOutline, planoConvex, EXACT, PARAXIAL } from "./optics.js";
 
 const deg = (a) => (a * 180) / Math.PI;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -35,29 +38,39 @@ function notes(d, lines, { x = 10, y = 18, cls = "" } = {}) {
   return g;
 }
 
+/** A paraxial lens at z = 0, as the bench draws it: a heavy line with arrowheads pointing out. */
+function thinLens(d, y0, y1) {
+  d.line(0, y0, 0, y1, "thin-lens");
+  const [w, h] = [9 / d.x.k, 13 / Math.abs(d.y.k)]; // pixels, in data units
+  for (const [y, sign] of [[y0, -1], [y1, 1]]) {
+    d.polygon([[0, y + sign * h], [-w, y], [w, y]], "thin-lens-head");
+  }
+}
+
 /**
  * A thin lens of focal length f bends a ray at height h so that its slope becomes -h/f. The ray
  * then drops h over a distance h / (h/f) = f: the same for every h.
- * @param {object} o  { f = 100, hMax = 25, h = 12.5 }
+ * @param {object} o  { f = 100, hMax = 50, h = 35 }
  */
-export function thinLensDiagram(container, { f = 100, hMax = 25, h = 12.5 } = {}) {
-  const d = new Diagram(container, { width: 560, height: 230, x: [-22, f * 1.12], y: [-hMax * 0.45, hMax * 1.12],
+export function thinLensDiagram(container, { f = 100, hMax = 50, h = 35 } = {}) {
+  const d = new Diagram(container, { width: 720, height: 430, x: [-22, f * 1.12], y: [-hMax * 0.3, hMax * 1.16],
     label: "A thin lens bending a ray by h over f" });
   const state = { h };
   const draw = () => {
     d.clear();
     const { h } = state;
     d.line(-22, 0, f * 1.12, 0, "axis");
-    d.line(0, -hMax * 0.4, 0, hMax, "thin-lens");
-    d.text(0, hMax, "lens", { anchor: "middle", dy: -6, cls: "small" });
+    thinLens(d, -hMax * 0.14, hMax * 1.08);
+    d.text(0, hMax * 1.08, "lens", { anchor: "end", dx: -12, dy: -4, cls: "small" });
     // The same construction at half the height, faint, to show the bend halves too.
     d.polyline([[-22, h / 2], [0, h / 2], [f, 0]], "ray faint");
     d.polyline([[-22, h], [0, h], [f, 0]], "ray marginal");
     d.dot(f, 0, 3.5, "focus");
-    d.text(f, 0, "F", { dy: 16, anchor: "middle", cls: "key" });
-    d.dimension(0, 0, 0, h, "h", { offset: 14, labelDx: -10 });
-    d.dimension(0, 0, f, 0, "f", { offset: 14, labelDy: 10 });
-    d.angleArc(f, 0, Math.PI, Math.PI - Math.atan(h / f), 46, "u", { labelR: 58 });
+    d.text(f, 0, "F", { dx: 8, dy: -8, cls: "key" });
+    d.dimension(0, 0, 0, h, "h",
+      { offset: 18, labelDx: 10, labelDy: -(h * Math.abs(d.y.k)) / 4 }); // clear of the half-height ray
+    d.dimension(0, 0, f, 0, "f", { offset: 36, labelDy: 12 });
+    d.angleArc(f, 0, Math.PI, Math.PI - Math.atan(h / f), 130, "u", { labelR: 146 });
     notes(d, [
       [["slope after the lens  u = h / f = ", ""], [formatNumber(h / f, 3), "value"]],
       [["drops h over  h ÷ (h / f) = f = ", ""], [`${formatNumber(f, 0)} mm`, "value"], [", whatever h is", ""]],
@@ -258,7 +271,7 @@ export function tiltDiagram(container, { R = 51.68, h = 25, hMax = R * 0.97, onC
  * @param {object} o  { F = 40, h = 15, hMax = 30 }
  */
 export function slopeDiagram(container, { F = 40, h = 15, hMax = 30, onChange = () => {} } = {}) {
-  const d = new Diagram(container, { width: 560, height: 260, x: [-8, F * 1.15], y: [-hMax * 0.2, hMax * 1.08],
+  const d = new Diagram(container, { width: 560, height: 310, x: [-8, F * 1.15], y: [-hMax * 0.2, hMax * 1.3],
     label: "A ray's crossing distance: h over tan u against h over u" });
   const state = { h };
   const draw = () => {
@@ -267,12 +280,16 @@ export function slopeDiagram(container, { F = 40, h = 15, hMax = 30, onChange = 
     const u = h / F;
     const dist = h / Math.tan(u);
     d.line(-8, 0, F * 1.15, 0, "axis");
-    d.line(0, -hMax * 0.15, 0, hMax, "thin-lens");
+    thinLens(d, -hMax * 0.12, hMax);
     d.polyline([[-8, h], [0, h], [dist, 0]], "ray marginal");
     d.line(dist, 0, F, -(F - dist) * Math.tan(u), "ray faint");
     d.polyline([[0, h], [F, 0]], "ray paraxial-law");
-    d.rightAngle(0, 0, 0, 8);
-    d.dimension(0, 0, 0, h, "h", { offset: 12, labelDx: -10 });
+    // The ray carried straight on, as if the lens were not there: the lens turns it down by u.
+    d.line(0, h, F * 0.5, h, "extension");
+    d.angleArc(0, h, -u, 0, 70, "u", { labelR: 82 });
+    d.rightAngle(0, 0, 0, 14);
+    // Clear of the lens and of the right-angle mark, with its label outside it.
+    d.dimension(0, 0, 0, h, "h", { offset: 26, labelDx: 10, cls: "big-label" });
     d.angleArc(dist, 0, Math.PI, Math.PI - u, 38, "u", { labelR: 50 });
     d.dot(dist, 0, 3.5, "crossing");
     d.text(dist, 0, "h / tan u", { dy: 16, anchor: "end", dx: 4, cls: "small" });
@@ -339,3 +356,327 @@ export function bendingDiagram(container, { lens, semiDiameter = 18, hMax = 16, 
   return { diagram: d, set(approx) { state.approximations = approx; draw(); } };
 }
 
+
+/**
+ * How the spot diagram and the ray fan are made. Three panels on one height scale: a side view of
+ * a thin lens with a row of rays and a draggable image plane; the image plane seen face on (the
+ * spot); and the fan, where each ray's landing height is moved sideways to the ray's place in the
+ * stop. One ray is picked out, and can be dragged up and down the stop.
+ * @param {object} o  { f = 100, a = 12.5 (half the stop), z = 75 (image plane), rho = 0.6 (the ray, -1 to 1) }
+ */
+export function rayFanDiagram(container, { f = 100, a = 12.5, z = 75, rho = 0.6 } = {}) {
+  const [W, H] = [900, 430];
+  const [zL, zR] = [-40, 140]; // the side view, which the figure's own scales map
+  const [zMin, zMax] = [55, 135]; // how far the image plane can go
+  const yTop = a * 1.12;
+  const d = new Figure(container, { width: W, height: H, margin: { top: 42, right: W - 390, bottom: 64, left: 10 },
+    x: [zL, zR], y: [-yTop, yTop], className: "diagram ray-fan-diagram",
+    label: "Rays in a side view, where they land on the image plane, and the ray fan made from them" });
+  const ky = Math.abs(d.y.k); // pixels per mm of height, shared by all three panels
+  const half = a * 0.52; // the two plots show this far either side of the axis
+  const X = (px) => d.x.invert(px); // a pixel position across the figure, as an x for the drawing methods
+  const spotCentre = 425 + half * ky;
+  const sx = (mm) => X(spotCentre + mm * ky);
+  const [fan0, fan1] = [650, 888];
+  const fx = (r) => X(fan0 + ((r + 1) / 2) * (fan1 - fan0));
+  const RAYS = [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1];
+  const state = { z, rho };
+
+  const draw = () => {
+    d.clear();
+    const { z, rho } = state;
+    const m = 1 - z / f; // landing height for each unit of height in the stop
+    const land = (r) => r * a * m;
+    const path = (r) => [[zL, r * a], [0, r * a], [zR, r * a * (1 - zR / f)]];
+
+    // Each ray's landing point carried across to the two plots.
+    for (const r of RAYS) d.line(z, land(r), fx(r), land(r), "guide");
+
+    // Side view.
+    d.line(zL, 0, zR, 0, "axis");
+    for (const r of RAYS) d.polyline(path(r), "ray dim");
+    d.polyline(path(rho), "ray chosen");
+    thinLens(d, -a, a);
+    d.text(0, a, "lens and stop", { anchor: "middle", dy: -22, cls: "small" });
+    d.text(0, a, "+1 top edge", { anchor: "end", dx: -12, dy: -6, cls: "small halo" });
+    d.text(0, 0, "0 centre", { anchor: "end", dx: -12, dy: -6, cls: "small halo" });
+    d.text(0, -a, "−1 bottom edge", { anchor: "end", dx: -12, dy: 16, cls: "small halo" });
+    d.line(z, -yTop * 0.96, z, yTop * 0.96, "image-plane");
+    d.text(z, yTop * 0.96, "image plane", { anchor: "middle", dy: -6, cls: "small image-plane halo" });
+    d.dot(f, 0, 3.5, "focus");
+    d.text(f, 0, "focus", { anchor: "middle", dy: 18, cls: "small halo" });
+
+    // The image plane seen face on: rays from rings all over the stop, and the side view's row.
+    d.rect(sx(-half), -half, sx(half), half, "panel");
+    d.line(sx(-half), 0, sx(half), 0, "zero");
+    d.line(sx(0), -half, sx(0), half, "zero");
+    d.text(sx(-half), half, "Spot diagram", { dy: -24, cls: "title" });
+    d.text(sx(-half), half, "the image plane, face on", { dy: -8, cls: "small" });
+    for (let k = 1; k <= 4; k++) {
+      for (let j = 0; j < 6 * k; j++) {
+        const t = Math.PI / 2 + (2 * Math.PI * j) / (6 * k);
+        d.dot(sx(land(k / 4) * Math.cos(t)), land(k / 4) * Math.sin(t), 2, "spot-dot");
+      }
+    }
+    for (const r of RAYS) d.dot(sx(0), land(r), 2.8, "row-dot");
+
+    // The fan: the same landing heights, each moved across to its ray's place in the stop.
+    d.rect(fx(-1), -half, fx(1), half, "panel");
+    d.line(fx(-1), 0, fx(1), 0, "zero");
+    d.line(fx(0), -half, fx(0), half, "zero");
+    d.text(fx(-1), half, "Ray fan", { dy: -24, cls: "title" });
+    d.text(fx(-1), half, "the same dots, moved across", { dy: -8, cls: "small" });
+    for (const [r, name, anchor] of [[-1, "−1", "start"], [0, "0", "middle"], [1, "+1", "end"]]) {
+      d.text(fx(r), -half, name, { anchor, dy: 16, cls: "tick" });
+    }
+    for (const [r, name, anchor] of [[-1, "bottom edge", "start"], [0, "centre", "middle"], [1, "top edge", "end"]]) {
+      d.text(fx(r), -half, name, { anchor, dy: 31, cls: "small" });
+    }
+    d.text(fx(0), -half, "where the ray passed through the stop", { anchor: "middle", dy: 50, cls: "small" });
+    for (const v of [-5, 5]) {
+      d.line(fx(-1), v, fx(1), v, "grid");
+      d.text(fx(-1), v, formatNumber(v, 0), { anchor: "end", dx: -5, baseline: "middle", cls: "tick" });
+    }
+    d.text(fx(-1), 0, "0", { anchor: "end", dx: -5, baseline: "middle", cls: "tick" });
+    const yLabel = d.text(fx(-1), 0, "where it landed (mm)", { anchor: "middle", dx: -34, cls: "small halo" });
+    const [lx, ly] = d.px(fx(-1), 0);
+    yLabel.setAttribute("transform", `rotate(-90 ${lx - 34} ${ly})`);
+    d.line(fx(-1), land(-1), fx(1), land(1), "fan-line");
+    for (const r of RAYS) d.dot(fx(r), land(r), 2.8, "row-dot");
+
+    // The chosen ray, through all three.
+    d.line(z, land(rho), fx(rho), land(rho), "guide chosen");
+    d.line(fx(rho), land(rho), fx(rho), -half, "guide chosen");
+    d.dot(z, land(rho), 4, "chosen-dot");
+    d.dot(sx(0), land(rho), 4, "chosen-dot");
+    d.dot(fx(rho), land(rho), 4.5, "chosen-dot");
+
+    const off = z - f;
+    const y = land(rho);
+    const signed = (v, digits) => `${v > 0 ? "+" : ""}${formatNumber(v, digits)}`;
+    notes(d, [
+      [["Image plane ", ""], [off === 0 ? "at the focus" :
+        `${formatNumber(Math.abs(off), 0)} mm ${off < 0 ? "in front of" : "behind"} the focus`, "value"]],
+      [["Chosen ray: through the stop at ", ""], [signed(rho, 2), "value chosen"], [", lands ", ""],
+        [Math.abs(y) < 0.005 ? "on the axis" : `${formatNumber(Math.abs(y), 1)} mm ${y > 0 ? "above" : "below"} the axis`,
+          "value chosen"]],
+    ], { x: 10, y: H - 34 });
+  };
+  draw();
+  const rayHandle = d.handle(0, rho * a, {
+    label: "The chosen ray's height in the stop: drag up or down",
+    keyStep: a / 20,
+    constrain: (x, y) => [0, clamp(y, -a, a)],
+    onDrag: (x, y) => { state.rho = y / a; draw(); },
+  });
+  const planeY = -yTop * 0.96;
+  const planeHandle = d.handle(z, planeY, {
+    label: "Image plane: drag along the axis",
+    keyStep: 2.5,
+    // Catches on the focus, so the flat fan is easy to find.
+    constrain: (x) => [Math.abs(x - f) < 1.5 ? f : clamp(x, zMin, zMax), planeY],
+    onDrag: (x) => { state.z = x; draw(); },
+  });
+  return {
+    diagram: d,
+    set({ z: zNew = state.z, rho: rhoNew = state.rho } = {}) {
+      Object.assign(state, { z: zNew, rho: rhoNew });
+      rayHandle.moveTo(0, rhoNew * a);
+      planeHandle.moveTo(zNew, planeY);
+      draw();
+    },
+  };
+}
+
+/**
+ * How the longitudinal aberration plot is made. A side view of the lens (heights stretched); the few
+ * millimetres round the focus magnified, where each ray's axis crossing shows; and, under that on the
+ * same scale along the axis, the plot: each crossing dropped to its ray's height in the stop. One
+ * ray is picked out, and can be dragged up and down the stop.
+ * @param {object} o  { lens, a (half the stop), semiDiameter (drawn size of the lens), rho = 0.8 (the ray, 0 to 1) }
+ */
+export function longitudinalDiagram(container, { lens, a, semiDiameter = a * 1.4, rho = 0.8 }) {
+  const [W, H] = [900, 560];
+  // Three panels with their own scales, so the figure's coordinates are pixels, up from the bottom.
+  const d = new Figure(container, { width: W, height: H, margin: { top: 0, right: 0, bottom: 0, left: 0 },
+    x: [0, W], y: [0, H], className: "diagram longitudinal-diagram",
+    label: "Where rays cross the axis near the focus, and the longitudinal aberration plot made from them" });
+  const zFocus = paraxialFocus(lens);
+  const trace = (r) => {
+    const ray = traceRay(Math.max(r, 1e-3) * a, lens, EXACT); // at 0 exactly, a ray never crosses
+    return { ray, dz: axisCrossing(ray) - zFocus };
+  };
+  const RAYS = [0.2, 0.4, 0.6, 0.8, 1];
+  const edge = trace(1);
+  const span = Math.abs(edge.dz);
+  const [dz0, dz1] = [-span * 1.25, span * 0.3]; // the part magnified, from the paraxial focus
+
+  // Side view, with heights stretched so that the rays stand apart.
+  const side = { x0: 24, x1: 400, axis: 400 };
+  const [zL, zR] = [-34, zFocus + 8];
+  const k = (side.x1 - side.x0) / (zR - zL);
+  const ky = 2 * k;
+  const sx = (z) => side.x0 + (z - zL) * k;
+  const sy = (y) => side.axis + y * ky;
+  // Magnified focus, and the plot under it, on one scale along the axis.
+  const right = { x0: 500, x1: 880 };
+  const px = (dz) => right.x0 + ((dz - dz0) / (dz1 - dz0)) * (right.x1 - right.x0);
+  const zoom = { y0: 330, y1: 500 };
+  const zoomAxis = (zoom.y0 + zoom.y1) / 2;
+  const yMax = Math.abs(edge.ray.slope) * span * 0.8; // mm, top of the magnified view
+  const zy = (y) => zoomAxis + (y / yMax) * ((zoom.y1 - zoom.y0) / 2);
+  const plot = { y0: 62, y1: 262 };
+  const py = (r) => plot.y0 + (r / 1.05) * (plot.y1 - plot.y0);
+  const state = { rho };
+
+  const sidePath = ({ ray }, r, sign) =>
+    [[zL, r * a], ...ray.points.map((p) => [p.z, p.y]), [zR, ray.y + ray.slope * (zR - ray.z)]]
+      .map(([z, y]) => [sx(z), sy(sign * y)]);
+  // The ray in the magnified view, cut off at the panel's edges.
+  const zoomPath = ({ ray, dz }, sign) => {
+    const reach = yMax / Math.abs(ray.slope);
+    return [Math.max(dz0, dz - reach), Math.min(dz1, dz + reach)].map((v) => [px(v), zy(sign * ray.slope * (v - dz))]);
+  };
+
+  const draw = () => {
+    d.clear();
+    const { rho } = state;
+    const rays = RAYS.map((r) => ({ r, t: trace(r) }));
+    const chosen = trace(rho);
+
+    // Each crossing dropped to its ray's height in the plot.
+    for (const { r, t } of rays) d.line(px(t.dz), zoomAxis, px(t.dz), py(r), "guide");
+
+    // Side view.
+    d.line(side.x0, side.axis, side.x1, side.axis, "axis");
+    d.polygon(lensOutline(lens, semiDiameter).map((p) => [sx(p.z), sy(p.y)]), "glass");
+    for (const { r, t } of rays) for (const sign of [1, -1]) d.polyline(sidePath(t, r, sign), "ray dim");
+    d.polyline(sidePath(chosen, rho, 1), "ray chosen");
+    d.text(sx(0), sy(semiDiameter), "lens and stop", { anchor: "middle", dy: -8, cls: "small" });
+    d.text(sx(0), sy(a), "1 edge", { anchor: "end", dx: -14, dy: -5, cls: "small halo" });
+    d.text(sx(0), sy(0), "0 centre", { anchor: "end", dx: -14, dy: -5, cls: "small halo" });
+
+    // The part that is magnified.
+    const box = { x0: sx(zFocus + dz0) - 3, x1: sx(zFocus + dz1) + 3, y0: side.axis - 8, y1: side.axis + 8 };
+    d.rect(box.x0, box.y0, box.x1, box.y1, "magnifier");
+    d.line(box.x1, box.y1, right.x0, zoom.y1, "magnifier-line");
+    d.line(box.x1, box.y0, right.x0, zoom.y0, "magnifier-line");
+
+    // Magnified focus.
+    d.rect(right.x0, zoom.y0, right.x1, zoom.y1, "magnifier");
+    d.text(right.x0, zoom.y1, "At the focus, magnified", { dy: -24, cls: "title" });
+    d.text(right.x0, zoom.y1, "where each ray crosses the axis", { dy: -8, cls: "small" });
+    d.line(px(0), plot.y0, px(0), zoom.y1, "key-plane");
+    d.text(px(0), zoom.y1, "paraxial focus", { anchor: "middle", dy: -8, cls: "small key-plane" });
+    d.line(right.x0, zoomAxis, right.x1, zoomAxis, "axis");
+    for (const { t } of rays) for (const sign of [1, -1]) d.polyline(zoomPath(t, sign), "ray dim");
+    d.polyline(zoomPath(chosen, 1), "ray chosen");
+    for (const { t } of rays) d.dot(px(t.dz), zoomAxis, 3, "crossing-dot");
+
+    // The plot.
+    d.rect(right.x0, plot.y0, right.x1, plot.y1, "panel");
+    const step = span > 1.2 ? 0.5 : span > 0.5 ? 0.25 : 0.1;
+    for (let j = Math.ceil(dz0 / step); j * step <= dz1; j++) {
+      if (j !== 0) d.line(px(j * step), plot.y0, px(j * step), plot.y1, "grid");
+      d.text(px(j * step), plot.y0, formatNumber(j * step, step === 0.25 ? 2 : 1), { anchor: "middle", dy: 16, cls: "tick" });
+    }
+    for (const [r, name] of [[0, "0 centre"], [0.5, "0.5"], [1, "1 edge"]]) {
+      if (r > 0) d.line(right.x0, py(r), right.x1, py(r), "grid");
+      d.text(right.x0, py(r), name, { anchor: "end", dx: -6, baseline: "middle", cls: "tick" });
+    }
+    d.text((right.x0 + right.x1) / 2, plot.y0, "where the ray crosses the axis, from the paraxial focus (mm)",
+      { anchor: "middle", dy: 38, cls: "small" });
+    const yMid = (plot.y0 + plot.y1) / 2;
+    const yLabel = d.text(right.x0, yMid, "height in the stop", { anchor: "middle", dx: -58, cls: "small" });
+    yLabel.setAttribute("transform", `rotate(-90 ${right.x0 - 58} ${H - yMid})`);
+    d.polyline(Array.from({ length: 51 }, (_, j) => [px(trace(j / 50).dz), py(j / 50)]), "lsa-line");
+    for (const { r, t } of rays) d.dot(px(t.dz), py(r), 3, "crossing-dot");
+
+    // The chosen ray, through both.
+    d.line(px(chosen.dz), zoomAxis, px(chosen.dz), py(rho), "guide chosen");
+    d.line(right.x0, py(rho), px(chosen.dz), py(rho), "guide chosen");
+    d.dot(px(chosen.dz), zoomAxis, 4.5, "chosen-dot");
+    d.dot(px(chosen.dz), py(rho), 4.5, "chosen-dot");
+
+    // Last, so that the dropped lines pass behind the words.
+    d.text(right.x0, plot.y1, "Longitudinal aberration", { dy: -24, cls: "title halo" });
+    d.text(right.x0, plot.y1, "the same dots, dropped to their rays' heights", { dy: -8, cls: "small halo" });
+
+    const early = Math.abs(chosen.dz);
+    notes(d, [
+      [["Chosen ray", "chosen"], [": height in the stop ", ""], [formatNumber(rho, 2), "value chosen"]],
+      [["Crosses the axis ", ""], [early < 0.005 ? "at the paraxial focus"
+        : `${formatNumber(early, 2)} mm ${chosen.dz < 0 ? "in front of" : "behind"}`, "value"],
+        [early < 0.005 ? "" : " the paraxial focus", ""]],
+      [["So its point is at ", ""], [`${formatNumber(chosen.dz, 2)} across, ${formatNumber(rho, 2)} up`, "value"]],
+    ], { x: 60, y: 370 });
+  };
+  draw();
+  const handle = d.handle(sx(0), sy(rho * a), {
+    label: "Chosen ray: drag up and down the stop",
+    keyStep: (a * ky) / 20,
+    constrain: (x, y) => [sx(0), clamp(y, sy(0), sy(a))],
+    onDrag: (x, y) => { state.rho = (y - side.axis) / (a * ky); draw(); },
+  });
+  return { diagram: d, set(rhoNew) { state.rho = rhoNew; handle.moveTo(sx(0), sy(rhoNew * a)); draw(); } };
+}
+
+/**
+ * The four places where a real ray departs from a paraxial one, numbered in the order of the
+ * contributions chart: 1 how soon it comes down to the axis (tan), 2 how the face leans where it
+ * meets the glass (tilt), 3 where it meets the glass (sag), 4 how much it bends (sine). Both rays
+ * are traced, through a fat lens so the gaps show.
+ * @param {object} o  { f = 60, n = 1.5168, thickness = 14, h = 20 (the ray), semiDiameter = 24 }
+ */
+export function fourTermsDiagram(container, { f = 60, n = 1.5168, thickness = 14, h = 20, semiDiameter = 24 } = {}) {
+  const lens = planoConvex({ f, n, thickness });
+  const R = 1 / lens.surfaces[0].c;
+  const zFocus = paraxialFocus(lens);
+  const [zL, zR] = [-26, zFocus + 8];
+  const d = new Diagram(container, { width: 900, height: 390, x: [zL, zR], y: [-8, semiDiameter + 6],
+    label: "One outer ray through a lens, with the four places where it departs from a paraxial ray" });
+  const real = traceRay(h, lens, EXACT);
+  const ideal = traceRay(h, lens, PARAXIAL);
+  const zCross = axisCrossing(real);
+  const [, P, back] = real.points;
+  const mark = (x, y, number) => {
+    const g = d.group("step-mark");
+    d.dot(x, y, 11, "", g);
+    d.text(x, y, number, { anchor: "middle", dy: 5, parent: g });
+  };
+
+  d.polygon(lensOutline(lens, semiDiameter).map((p) => [p.z, p.y]), "glass");
+  d.line(zL, 0, zR, 0, "axis");
+  d.line(0, 0, 0, semiDiameter, "vertex-plane");
+  d.text(0, h / 3, "flat plane", { anchor: "end", dx: -8, cls: "small" });
+
+  // The lean of the face: its normal, from outside the glass towards the centre of the sphere.
+  const phi = Math.asin(h / R);
+  const along = (t) => [P.z - t * Math.cos(phi), P.y + t * Math.sin(phi)];
+  d.line(...along(11), ...along(-9), "normal exact");
+  d.angleArc(P.z, P.y, Math.PI, Math.PI - phi, 40);
+
+  // The two rays.
+  d.polyline([[0, h], ...ideal.points.slice(1).map((p) => [p.z, p.y]), [zFocus, 0]], "paraxial-law");
+  d.polyline([[zL, h], [P.z, P.y], [back.z, back.y], [zCross, 0]], "ray marginal");
+  d.dimension(0, h, P.z, h, "", { offset: -14 });
+  d.angleArc(zCross, 0, Math.PI, Math.PI + Math.atan(real.slope), 70);
+  d.dot(zCross, 0, 4, "crossing");
+  d.text(zCross, 0, "crosses early", { anchor: "middle", dy: 20, cls: "small" });
+  d.dot(zFocus, 0, 4, "focus");
+  d.text(zFocus, 0, "paraxial focus", { anchor: "middle", dy: 20, cls: "small" });
+
+  // Each number beside its place on the path, with its words next to it.
+  const words = (x, y, text, anchor) => d.text(x, y, text, { anchor, baseline: "middle", cls: "notes halo" });
+  const tiltAt = along(12.6);
+  mark(-1.8, h + 1.8, "3");
+  words(-3.4, h + 1.8, "sag: meets the glass late", "end");
+  mark(...tiltAt, "2");
+  words(tiltAt[0] - 1.6, tiltAt[1], "tilt: the face leans too far", "end");
+  mark(P.z + 3.4, h + 1.6, "4");
+  mark(back.z + 2.4, back.y + 1.4, "4");
+  words(back.z + 4, back.y + 1.8, "sine: bends too much, at both faces", "start");
+  mark(zCross - 10.5, 1.9, "1");
+  words(zCross - 12.1, 1.9, "tan: drops too fast", "end");
+  return { diagram: d };
+}

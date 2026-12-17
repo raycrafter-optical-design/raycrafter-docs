@@ -1,7 +1,7 @@
 // Bench: the side view of an optical bench, drawn in SVG like RayCrafter's own: lenses, rays, the
 // optical axis, the stop and marked planes, on a faint square grid. Drag to pan, wheel or pinch to
-// zoom; +, - and 0 zoom in, out and back to fit when it has the keyboard focus. The image plane can
-// be dragged along the axis.
+// zoom; +, - and 0 zoom in, out and back to fit when it has the keyboard focus. It does not zoom out
+// past the fit view. The image plane can be dragged along the axis.
 //
 // The scene is given in mm (z along the axis, y up) and drawn in screen pixels at the current view,
 // so lines and labels keep their size at any zoom.
@@ -64,10 +64,19 @@ export class Bench {
     this.zoomTo({ z0, z1, y0, y1 });
   }
 
+  /** The scale of the fit view, the furthest out the bench zooms. */
+  fitScale() {
+    return this.scene ? this.scaleFor(this.scene.extent) : 0;
+  }
+
+  /** The scale (px per mm) at which the region fills the bench, with a small margin. */
+  scaleFor({ z0, z1, y0, y1 }) {
+    return 0.92 * Math.min(this.size.w / (z1 - z0), this.size.h / (y1 - y0));
+  }
+
   /** Show at least the region z0..z1, y0..y1 (mm), at the same scale across and up. */
   zoomTo({ z0, z1, y0, y1 }) {
-    const pad = 0.92;
-    const k = pad * Math.min(this.size.w / (z1 - z0), this.size.h / (y1 - y0));
+    const k = this.scaleFor({ z0, z1, y0, y1 });
     this.view = { zc: (z0 + z1) / 2, yc: (y0 + y1) / 2, k };
     this.render();
   }
@@ -76,7 +85,9 @@ export class Bench {
   zoomBy(factor, sx = this.size.w / 2, sy = this.size.h / 2) {
     const z = this.toZ(sx);
     const y = this.toY(sy);
-    const k = Math.min(2e5, Math.max(0.2, this.view.k * factor));
+    const k = Math.min(2e5, this.view.k * factor);
+    // Zooming out stops at the fit view, position and all.
+    if (factor < 1 && k <= this.fitScale()) return this.fit();
     // Keep the point under (sx, sy) where it is.
     this.view = { k, zc: z - (sx - this.size.w / 2) / k, yc: y + (sy - this.size.h / 2) / k };
     this.render();
@@ -98,7 +109,8 @@ export class Bench {
     if (this.scene && !this.fitted) {
       this.fitted = true;
       this.fit();
-    } else this.render();
+    } else if (this.view.k < this.fitScale()) this.fit(); // a change of shape can leave it too far out
+    else this.render();
   }
 
   render() {

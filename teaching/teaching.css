@@ -6,7 +6,6 @@ body.teaching header { max-width: 1440px; }
 body.teaching header p a { color: var(--text-secondary); }
 .teaching-page { max-width: 1440px; margin: 0 auto; padding: 0 16px; }
 .teaching-page h1 { font-size: 32px; font-weight: 600; line-height: 1.2; margin: 4px 0 6px; }
-.teaching-page .lead { max-width: 80ch; margin: 0 0 14px; }
 
 /* ---- Stage bar: numbered medallions joined by a rule, as on the docs' step lists. ---- */
 .stage-bar { display: flex; align-items: center; gap: 8px; background: var(--bar); border: 1px solid var(--border);
@@ -45,11 +44,11 @@ body.teaching header p a { color: var(--text-secondary); }
 .toolbar label { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); }
 .toolbar input[type=range] { width: 120px; accent-color: var(--accent); }
 .toolbar output { font-variant-numeric: tabular-nums; color: var(--text); min-width: 3.2em; }
+.toolbar .by-height { color: var(--text); }
 .toolbar input[type=checkbox] { accent-color: var(--accent); }
 .bench-box { height: clamp(280px, 44vh, 440px); border: 1px solid var(--canvas-border); border-radius: 6px;
   background: var(--paper); overflow: hidden; touch-action: none; }
 .readouts { margin: 6px 2px 0; font-size: 15.5px; font-variant-numeric: tabular-nums; }
-.hint { margin: 2px 2px 0; font-size: 14px; font-style: italic; color: var(--text-muted); }
 @media (max-width: 1100px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
 }
@@ -61,13 +60,20 @@ body.teaching header p a { color: var(--text-secondary); }
 }
 
 /* ---- The text below. ---- */
+.stage-notes { max-width: 980px; margin: 14px auto 0; }
+.stage-notes h3:first-child { margin-top: 0; }
 main.stage-text { max-width: 980px; margin: 22px auto 0; }
 main.stage-text section > h2:first-child { margin-top: 10px; }
 .try { background: var(--accent-tint); border: 1px solid var(--border); border-left: 4px solid var(--accent);
   border-radius: 8px; padding: 10px 14px; margin: 18px 0; }
+.try ul { margin: 2px 0 0; }
 .diagram-box { margin: 18px 0 22px; background: var(--paper); border: 1px solid var(--canvas-border); border-radius: 8px;
   padding: 8px 10px 10px; box-shadow: var(--shadow); }
 .diagram-box svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.diagram-box.large svg { max-width: 100%; }
+/* A figure floated to the right, with the text that follows wrapping beside it (no vertical gap). */
+.diagram-box.beside { float: right; width: 352px; max-width: 100%; margin: 4px 0 12px 24px; }
+@media (max-width: 760px) { .diagram-box.beside { float: none; width: auto; margin: 18px 0 22px; } }
 .figure-readout { font-size: 15.5px; margin: 4px 0 0; text-align: center; font-variant-numeric: tabular-nums; }
 .figure-buttons { display: flex; gap: 6px; justify-content: center; margin: 6px 0 0; }
 table.series { width: auto; margin: 10px 0 16px; }
@@ -105,16 +111,16 @@ svg line, svg polyline, svg polygon, svg rect, svg circle { stroke-linejoin: rou
 .plot .bar { stroke: none; }
 .plot .bar.negative { fill: var(--marginal-ray); }
 .plot .bar.positive { fill: var(--key-plane); }
-.plot .bar.total { fill: var(--text-secondary); }
 .plot .bar.off { opacity: 0.18; }
+/* Orders of an aberration, in a StackedBars. */
+.plot .bar.order-3 { fill: var(--marginal-ray); }
+.plot .bar.order-5 { fill: var(--key-plane); }
+.plot .bar.order-higher { fill: var(--image); }
+.plot .key-label { font-size: 12.5px; fill: var(--text-secondary); }
 .plot .row-label { font-size: 13px; }
 .plot .row-label.off, .plot .value.off { fill: var(--text-muted); text-decoration: line-through; }
-.plot .value { font-size: 12px; font-variant-numeric: tabular-nums; }
-.plot .connector { stroke: var(--text-muted); stroke-dasharray: 2 2; }
-.plot .current { stroke: var(--image); stroke-width: 2; }
-.plot .current-label { font-size: 12px; fill: var(--image); font-weight: 600; stroke: var(--paper); stroke-width: 3;
+.plot .value { font-size: 12px; font-variant-numeric: tabular-nums; stroke: var(--paper); stroke-width: 3;
   paint-order: stroke; }
-.plot .value.inside { fill: var(--paper); }
 .plot polyline.curve { fill: none; stroke-width: 2; }
 .plot polyline.curve.exact { stroke: var(--text); }
 .plot polyline.curve.paraxial-law { stroke: var(--key-plane); stroke-dasharray: 6 4; }
@@ -154,7 +160,8 @@ svg line, svg polyline, svg polygon, svg rect, svg circle { stroke-linejoin: rou
 .diagram .normal.exact { stroke: var(--text); stroke-dasharray: none; }
 .diagram .normal.paraxial-law { stroke: var(--key-plane); }
 .diagram .faint-line { stroke: var(--faint); stroke-dasharray: 3 3; }
-.diagram .thin-lens { stroke: var(--lens); stroke-width: 3; }
+.diagram .thin-lens { stroke: var(--lens); stroke-width: 6; }
+.diagram .thin-lens-head { fill: var(--lens); }
 .diagram .vertex-plane, svg.bench .vertex-plane line { stroke: var(--lens); stroke-dasharray: 4 3; }
 .diagram .principal-plane { stroke: var(--cardinal); stroke-width: 1.5; stroke-dasharray: 6 3; }
 .diagram .triangle { fill: var(--accent-tint); fill-opacity: 0.7; stroke: var(--accent-dark); stroke-width: 1.2; }
@@ -162,7 +169,8 @@ svg line, svg polyline, svg polygon, svg rect, svg circle { stroke-linejoin: rou
 .diagram .dimension text { font-style: italic; font-size: 14px; }
 .diagram .angle polyline { stroke: var(--text-secondary); stroke-width: 1.3; }
 .diagram .angle text { font-style: italic; font-size: 14px; }
-.diagram .right-angle { stroke: var(--text-secondary); }
+.diagram .right-angle { stroke: var(--text); stroke-width: 1.6; }
+.diagram .dimension.big-label text { font-size: 17px; }
 .diagram .centre, .diagram .focus { fill: var(--key-plane); }
 .diagram .crossing { fill: var(--marginal-ray); }
 .diagram .key { font-style: italic; font-size: 15px; }
@@ -175,6 +183,33 @@ svg line, svg polyline, svg polygon, svg rect, svg circle { stroke-linejoin: rou
 .diagram .extension { stroke: var(--text-muted); stroke-dasharray: 3 3; }
 .diagram .bend { fill: var(--cardinal); }
 .diagram .bend-curve { stroke: var(--cardinal); stroke-width: 1.2; fill: none; }
+.diagram .ray.dim { opacity: 0.55; stroke-width: 1.2; }
+.diagram .halo { stroke: var(--paper); stroke-width: 3; paint-order: stroke; }
+.diagram line.image-plane { stroke: var(--image); stroke-width: 2.5; }
+.diagram text.image-plane { fill: var(--image); }
+.diagram .panel { fill: none; stroke: var(--canvas-border); }
+.diagram .zero { stroke: var(--faint); }
+.diagram .grid { stroke: var(--side-grid); }
+.diagram .tick { font-size: 12px; fill: var(--text-secondary); }
+.diagram .title { font-size: 14px; font-weight: 600; }
+.diagram .guide { stroke: var(--faint); stroke-dasharray: 3 3; }
+.diagram .guide.chosen { stroke: var(--stop); stroke-dasharray: 5 3; stroke-width: 1.5; }
+.diagram polyline.ray.chosen { stroke: var(--stop); stroke-width: 2.4; }
+.diagram .spot-dot { fill: var(--ray); }
+.diagram .row-dot { fill: var(--tangential); }
+.diagram .chosen-dot { fill: var(--stop); stroke: var(--paper); stroke-width: 1; }
+.diagram .fan-line { stroke: var(--tangential); stroke-width: 2; }
+.diagram tspan.chosen { fill: var(--stop); }
+
+.diagram .crossing-dot { fill: var(--evaluation-plane); }
+.diagram .lsa-line { stroke: var(--evaluation-plane); stroke-width: 2; }
+.diagram .key-plane { stroke: var(--key-plane); stroke-width: 1.5; }
+.diagram text.key-plane { fill: var(--key-plane); stroke: none; }
+.diagram text.key-plane.halo { stroke: var(--paper); stroke-width: 3; }
+.diagram .step-mark circle { fill: var(--medallion); stroke: var(--medallion-ring); stroke-width: 1.3; }
+.diagram .step-mark text { font-size: 15px; font-weight: 600; }
+.diagram .magnifier { fill: none; stroke: var(--accent); stroke-width: 1.3; }
+.diagram .magnifier-line { stroke: var(--accent); stroke-dasharray: 3 3; }
 
 /* Bench */
 svg.bench .grid line { stroke: var(--side-grid); }
@@ -197,3 +232,16 @@ svg.bench .image-plane line { stroke: var(--image); stroke-width: 2; }
 svg.bench .image-plane line.hit { stroke: transparent; stroke-width: 16; cursor: ew-resize; }
 svg.bench .image-plane .knob { stroke: var(--image); cursor: ew-resize; }
 svg.bench .image-plane text { fill: var(--image); font-size: 12.5px; }
+
+/* Rays and their points coloured by height in the stop, from the axis (0) to the edge (5). Chosen to
+   be as different as possible, also to colour-blind readers; not in raycrafter/palette.py. */
+.height-0 { --height: var(--text); }
+.height-1 { --height: #e0301e; }
+.height-2 { --height: #d99000; }
+.height-3 { --height: #0a8f5b; }
+.height-4 { --height: #2a7de1; }
+.height-5 { --height: #8a1fb0; }
+svg.bench polyline.ray.by-height { stroke: var(--height); stroke-width: 2; }
+svg.bench .ray-labels .by-height { fill: var(--height); }
+.plot .by-height circle { fill: var(--height); }
+.plot .spot.dim circle { fill: var(--text-muted); opacity: 0.4; }
