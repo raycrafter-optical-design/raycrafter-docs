@@ -180,7 +180,8 @@ main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none
   border-radius: 10px; }
 .carousel .slides::-webkit-scrollbar { display: none; }
 .carousel .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
-.carousel .slide img { display: block; width: 100%; height: auto; padding: 5px; background: var(--panel);
+.carousel .slide img { display: block; width: 100%; height: auto; aspect-ratio: 1138 / 770; object-fit: contain;
+  padding: 5px; background: var(--panel);
   border: 1px solid var(--canvas-border); border-radius: 10px; }
 .carousel figcaption { text-align: center; }
 .carousel-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 6px; }
