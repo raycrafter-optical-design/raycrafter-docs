@@ -21,35 +21,29 @@
 <h2 style="margin-top:10px">What is RayCrafter?</h2>
 
 <p class="lead">
-  RayCrafter is not another lens design package. It is design software for optical systems built
-  with off-the-shelf parts. You pick lenses from a catalogue, drop them on an optical axis, drag
-  them around, and watch the result update as you move them.
+  RayCrafter is not another lens design package. It is design software tailored for optical systems built
+  with off-the-shelf parts. Built-in catalogues provide access to commonly available lenses, scanners, and key optomechanical components.
+  These can quickly be assembled into accurate models. The process is interactive and user-friendly.
 </p>
 
 <figure>
-  <a href="img/main-window.png" title="Open full size"><img src="img/main-window.png" alt="The RayCrafter window: a tool palette, a side view of two lenses with rays, and spot, MTF and field curvature plots below"></a>
-  <figcaption>
-    The RayCrafter window. Left: the tools. Top: the lenses and rays. Bottom: the spot diagram, MTF
-    and field curvature.
-  </figcaption>
+  <a href="img/scan-lens.png" title="Open full size"><img src="img/scan-lens.png" alt="A side view of a multi-element lens, with red, green and blue ray bundles brought to three focal points"></a>
 </figure>
 
 <p>
-  Custom microscopes and other instruments are often built from off-the-shelf lenses. Their light
-  paths need to be ray traced and analysed, but no new lenses need to be designed. RayCrafter works
-  at the level of lenses rather than surfaces, as Zemax does, and offers a smaller set of features
-  that is easier to use. It is also a teaching tool: students can arrange ideal lenses, then replace
-  them with real ones and see the consequences.
+  Custom microscopes and other instruments are often built purely from off-the-shelf lenses.
+  RayCrafter caters to this need.
+  It works at the level of lenses rather than surfaces, allowing it to offer a streamlined and intuitive user experience.
+  It is also a teaching tool: students can explore ideal lenses, add aberrations to them, replace them with real lenses, and so on.
 </p>
 
-<h2 id="zemax">Checked against Zemax</h2>
+<h2 id="zemax">Powered by Optiland, checked against Zemax</h2>
 
 <p>
-  RayCrafter is checked against Zemax OpticStudio on dozens of test designs: some made in Zemax and
-  others in RayCrafter. Over 1000 results are compared (focal lengths, spot sizes, ray and wavefront
-  errors, Strehl ratios, MTF, distortion, field curvature, and more) with excellent overall
-  agreement. <a href="https://raycrafter.org/evaluation/">See every design and
-  result</a>.
+  RayCrafter is based on <a href="https://github.com/HarrisonKramer/optiland">Optiland</a>, an open-source Python optical design library.
+  RayCrafter is <a href="https://raycrafter.org/evaluation/">checked against Zemax OpticStudio</a> on dozens of test designs: some made in Zemax and
+  others in RayCrafter.
+  Over 1000 results are compared (focal lengths, spot sizes, ray and wavefront errors, Strehl ratios, MTF, distortion, field curvature, and more) with excellent overall agreement.
 </p>
 
 <div class="note warn">
@@ -68,17 +62,9 @@
   </li>
 
   <li>
-    <b>Black boxes.</b> RayCrafter can host surrogates of Zemax
-    <a href="tour.html#black-boxes">black boxes</a>. These should be used with caution, but they are
-    being
-    <a href="https://raycrafter.org/evaluation/designs/blackbox/index.html">validated
+    <b>Black boxes.</b> RayCrafter can host surrogates of Zemax black boxes. The included
+    so-called "white boxes" are <a href="https://raycrafter.org/evaluation/designs/blackbox/index.html">validated
     against Zemax</a>.
-  </li>
-
-  <li>
-    <b>Exact spacing.</b> <a href="tour.html#gaps">Type the gaps</a>, lock them, or have a gap
-    <a href="tour.html#optimise-gap">found for you</a>. Elements
-    <a href="tour.html#focal-points">snap to focal points</a>.
   </li>
 
   <li>
@@ -132,16 +118,9 @@
     <a href="lessons/index.html">optics tutorials</a> and a <a href="seidel-lens.html">lens with
     Seidel aberrations</a> on sliders.
   </li>
-
-  <li><b>Cross platform.</b> Windows, macOS and Linux.</li>
 </ul>
 
-<h2>Built on Optiland</h2>
 
-<p>
-  The ray tracing is done by <a href="https://github.com/HarrisonKramer/optiland">Optiland</a>, an
-  open-source Python optical design library.
-</p>
 </main>
 </div>
 

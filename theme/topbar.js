@@ -4,14 +4,13 @@
  *
  *   <script src="https://raycrafter.org/theme/topbar.js" data-section="validation"></script>
  *
- * data-section names the current section: about, install, guide, teaching or validation (none on the
- * home page). The links are written from the script's own address, so a local copy of the docs links
+ * data-section names the current section: about, guide, teaching or validation (none on the home
+ * page or the install page, which is reached from the home page's Install button). The links are written from the script's own address, so a local copy of the docs links
  * to its own pages. The style is in theme.css beside this file.
  */
 (function () {
   var SECTIONS = [
     ["about", "About", "about.html"],
-    ["install", "Install", "install.html"],
     ["guide", "User guide", "guide.html"],
     ["teaching", "Teaching", "teaching.html"],
     ["validation", "Validation", "validation.html"]

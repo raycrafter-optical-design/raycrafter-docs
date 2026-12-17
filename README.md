@@ -3,9 +3,9 @@
 [Documentation site](https://raycrafter.org/) for [RayCrafter](https://github.com/raycrafter-optical-design/raycrafter),
 served with GitHub Pages at raycrafter.org. Plain HTML: no build step.
 
-- `index.html`: the home page. The other pages fall in five sections, each with a tile on the home
-  page and a link in the top bar: About, Install, User guide (`guide.html`), Teaching
-  (`teaching.html`) and Validation (`validation.html`)
+- `index.html`: the home page. The other pages fall in five sections: About, Install, User guide
+  (`guide.html`), Teaching (`teaching.html`) and Validation (`validation.html`). All but Install
+  have a link in the top bar; Install is reached from the home page's Install button
 - `scripts/nav.html`: each section's contents list. A page belongs to the section whose list links
   to it. After editing it, or adding a page, run `python3 scripts/set_nav.py`
 - `theme/`: the theme shared with the Zemax comparison and tissue phantom sites, which link it from
