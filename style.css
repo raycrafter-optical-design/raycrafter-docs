@@ -116,8 +116,8 @@ kbd { display: inline-block; font: 0.76em/1.5 var(--mono); background: var(--med
 .note p { margin: 4px 0; }
 .note.warn { background: var(--warn-tint); border-left-color: var(--warn); }
 .note code { background: var(--paper); }
-.problems { padding-left: 20px; }
-.problems li { margin: 12px 0; }
+.spaced-list { padding-left: 20px; }
+.spaced-list li { margin: 12px 0; }
 
 .table { overflow-x: auto; }
 table { border-collapse: collapse; font-size: 16px; line-height: 1.45; width: 100%; }
