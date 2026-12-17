@@ -33,7 +33,7 @@ Instructions for agents (and people) building pages in `teaching/`, such as
 
 ## Page layout
 
-Copy `spherical-aberration.html` for the skeleton: header, `#stages` (the StageBar), a caption,
+Copy `spherical-aberration.html` for the skeleton: the top bar (`theme/topbar.js`, section `teaching`), `#stages` (the StageBar), a caption,
 the workspace (bench panel with its toolbar on the left, a 2 x 2 grid of plots on the right), then
 `<main class="stage-text">` with one `<section data-stage="N">` per stage (only the current one is
 shown) and a `<section class="always">` for what applies to all. Between the workspace and

@@ -5,18 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scattering tissue phantom · RayCrafter docs</title>
 <meta name="description" content="A Monte Carlo model of light scattered in brain-like tissue, after Zinter &amp; Levene (2011), for comparing two-photon collection paths.">
+<link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
-  <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
-</header>
+<script src="theme/topbar.js" data-section="guide"></script>
 
 <div class="wrap">
-<nav>
-  <a href="index.html">What is RayCrafter?</a>
-  <a href="install.html">Install and start</a>
+<nav class="side">
+  <b>User guide</b>
+  <a href="guide.html">Contents</a>
   <details>
     <summary>Using RayCrafter</summary>
     <div class="sub">
@@ -36,19 +34,11 @@
   <a href="analyses.html">Analysis plots</a>
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html" class="here">Scattering tissue phantom</a>
-  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
-  <a href="lessons/index.html">Optics tutorials</a>
-  <a href="teaching/spherical-aberration.html">Spherical aberration (interactive)</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
   <a href="shortcuts.html">Shortcuts</a>
-  <a href="lens-model.html">How lenses work (vs Zemax)</a>
   <a href="known-problems.html">Known problems</a>
-  <b>Links</b>
-  <a href="https://raycrafter-optical-design.github.io/evaluation/">Comparison with Zemax</a>
-  <a href="https://github.com/raycrafter-optical-design/raycrafter">Source on GitHub</a>
-  <a href="https://pypi.org/project/raycrafter/">PyPI</a>
 </nav>
 <main>
 <h2 style="margin-top:10px">Scattering tissue phantom</h2>
@@ -343,7 +333,7 @@ for depth in result.depths:
   scattering, and all three checks pass: the light leaving the tissue (Z1), the same rays traced
   through collection paths (Z2), and the paper&rsquo;s whole set-up from sample to detector (Z3).
   Against the values digitised from the paper&rsquo;s figures the agreement is looser. The
-  <a href="https://raycrafter-optical-design.github.io/2p_tissue_phantom/">tissue phantom project
+  <a href="https://raycrafter.org/2p_tissue_phantom/">tissue phantom project
   site</a> has every comparison, the tolerances and the assumptions.
 </p>
 

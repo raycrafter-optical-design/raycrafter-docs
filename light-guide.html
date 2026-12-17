@@ -5,18 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Light guide (fibre end) · RayCrafter docs</title>
 <meta name="description" content="The end of a fibre, a fibre bundle or a liquid light guide as the light of a RayCrafter design: an extended source that lenses image as a disc.">
+<link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="brand"><b>RayCrafter</b><span>documentation</span></div>
-  <p>Simple ray tracing with off-the-shelf optics. Very early software: expect rough edges.</p>
-</header>
+<script src="theme/topbar.js" data-section="guide"></script>
 
 <div class="wrap">
-<nav>
-  <a href="index.html">What is RayCrafter?</a>
-  <a href="install.html">Install and start</a>
+<nav class="side">
+  <b>User guide</b>
+  <a href="guide.html">Contents</a>
   <details>
     <summary>Using RayCrafter</summary>
     <div class="sub">
@@ -36,18 +34,11 @@
   <a href="analyses.html">Analysis plots</a>
   <a href="light-guide.html" class="here">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
-  <a href="seidel-lens.html">Paraxial lenses with aberrations</a>
-  <a href="lessons/index.html">Optics tutorials</a>
   <a href="files.html">Files and reports</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
   <a href="shortcuts.html">Shortcuts</a>
-  <a href="lens-model.html">How lenses work (vs Zemax)</a>
   <a href="known-problems.html">Known problems</a>
-  <b>Links</b>
-  <a href="https://raycrafter-optical-design.github.io/evaluation/">Comparison with Zemax</a>
-  <a href="https://github.com/raycrafter-optical-design/raycrafter">Source on GitHub</a>
-  <a href="https://pypi.org/project/raycrafter/">PyPI</a>
 </nav>
 <main>
 <h2 style="margin-top:10px">Light guide (fibre end)</h2>
@@ -247,12 +238,12 @@ Uniform: 0.585</code></pre>
 <p>
   RayCrafter&rsquo;s throughput for a light guide is checked against Zemax OpticStudio in the
   &ldquo;Light guide throughput&rdquo; section of the
-  <a href="https://raycrafter-optical-design.github.io/evaluation/designs/from_raycrafter/">comparison with Zemax</a>.
+  <a href="https://raycrafter.org/evaluation/designs/from_raycrafter/">comparison with Zemax</a>.
   Four fibres of NA 0.59 (5&nbsp;mm and 3&nbsp;mm cores) go onto a 4&nbsp;mm detector through two
   or three aspheric condensers, one design with the lenses the wrong way round. Zemax traces
   262,144 rays from the fibre through each design. Light delivered agrees with its count to within
   0.03 percentage points, and not one ray ends differently in the two programs
-  (<a href="https://raycrafter-optical-design.github.io/evaluation/designs/from_raycrafter/light_guide_5mm_NA059_two_condensers/HTML_summary/index.html">an example</a>).
+  (<a href="https://raycrafter.org/evaluation/designs/from_raycrafter/light_guide_5mm_NA059_two_condensers/HTML_summary/index.html">an example</a>).
 </p>
 
 <p>

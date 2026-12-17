@@ -1,9 +1,7 @@
-/* Layout and drawing styles for the interactive teaching pages. Loaded after ../style.css, whose
-   palette variables (from raycrafter/palette.py) colour everything here. */
+/* Layout and drawing styles for the interactive teaching pages. Loaded after ../theme/theme.css and
+   ../style.css, whose palette variables (from raycrafter/palette.py) colour everything here. */
 
 /* ---- Page layout: wider than the docs pages, with no contents list. ---- */
-body.teaching header { max-width: 1440px; }
-body.teaching header p a { color: var(--text-secondary); }
 .teaching-page { max-width: 1440px; margin: 0 auto; padding: 0 16px; }
 .teaching-page h1 { font-size: 32px; font-weight: 600; line-height: 1.2; margin: 4px 0 6px; }
 
