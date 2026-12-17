@@ -1,76 +1,53 @@
-/* Shared style for the RayCrafter docs, matching the look of the software: sheets of warm paper
-   with sepia ink, serif lettering and round "medallion" markers. */
+/* The layout of the RayCrafter docs: a contents list beside one sheet of paper, matching the look of
+   the software. The shared theme (theme/theme.css) comes first. */
 
-/* The colours of the same names in raycrafter/palette.py. */
+/* The colours, lettering, headings and links are the shared theme's (theme/theme.css, linked before
+   this file). These are the bench and plot colours, used by the teaching pages (teaching/teaching.css). */
 :root {
-  color-scheme: light;  /* the software is light whatever the system setting, and so are the docs */
-  --window: #eee0c2; --bar: #e7d5b0; --panel: #f4e8d0; --paper: #fbf4e4;
-  --border: #c9b28a; --border-soft: #dccaa5; --canvas-border: #c3ab80;
-  --text: #3b2f22; --text-secondary: #66553f;
-  --accent: #4a6f86; --accent-dark: #35546a; --accent-tint: #e6dfc6; --warn: #b8521c; --warn-tint: #f3d9c8;
-  --medallion: #f6ebd3; --medallion-chosen: #b3c2c2; --medallion-ring: #9a7f55;
-  --serif: "EB Garamond", Baskerville, "Palatino Linotype", Palatino, Georgia, serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --shadow: 0 1px 2px rgba(59, 47, 34, 0.10), 0 6px 18px rgba(59, 47, 34, 0.08);
+  --faint: #d6c39c; --zero-line: #e0d0ac;
+  --ray: #c98a1b; --lens: #47718f; --chief-ray: #a83a5e; --marginal-ray: #2c6388; --image: #4f7d35;
+  --key-plane: #b8521c; --stop: #753a6e; --axis-line: #b09c7c; --side-grid: #efe3c8; --cardinal: #58478c;
+  --tangential: #3f6f96; --evaluation-plane: #3c3f9a;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--window); }
-body { margin: 0; color: var(--text); font: 17.5px/1.58 var(--serif); }
-::selection { background: var(--accent); color: var(--paper); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* The banner runs the full width of the window, like the software's context bar. */
-header { max-width: 1160px; margin: 0 auto 24px; padding: 22px 16px 20px; background: var(--bar);
-  box-shadow: 0 0 0 100vmax var(--bar), 0 1px 0 100vmax var(--border); clip-path: inset(0 -100vmax -1px); }
-header .brand { display: flex; align-items: center; gap: 12px; }
-/* The catalogue-lens medallion of the software's tool palette (raycrafter/gui/tool_icons.py). */
-header .brand::before { content: ""; flex: none; width: 52px; height: 52px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22.5' fill='%23f6ebd3' stroke='%239a7f55' stroke-width='1.1'/%3E%3Ccircle cx='24' cy='24' r='20.3' fill='none' stroke='%239a7f55' stroke-opacity='.43' stroke-width='.5'/%3E%3Cpath d='M9 24H39' stroke='%233b2f22' stroke-opacity='.47' stroke-width='.8' stroke-dasharray='4.8 2.4 .8 2.4'/%3E%3Cpath d='M24 9Q40 24 24 39Q8 24 24 9Z' fill='%2347718f' fill-opacity='.47' stroke='%233b2f22' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M24 9Q31 24 24 39' fill='none' stroke='%233b2f22' stroke-width='.9'/%3E%3C/svg%3E") center / contain no-repeat; }
-header .brand b { font-size: 32px; font-weight: 600; line-height: 1.1; }
-header .brand span { font-style: italic; font-size: 22px; color: var(--text-secondary); }
-header .brand span::before { content: "·"; font-style: normal; margin-right: 10px; }
-header p { color: var(--text-secondary); max-width: 70ch; margin: 8px 0 0; }
+html { scroll-behavior: smooth; }
 
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr);
   gap: 20px; }
 
 /* The contents list, laid out like the tool palette: the current page sits on a framed tab. */
-nav { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow-y: auto;
+nav.side { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow-y: auto;
   background: var(--bar); border: 1px solid var(--border); border-radius: 8px; padding: 12px 8px; font-size: 16px;
   line-height: 1.35; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
-nav b { display: block; font-size: 15px; font-weight: 400; font-style: italic; color: var(--text-secondary);
+nav.side b { display: block; font-size: 15px; font-weight: 400; font-style: italic; color: var(--text-secondary);
   padding: 0 10px; margin: 0 0 6px; }
-nav b ~ b { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
-nav a { display: block; color: var(--text); text-decoration: none; padding: 5px 9px; border: 1px solid transparent;
+nav.side b ~ b { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+nav.side a { display: block; color: var(--text); text-decoration: none; padding: 5px 9px; border: 1px solid transparent;
   border-radius: 8px; }
-nav a:hover { background: var(--panel); }
-nav a.here { background: var(--panel); border-color: var(--border); font-weight: 600; }
-nav .sub { margin: 3px 0 6px 12px; border-left: 1px solid var(--border); padding-left: 3px; }
-nav .sub a { font-size: 14.5px; color: var(--text-secondary); padding: 2px 8px; }
-nav .sub a:hover { color: var(--text); }
+nav.side a:hover { background: var(--panel); }
+nav.side a.here { background: var(--panel); border-color: var(--border); font-weight: 600; }
+nav.side .sub { margin: 3px 0 6px 12px; border-left: 1px solid var(--border); padding-left: 3px; }
+nav.side .sub a { font-size: 14.5px; color: var(--text-secondary); padding: 2px 8px; }
+nav.side .sub a:hover { color: var(--text); }
 
 /* Groups in the contents list open and close. The arrow in the heading shows which. */
-nav details { margin: 3px 0 4px 6px; }
-nav details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px;
+nav.side details { margin: 3px 0 4px 6px; }
+nav.side details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px;
   padding: 4px 9px; border: 1px solid transparent; border-radius: 8px; font-size: 15px; font-style: italic;
   color: var(--text-secondary); }
-nav details > summary::-webkit-details-marker { display: none; }
-nav details > summary::before { content: "\25B8"; flex: none; width: 10px; font-size: 11px; font-style: normal;
+nav.side details > summary::-webkit-details-marker { display: none; }
+nav.side details > summary::before { content: "\25B8"; flex: none; width: 10px; font-size: 11px; font-style: normal;
   color: var(--medallion-ring); }
-nav details[open] > summary::before { content: "\25BE"; }
-nav details > summary:hover { background: var(--panel); color: var(--text); }
-nav details > summary:focus-visible { outline-offset: -2px; }
-nav details > .sub { margin: 2px 0 4px 10px; }
-nav details details { margin: 2px 0 2px 0; }
-nav details details > summary { font-size: 14.5px; }
+nav.side details[open] > summary::before { content: "\25BE"; }
+nav.side details > summary:hover { background: var(--panel); color: var(--text); }
+nav.side details > summary:focus-visible { outline-offset: -2px; }
+nav.side details > .sub { margin: 2px 0 4px 10px; }
+nav.side details details { margin: 2px 0 2px 0; }
+nav.side details details > summary { font-size: 14.5px; }
 
 /* The page itself: one sheet of paper. */
 main { min-width: 0; background: var(--paper); border: 1px solid var(--border); border-radius: 8px;
   padding: 18px 36px 48px; box-shadow: var(--shadow); }
-a { color: var(--accent-dark); text-decoration-thickness: 1px; text-underline-offset: 2px;
-  text-decoration-color: var(--medallion-ring); }
-a:hover { text-decoration-color: currentColor; }
-h2, h3 { font-weight: 600; line-height: 1.25; }
 /* Section headings are ruled off, like the titles of the software's panels. */
 h2 { font-size: 28px; margin: 46px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 h3 { font-size: 20px; margin: 28px 0 4px; }
@@ -125,19 +102,13 @@ footer a { display: inline-block; vertical-align: middle; margin-left: 4px; colo
 footer svg { display: block; width: 22px; height: 22px; fill: currentColor; }
 
 @media (max-width: 800px) {
-  header { margin-bottom: 14px; }
-  header .brand { gap: 9px; }
-  header .brand::before { width: 42px; height: 42px; }
-  header .brand b { font-size: 27px; }
-  header .brand span { font-size: 18px; }
-  header .brand span::before { margin-right: 7px; }
   .wrap { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 0 10px; }
-  nav { position: static; max-height: none; }
+  nav.side { position: static; max-height: none; }
   main { padding: 8px 16px 32px; }
 }
 @media print {
-  html, header { background: none; box-shadow: none; }
-  nav { display: none; }
+  html { background: none; }
+  nav.side { display: none; }
   .wrap { display: block; }
   main { border: none; box-shadow: none; padding: 0; background: none; }
 }
@@ -172,3 +143,57 @@ pre.python code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .lightbox .close { display: block; margin: 0 0 6px auto; width: 30px; height: 30px; font-size: 20px; }
 .lightbox .legend { margin: 10px 48px 0; text-align: center; font-size: 15px; min-height: 4.5em; }
 .lightbox .count { margin: 4px 0 0; text-align: center; font-size: 13px; color: var(--text-secondary); }
+
+/* A section of one page has no contents list, and its sheet runs the width of the window. */
+.wrap:has(> nav.side:empty) { grid-template-columns: minmax(0, 1fr); }
+nav.side:empty { display: none; }
+
+/* Tiles: a link to each page of a section, as a card with an optional picture. */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 22px 0; }
+.tiles.wide { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; color: var(--text);
+  text-decoration: none; background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--accent);
+  border-radius: 8px; transition: box-shadow 0.15s, transform 0.15s; }
+.tile:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.tile img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top;
+  margin: -2px 0 8px; border: 1px solid var(--canvas-border); border-radius: 6px; background: var(--paper); }
+.tile img.contain { object-fit: contain; object-position: center; }
+.tile b { font-size: 20px; font-weight: 600; line-height: 1.25; }
+.tile span { font-size: 15.5px; line-height: 1.45; color: var(--text-secondary); }
+
+/* The home page: a short introduction, pictures and a tile for each section. */
+main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none; border: none; box-shadow: none; }
+.hero { text-align: center; padding: 26px 0 8px; }
+.hero h1 { font-size: 44px; margin: 0 0 12px; }
+.hero .lead { max-width: 62ch; margin: 0 auto; }
+.hero .small { font-size: 15px; font-style: italic; color: var(--text-secondary); margin: 10px 0 0; }
+.actions { display: flex; justify-content: center; gap: 12px; margin: 22px 0 0; }
+.button { display: inline-block; padding: 8px 22px; border-radius: 8px; border: 1px solid var(--accent-dark);
+  background: var(--accent); color: var(--paper); text-decoration: none; font-size: 18px; font-weight: 600; }
+.button:hover { background: var(--accent-dark); }
+.button.quiet { background: var(--paper); color: var(--accent-dark); border-color: var(--border); }
+.button.quiet:hover { background: var(--panel); }
+
+/* The carousel (carousel.js): one picture at a time, moved only by the reader. */
+.carousel { max-width: 920px; margin: 30px auto 10px; }
+.carousel .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  border-radius: 10px; }
+.carousel .slides::-webkit-scrollbar { display: none; }
+.carousel .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.carousel .slide img { display: block; width: 100%; height: auto; padding: 5px; background: var(--panel);
+  border: 1px solid var(--canvas-border); border-radius: 10px; }
+.carousel figcaption { text-align: center; }
+.carousel-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 6px; }
+.carousel-controls button { width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font: 26px/1 var(--serif);
+  color: var(--accent-dark); background: var(--medallion); border: 1px solid var(--medallion-ring); padding: 0 0 3px; }
+.carousel-controls button:hover { background: var(--paper); }
+.dots { display: flex; gap: 8px; }
+.dots a { width: 11px; height: 11px; border-radius: 50%; background: var(--medallion); border: 1px solid var(--medallion-ring); }
+.dots a[aria-current] { background: var(--accent); border-color: var(--accent-dark); }
+
+.tiles.five { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 34px 0 10px; }
+@media (max-width: 1000px) { .tiles.five { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+@media (max-width: 800px) {
+  main.home { padding: 0 10px; }
+  .hero h1 { font-size: 32px; }
+}

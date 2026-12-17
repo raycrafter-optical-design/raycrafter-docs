@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RayCrafter: ray tracing with off-the-shelf optics</title>
+<meta name="description" content="RayCrafter is simple, cross-platform software for ray tracing with off-the-shelf lenses.">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<script src="theme/topbar.js"></script>
+
+<main class="home">
+<section class="hero">
+  <h1>Ray tracing with off-the-shelf optics</h1>
+  <p class="lead">
+    RayCrafter is design software for optical systems built from catalogue parts. Pick lenses from
+    a catalogue, drop them on an optical axis, drag them around, and watch the rays and plots update
+    as you move them.
+  </p>
+  <p class="actions">
+    <a class="button" href="install.html">Install</a>
+    <a class="button quiet" href="tour.html">Take the tour</a>
+  </p>
+  <p class="small">Free and open source, for Windows, macOS and Linux. Very early software: expect rough edges.</p>
+</section>
+
+<section class="carousel" aria-roledescription="carousel" aria-label="Screenshots">
+  <div class="slides" tabindex="0">
+    <figure class="slide" id="shot-1">
+      <img src="img/main-window.png" alt="The RayCrafter window: a tool palette, a side view of two lenses with rays, and spot, MTF and field curvature plots below">
+      <figcaption>The RayCrafter window: catalogue lenses on the bench, with the spot diagram, MTF and field curvature below.</figcaption>
+    </figure>
+    <figure class="slide" id="shot-2">
+      <img src="img/microscope.png" alt="A microscope objective imaging an object, with spot, MTF and distortion plots" loading="lazy">
+      <figcaption>A finite object imaged through a microscope objective, with its spot diagram, MTF and distortion grid.</figcaption>
+    </figure>
+    <figure class="slide" id="shot-3">
+      <img src="img/scan-system.png" alt="A scan lens and tube lens relaying scanned beams to a back aperture" loading="lazy">
+      <figcaption>A scan system: the beams pivot about the scan mirror and fill the back aperture.</figcaption>
+    </figure>
+    <figure class="slide" id="shot-4">
+      <img src="img/seidel-panel.png" alt="The Seidel aberrations panel beside a paraxial lens, with spot diagram, ray fan and field curvature" loading="lazy">
+      <figcaption>A paraxial lens with Seidel aberrations dialled in, for teaching.</figcaption>
+    </figure>
+    <figure class="slide" id="shot-5">
+      <img src="img/image-simulation.png" alt="A chessboard and its simulated image through the design" loading="lazy">
+      <figcaption>Image simulation: a picture as the design would form it.</figcaption>
+    </figure>
+  </div>
+  <div class="carousel-controls">
+    <button type="button" class="prev" aria-label="Previous picture">&lsaquo;</button>
+    <span class="dots"><a href="#shot-1" aria-label="Picture 1"></a><a href="#shot-2" aria-label="Picture 2"></a><a href="#shot-3" aria-label="Picture 3"></a><a href="#shot-4" aria-label="Picture 4"></a><a href="#shot-5" aria-label="Picture 5"></a></span>
+    <button type="button" class="next" aria-label="Next picture">&rsaquo;</button>
+  </div>
+</section>
+
+<nav class="tiles five" aria-label="Sections">
+  <a class="tile" href="about.html">
+    <b>About</b>
+    <span>What RayCrafter is and why, its features, and how its lenses work.</span>
+  </a>
+  <a class="tile" href="install.html">
+    <b>Install</b>
+    <span>Install RayCrafter on Windows, macOS or Linux, and start it.</span>
+  </a>
+  <a class="tile" href="guide.html">
+    <b>User guide</b>
+    <span>The window and tools, analysis plots, files, Python and AI agents.</span>
+  </a>
+  <a class="tile" href="teaching.html">
+    <b>Teaching</b>
+    <span>Aberrations on sliders, optics tutorials and teaching overlays.</span>
+  </a>
+  <a class="tile" href="validation.html">
+    <b>Validation</b>
+    <span>Checked against Zemax OpticStudio, and against a published experiment.</span>
+  </a>
+</nav>
+</main>
+
+<footer>
+  RayCrafter is open source (MIT).
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+<script src="carousel.js"></script>
+</body>
+</html>
