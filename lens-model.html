@@ -53,109 +53,93 @@
 <h2 style="margin-top:10px">How lenses work, compared with Zemax</h2>
 
 <p class="lead">
-  RayCrafter is built around <b>physical lenses with a size</b>, where Zemax is built around a list
-  of <b>surfaces with optional apertures</b>. This is a design choice that runs through the whole
-  program, not just file loading. It makes sense for the kind of design RayCrafter is for
-  (off-the-shelf lenses on a bench), and we may change it later. This page explains it, because it
-  is the main reason a design can give different results here and in Zemax.
+  RayCrafter blocks rays at <b>every lens rim</b>; Zemax blocks them <b>only at surfaces with an
+  aperture</b>. This is the main reason a design can give different results in the two programs.
 </p>
 
 <h2 id="model">The design choice</h2>
 
-<ul class="problems">
+<ul class="spaced-list">
   <li>
-    <b>Every lens has a rim, and the rim blocks rays.</b> Whatever you do in RayCrafter (pick a
-    catalogue lens, drag it, import a file), a ray that reaches a lens outside its clear diameter is
-    lost. The side view draws each lens at that size, so what you see is what is traced.
+    <b>RayCrafter</b> blocks any ray outside a lens&rsquo;s clear diameter, which is also the size
+    drawn in the side view.
   </li>
 
   <li>
-    <b>Zemax does not work this way.</b> It blocks rays only at surfaces that have an aperture
-    (circular, floating or rectangular). A surface's semi-diameter (<code>DIAM</code>) only sets the
-    size it is <em>drawn</em>; rays outside it still pass. A surface with no aperture blocks
-    nothing, however far from the axis a ray is.
+    <b>Zemax</b> needs a circular, floating or rectangular aperture. A surface&rsquo;s semi-diameter
+    (<code>DIAM</code>) sets only the size it is <em>drawn</em>.
   </li>
 
   <li>
-    <b>The consequence.</b> Take a beam wider than a lens whose Zemax surfaces have no aperture.
-    Zemax passes the whole beam. RayCrafter clips it at the lens rim, so spots, MTF and throughput
-    can differ. The reverse does not happen: a lens with an aperture is clipped the same way in
-    both.
+    <b>The consequence.</b> A beam wider than a lens with no aperture is clipped in RayCrafter but
+    not in Zemax, so spots, MTF and throughput can differ. With an aperture, both clip the same way.
   </li>
 
   <li>
-    <b>Why.</b> Real lenses have edges, and clipping by the real edge is usually what a bench
-    builder needs to know. A lens's drawn size is often its real size (for example the back aperture
-    of a microscope objective), so silently widening it to match Zemax would hide real clipping.
+    <b>Why.</b> RayCrafter is for off-the-shelf lenses on a bench, where clipping at the real edge
+    matters.
   </li>
 </ul>
 
 <h2 id="size">Where a lens's size comes from</h2>
 
 <p>
-  A catalogue lens has its catalogue size. For a lens imported from a file, the size is, in order:
-  the aperture in the file, the catalogue size if the lens is recognised, or the drawn semi-diameter
-  (<code>DIAM</code>). RayCrafter does not widen a lens to match Zemax; after importing, it adds a
-  note for each lens that now blocks rays Zemax lets through.
+  A catalogue lens has its catalogue size. An imported lens uses the first of these that exists: the
+  aperture in the file, the catalogue size, or the drawn semi-diameter (<code>DIAM</code>). The drawn
+  size is often the real one, so RayCrafter does not widen lenses to match Zemax. Instead, it adds a
+  note for each lens that blocks rays Zemax lets through.
 </p>
 
-<h2 id="loading">What this means when importing a Zemax file</h2>
+<h2 id="loading">Importing a Zemax file</h2>
 
-<p>The import is not exact, and a window lists every change it makes. In short:</p>
+<p>The import is not exact, and a window lists every change it makes.</p>
 
-<ul class="problems">
+<ul class="spaced-list">
   <li>
-    <b>Lenses are grouped from surfaces.</b> A lens is a run of surfaces with glass between them.
-    Each is looked up in the catalogue, so a vendor lens comes back with its part number. A lens
-    that is not found keeps its prescription and is named &ldquo;Imported lens N&rdquo;. A paraxial
-    surface becomes a paraxial lens.
+    <b>Lenses.</b> Surfaces with glass between them are grouped into a lens and looked up in the
+    catalogue. A lens that is not found keeps its prescription and is named &ldquo;Imported lens
+    N&rdquo;. A paraxial surface becomes a paraxial lens.
   </li>
 
   <li>
-    <b>Apertures.</b> Round apertures on surfaces in air become RayCrafter
-    <a href="tour.html#apertures">apertures</a>. A rectangular aperture becomes the circle that fits
-    inside it. Obscurations and off-centre apertures are left out.
+    <b>Apertures.</b> Round apertures in air become <a href="tour.html#apertures">apertures</a>. A
+    rectangular one becomes the circle that fits inside it. Obscurations and off-centre apertures
+    are left out.
   </li>
 
   <li>
-    <b>Fold mirrors</b> come in as RayCrafter mirrors, and the side view straightens the path.
+    <b>Fold mirrors</b> become RayCrafter mirrors, and the side view straightens the path.
   </li>
 
   <li>
-    <b>Glasses and media.</b> Catalogue glasses, model glasses and liquids between lenses (such as
-    water) come in; a medium becomes an <a href="tour.html#media">immersion medium</a> in its gap.
+    <b>Glasses and media.</b> Catalogue and model glasses come in. A liquid between lenses becomes an
+    <a href="tour.html#media">immersion medium</a>.
+  </li>
+
+  <li id="fields">
+    <b>Fields.</b> Zemax pairs every field angle with every wavelength. RayCrafter makes one field
+    per angle at the primary wavelength, plus one on-axis field for each other wavelength. Vignetting
+    factors are applied to the beams. A finite object becomes
+    <a href="tour.html#finite-object">object points</a>.
+  </li>
+
+  <li>
+    <b>The stop</b> becomes the <a href="tour.html#stop">aperture stop</a>: a lens, or an aperture in
+    air. A stop in air before the first lens (such as a scan mirror) becomes the
+    <a href="tour.html#source">source plane</a>, with each chief ray through its centre. With real ray
+    aiming in the file, the fields <a href="tour.html#stop">fill the stop</a>.
+  </li>
+
+  <li id="unsupported">
+    <b>Not supported.</b> A file does not import if it has surfaces other than spheres, conics and
+    even aspheres, or tilts and decentres other than fold mirrors and a flat plate tilted and tilted
+    back. See also the <a href="known-problems.html">known problems</a>.
   </li>
 </ul>
 
-<h2 id="fields">Fields and the stop</h2>
-
-<p>
-  Zemax pairs every field angle with every wavelength. RayCrafter makes one field for each field
-  angle at the primary wavelength, and one on-axis field for each other wavelength. Zemax&rsquo;s
-  vignetting factors are applied to the beams.
-</p>
-
-<p>
-  The file&rsquo;s stop becomes the <a href="tour.html#stop">aperture stop</a>: the lens holding it,
-  or an aperture in air. With real ray aiming in the file, the fields <a href="tour.html#stop">fill
-  the stop</a>. A stop in air in front of the first lens (a scan mirror, for example) becomes the
-  <a href="tour.html#source">source plane</a>, so each beam&rsquo;s chief ray passes through its
-  centre. A finite object comes in as <a href="tour.html#finite-object">object points</a>.
-</p>
-
-<h2 id="unsupported">Not supported</h2>
-
-<p>
-  A file does not import if it has surfaces other than spheres, conics and even aspheres, or tilts
-  and decentres other than fold mirrors and a flat plate tilted and tilted back. See also the
-  <a href="known-problems.html">known problems</a>.
-</p>
-
-<h2 id="saving">Keeping and exporting</h2>
-
-<p>
-  An imported design is saved as a RayCrafter <a href="files.html#projects">project</a>, which keeps
-  the original ZMX file. Exporting back to Zemax is <a href="files.html#export">lossy</a>.
+<p id="saving">
+  An imported design is saved as a <a href="files.html#projects">project</a>, which keeps the original
+  ZMX file. Exporting back to Zemax is <a href="files.html#export">lossy</a>.
 </p>
 </main>
 </div>
