@@ -1,0 +1,65 @@
+/* The RayCrafter theme, shared by the documentation, the Zemax comparison and the tissue phantom
+   sites. It sets the colours, the lettering, headings, links, tables, code and the top bar drawn by
+   topbar.js. Each site's own stylesheet comes after it and holds that site's layout.
+
+   The docs link it as theme/theme.css; the other sites link https://raycrafter.org/theme/theme.css.
+   A mistake here shows on all three sites at once: preview a page of each before pushing.
+
+   The look is the software's: sheets of warm paper with sepia ink and serif lettering. */
+
+/* The colours of the same names in raycrafter/palette.py. */
+:root {
+  color-scheme: light;  /* the software is light whatever the system setting, and so are the sites */
+  --window: #eee0c2; --bar: #e7d5b0; --panel: #f4e8d0; --paper: #fbf4e4;
+  --border: #c9b28a; --border-soft: #dccaa5; --canvas-border: #c3ab80;
+  --text: #3b2f22; --text-secondary: #66553f; --text-muted: #8c7961;
+  --accent: #4a6f86; --accent-dark: #35546a; --accent-tint: #e6dfc6; --warn: #b8521c; --warn-tint: #f3d9c8;
+  --medallion: #f6ebd3; --medallion-chosen: #b3c2c2; --medallion-ring: #9a7f55;
+  --serif: "EB Garamond", Baskerville, "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow: 0 1px 2px rgba(59, 47, 34, 0.10), 0 6px 18px rgba(59, 47, 34, 0.08);
+}
+
+html { background: var(--window); }
+body { margin: 0; color: var(--text); font: 17.5px/1.58 var(--serif); }
+::selection { background: var(--accent); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent-dark); text-decoration-thickness: 1px; text-underline-offset: 2px;
+  text-decoration-color: var(--medallion-ring); }
+a:hover { text-decoration-color: currentColor; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; }
+code, kbd, pre { font-family: var(--mono); }
+table { border-collapse: collapse; }
+th, td { border-color: var(--border-soft); }
+th { color: var(--text-secondary); }
+
+/* The top bar (topbar.js): the RayCrafter medallion and name, then the five sections. It runs the full
+   width of the window, like the software's menu bar. */
+.rc-topbar { background: var(--bar); border-bottom: 1px solid var(--border); font: 17px/1.3 var(--serif);
+  color: var(--text); margin: 0 0 24px; }
+.rc-topbar * { box-sizing: border-box; }
+.rc-topbar .rc-in { max-width: 1160px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center;
+  gap: 8px 22px; flex-wrap: wrap; }
+.rc-topbar a { color: inherit; text-decoration: none; }
+.rc-brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.rc-brand b { font-size: 25px; font-weight: 600; letter-spacing: 0.01em; }
+/* The catalogue-lens medallion of the software's tool palette (raycrafter/gui/tool_icons.py). */
+.rc-brand::before { content: ""; flex: none; width: 38px; height: 38px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22.5' fill='%23f6ebd3' stroke='%239a7f55' stroke-width='1.1'/%3E%3Ccircle cx='24' cy='24' r='20.3' fill='none' stroke='%239a7f55' stroke-opacity='.43' stroke-width='.5'/%3E%3Cpath d='M9 24H39' stroke='%233b2f22' stroke-opacity='.47' stroke-width='.8' stroke-dasharray='4.8 2.4 .8 2.4'/%3E%3Cpath d='M24 9Q40 24 24 39Q8 24 24 9Z' fill='%2347718f' fill-opacity='.47' stroke='%233b2f22' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M24 9Q31 24 24 39' fill='none' stroke='%233b2f22' stroke-width='.9'/%3E%3C/svg%3E") center / contain no-repeat; }
+.rc-sections { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; margin: 0; padding: 0; }
+.rc-sections a { display: block; padding: 5px 11px; border: 1px solid transparent; border-radius: 8px; }
+.rc-sections a:hover { background: var(--panel); }
+/* The current section sits on a framed tab, like the chosen tool in the software's palette. */
+.rc-sections a[aria-current] { background: var(--paper); border-color: var(--border); font-weight: 600; }
+.rc-github { display: flex; padding: 4px; color: var(--text-secondary) !important; }
+.rc-github:hover { color: var(--text) !important; }
+.rc-github svg { display: block; width: 22px; height: 22px; fill: currentColor; }
+@media (max-width: 800px) {
+  .rc-topbar { margin-bottom: 14px; }
+  .rc-topbar .rc-in { padding: 6px 10px; gap: 4px 12px; }
+  .rc-brand b { font-size: 22px; }
+  .rc-brand::before { width: 32px; height: 32px; }
+  .rc-sections { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .rc-sections a { padding: 4px 9px; white-space: nowrap; }
+}
+@media print { .rc-topbar { display: none; } }
